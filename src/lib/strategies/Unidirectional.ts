@@ -243,10 +243,16 @@ export default class UnidirectionalSyncProcess extends DefaultStrategy {
       target = this.server
     } else {
       target = this.localTree
-      // The server is the master and is never written: there is no server
-      // plan to commit, so progress may be persisted throughout (see
-      // Account#canPersistProgress).
-      this.serverCommitted = true
+      // The server is the master and gets no changes from this strategy, but a
+      // staged backend may still have to write its file: ids it derived for
+      // items that had none (mustPersistDerivedIds), an unencrypted file to
+      // encrypt, a missing file to create. Commit before the first local
+      // action, as Default does -- which is also what lets Account persist
+      // progress during the revert plan (see Account#canPersistProgress). A
+      // check (planOnly) never writes, and a resumed run committed already.
+      if (!this.serverCommitted && !this.planOnly) {
+        await this.commitServer()
+      }
     }
 
     if (this.revertReorders) {

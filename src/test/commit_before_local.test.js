@@ -1,5 +1,9 @@
 /* global globalThis */
 import './node-shims/indexeddb.js'
+import fs from 'fs'
+import os from 'os'
+import path from 'path'
+import * as git from 'isomorphic-git'
 import httpNode from 'isomorphic-git/http/node'
 import Account from '../lib/Account'
 import Controller from '../lib/Controller'
@@ -72,6 +76,34 @@ async function seedGitServer(server, ...bookmarkTitles) {
     }))
   }
   await adapter.onSyncComplete()
+}
+
+/**
+ * Add a bookmark without an id to the server's file, as a hand edit or another
+ * tool would. A file mixing explicit and derived ids has to be written back
+ * (mustPersistDerivedIds), or the derived ids are not stable.
+ */
+async function addIdlessBookmarkOnGitServer(server, title) {
+  const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'floccus-git-editor-'))
+  try {
+    await git.clone({ fs, http: httpNode, dir, url: server.url, ref: 'main', singleBranch: true })
+    const file = path.join(dir, 'bookmarks.xbel')
+    const contents = await fs.promises.readFile(file, 'utf8')
+    await fs.promises.writeFile(file, contents.replace(
+      '</xbel>',
+      `<bookmark href="http://${title}.example/"><title>${title}</title></bookmark>\n</xbel>`
+    ))
+    await git.add({ fs, dir, filepath: 'bookmarks.xbel' })
+    await git.commit({
+      fs,
+      dir,
+      message: 'hand edit',
+      author: { name: 'editor', email: 'editor@example.org' },
+    })
+    await git.push({ fs, http: httpNode, dir, remote: 'origin', ref: 'main' })
+  } finally {
+    await fs.promises.rm(dir, { recursive: true, force: true })
+  }
 }
 
 async function gitServerTitles(server) {
@@ -430,6 +462,44 @@ describe('Commit-before-local ordering', function() {
         expect(account.getData().error).to.not.be.ok
         expect(await gitLocalTitles(account)).to.deep.equal(['later', 'local', 'shared'])
         expect(await gitServerTitles(server)).to.deep.equal(['later', 'local', 'shared'])
+      } finally {
+        if (account) {
+          await clearLocalResource(account)
+          await account.delete()
+        }
+        await server.close()
+        setGitHttpClient(null)
+      }
+    })
+
+    // The slave strategy changes nothing on the server, but the file may
+    // still have to be written: here it carries ids derived for an item that
+    // had none, which the next read could otherwise assign differently.
+    it('writes back derived ids in a slave sync', async function() {
+      setGitHttpClient(httpNode)
+      const server = await createGitHttpServer()
+      let account
+      try {
+        await seedGitServer(server, 'shared')
+        await addIdlessBookmarkOnGitServer(server, 'derived')
+        const before = (await server.git(['rev-parse', 'refs/heads/main'])).trim()
+        expect(XbelSerializer.deserializeFile(await server.git(['show', 'main:bookmarks.xbel'])).persistIds).to.be.true
+
+        account = await Account.create({
+          ...gitData(server),
+          strategy: 'slave',
+          ...(await createTestLocalRoot()),
+        })
+        await account.init()
+        await account.sync()
+        expect(account.getData().error).to.not.be.ok
+        expect(await gitLocalTitles(account)).to.deep.equal(['derived', 'shared'])
+
+        expect((await server.git(['rev-parse', 'refs/heads/main'])).trim()).to.not.equal(before)
+        const written = XbelSerializer.deserializeFile(await server.git(['show', 'main:bookmarks.xbel']))
+        const derived = written.tree.children.find((child) => child.title === 'derived')
+        expect(written.persistIds).to.not.be.ok
+        expect(derived.id).to.be.ok
       } finally {
         if (account) {
           await clearLocalResource(account)

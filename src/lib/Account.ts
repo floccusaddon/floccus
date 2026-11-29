@@ -454,12 +454,13 @@ export default class Account {
 
       // The sync committed the server plan before its local plan (see
       // SyncProcess#commitServer), so for a staged backend (WebDAV, Google
-      // Drive, ...) the server already has the changes. onSyncComplete only
-      // releases the lock there; it commits as a fallback for a caller that
-      // used the adapter without the strategies.
+      // Drive, ...) the server already has the changes and onSyncComplete only
+      // releases the lock. Should a strategy ever finish without committing,
+      // it commits as a fallback rather than drop what the adapter still has
+      // to write (derived ids, an encryption migration).
       if (this.server.onSyncComplete) {
         Logger.log('Calling onSyncComplete')
-        await this.server.onSyncComplete(false)
+        await this.server.onSyncComplete(!this.syncProcess.hasCommittedServer())
       }
 
       // update cache
