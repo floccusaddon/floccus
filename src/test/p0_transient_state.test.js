@@ -265,6 +265,41 @@ describe('Floccus', function() {
         server: ['gone', 'keep', 'new'],
       })
     })
+    it('should not resume the continuation of a failed sync after the server was reset', async function() {
+      const { localResource } = await syncedAccountWithDeletion()
+
+      // Fail the server-side deletion after a progress tick has persisted the
+      // continuation of the run
+      const server = account.server
+      const originalRemoveBookmark = server.removeBookmark.bind(server)
+      server.removeBookmark = async() => {
+        await account.progressCallback(0.6, 1)
+        throw new CancelledSyncError()
+      }
+      await account.sync()
+      server.removeBookmark = originalRemoveBookmark
+      expect(account.getData().error).to.contain('E026')
+      expect((await storedState()).continuation).to.be.ok
+
+      // The server loses everything, which an adapter reports by answering
+      // false from onSyncStart (a file backend whose file is gone, say)
+      server.resetCache()
+      server.onSyncStart = async() => false
+      await account.sync()
+      delete server.onSyncStart
+
+      // The plan of the failed sync was made for a server that no longer
+      // exists: the sync starts over and uploads what the local side has.
+      expect(account.getData().error).to.not.be.ok
+      expect(await titles(localResource)).to.deep.equal({
+        local: ['keep', 'new'],
+        server: ['keep', 'new'],
+      })
+      const state = await storedState()
+      expect(state.cacheTitles).to.deep.equal(['keep', 'new'])
+      expect(state.mappedBookmarks).to.equal(2)
+      expect(state.continuation).to.not.be.ok
+    })
   })
 
   // An atomic adapter takes none of the run's changes before onSyncComplete,

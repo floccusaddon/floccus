@@ -492,6 +492,282 @@ describe('Commit-before-local ordering', function() {
     })
   })
 
+  // Once the server has committed, the local plan is all that is left, and how
+  // far it got has to be on record: a resume must neither repeat the server
+  // plan nor the local actions already done.
+  describe('progress of the local plan on the fake file-snapshot backend', function() {
+    let harness
+
+    beforeEach(async function() {
+      harness = await createFileSnapshotHarness()
+    })
+    afterEach(async function() {
+      if (harness) {
+        await harness.dispose()
+        harness = null
+      }
+    })
+
+    // A has one change for the server (so the server plan does something) and
+    // two of the server's to apply locally
+    async function pendingInBothDirections() {
+      const { A, B } = harness.clients
+      await A.createBookmark('seed', 'http://seed.example/', await A.rootId())
+      await harness.sync('A', 'B')
+      await B.createBookmark('fromB1', 'http://fromb1.example/', await B.rootId())
+      await B.createBookmark('fromB2', 'http://fromb2.example/', await B.rootId())
+      await harness.sync('B')
+      await A.createBookmark('fromA', 'http://froma.example/', await A.rootId())
+    }
+
+    it('records the commit before the first local action runs', async function() {
+      const { A } = harness.clients
+      await pendingInBothDirections()
+
+      // What a process killed during the local plan would leave behind: there
+      // is no failure path to write anything then, and the throttled ticks may
+      // be seconds away.
+      const resource = await A.getResource()
+      const createBookmark = resource.createBookmark.bind(resource)
+      let stored
+      resource.createBookmark = async(bookmark) => {
+        if (stored === undefined) {
+          stored = null
+          stored = await A.account.storage.getCurrentContinuation()
+        }
+        return createBookmark(bookmark)
+      }
+      await A.account.sync()
+      resource.createBookmark = createBookmark
+      expect(A.account.getData().error).to.not.be.ok
+
+      expect(stored).to.be.ok
+      expect(stored.committedRevision).to.be.a('string').and.not.empty
+      expect(await localTitles(A)).to.deep.equal(['fromA', 'fromB1', 'fromB2', 'seed'])
+    })
+
+    it('does not repeat local actions done before the local plan failed', async function() {
+      const { A } = harness.clients
+      await pendingInBothDirections()
+
+      let syncProcess
+      A.account.onSyncProcessCreated = (process) => {
+        syncProcess = process
+      }
+      // The first local create goes through; the second fails with a network
+      // error once the first has been counted as done. No tick has run since
+      // the commit (they are off under test), so only what the failure path
+      // writes can tell the resume that the first one is done.
+      const resource = await A.getResource()
+      const createBookmark = resource.createBookmark.bind(resource)
+      let calls = 0
+      let doneBefore
+      resource.createBookmark = async(bookmark) => {
+        calls++
+        if (calls === 1) {
+          doneBefore = syncProcess.getActionsDone()
+          return createBookmark(bookmark)
+        }
+        while (syncProcess.getActionsDone() <= doneBefore) {
+          await new Promise((resolve) => setTimeout(resolve, 5))
+        }
+        throw new NetworkError()
+      }
+      await A.account.sync()
+      resource.createBookmark = createBookmark
+      A.account.onSyncProcessCreated = null
+      expect(A.account.getData().error).to.contain('E017')
+
+      const writes = [...harness.server.writes]
+      const created = (await A.localTree()).children.filter((child) => child.title.startsWith('fromB'))
+      expect(created).to.have.length(1)
+      expect(await A.account.storage.getCurrentContinuation()).to.be.ok
+
+      await A.account.sync()
+      expect(A.account.getData().error).to.not.be.ok
+
+      // Every item once, and the one created before the failure is still the
+      // same item rather than a second one
+      const tree = await A.localTree()
+      expect(titles(tree)).to.deep.equal(['fromA', 'fromB1', 'fromB2', 'seed'])
+      expect(String(tree.children.find((child) => child.title === created[0].title).id)).to.equal(String(created[0].id))
+      expect(serverTitles(harness)).to.deep.equal(['fromA', 'fromB1', 'fromB2', 'seed'])
+      expect(harness.server.writes).to.deep.equal(writes)
+    })
+  })
+
+  // Unidirectional has a commit point of its own for either direction: towards
+  // LOCAL (slave) it commits before the first local action, like Default;
+  // towards SERVER (overwrite) everything it changes lives on the server, so
+  // the one commit comes at the very end.
+  describe('unidirectional strategies on the fake file-snapshot backend', function() {
+    let harness
+
+    beforeEach(async function() {
+      harness = await createFileSnapshotHarness()
+    })
+    afterEach(async function() {
+      if (harness) {
+        await harness.dispose()
+        harness = null
+      }
+    })
+
+    async function countCommits(client) {
+      const server = await client.account.getServer()
+      const commit = server.onSyncCommit.bind(server)
+      const counter = { count: 0 }
+      server.onSyncCommit = async() => {
+        counter.count++
+        return commit()
+      }
+      return counter
+    }
+
+    async function bothSyncedWith(title) {
+      const { A } = harness.clients
+      await A.createBookmark(title, `http://${title}.example/`, await A.rootId())
+      await harness.sync('A', 'B')
+    }
+
+    it('leaves the local tree alone when the commit of a slave sync fails', async function() {
+      const { A, B } = harness.clients
+      await bothSyncedWith('shared')
+
+      await A.createBookmark('later', 'http://later.example/', await A.rootId())
+      await harness.sync('A')
+      await B.createBookmark('local', 'http://local.example/', await B.rootId())
+
+      const server = await B.account.getServer()
+      server.failNextCommit = new RemoteFileChangedError()
+      await B.account.sync('slave')
+      expect(B.account.getData().error).to.contain('E060')
+
+      // The revert plan only runs after the commit: B neither lost its own
+      // bookmark nor gained the server's.
+      expect(await localTitles(B)).to.deep.equal(['local', 'shared'])
+      expect(serverTitles(harness)).to.deep.equal(['later', 'shared'])
+
+      await B.account.sync('slave')
+      expect(B.account.getData().error).to.not.be.ok
+      expect(await localTitles(B)).to.deep.equal(['later', 'shared'])
+      expect(serverTitles(harness)).to.deep.equal(['later', 'shared'])
+    })
+
+    it('resumes an interrupted slave sync without committing or creating anything again', async function() {
+      const { A, B } = harness.clients
+      await bothSyncedWith('seed')
+
+      await A.createBookmark('fromA1', 'http://froma1.example/', await A.rootId())
+      await A.createBookmark('fromA2', 'http://froma2.example/', await A.rootId())
+      await harness.sync('A')
+      const writes = [...harness.server.writes]
+
+      // Stop after the first local action of the revert plan
+      B.account.onSyncProcessCreated = (syncProcess) => {
+        syncProcess.setInterruptAfterActions(1)
+      }
+      await B.account.sync('slave')
+      B.account.onSyncProcessCreated = null
+      expect(B.account.getData().error).to.contain('E026')
+
+      // The commit came first, so the progress of the local plan was recorded
+      const continuation = await B.account.storage.getCurrentContinuation()
+      expect(continuation).to.be.ok
+      expect(continuation.strategy).to.equal('unidirectional')
+      expect(continuation.committedRevision).to.be.a('string').and.not.empty
+
+      const created = (await B.localTree()).children.filter((child) => child.title.startsWith('fromA'))
+      expect(created).to.not.be.empty
+
+      const commits = await countCommits(B)
+      await B.account.sync('slave')
+      expect(B.account.getData().error).to.not.be.ok
+
+      // The resumed run knows the server is committed, and what it had already
+      // created locally is still the same item rather than a second one.
+      expect(commits.count).to.equal(0)
+      expect(harness.server.writes).to.deep.equal(writes)
+      const tree = await B.localTree()
+      expect(titles(tree)).to.deep.equal(['fromA1', 'fromA2', 'seed'])
+      for (const bookmark of created) {
+        expect(String(tree.children.find((child) => child.title === bookmark.title).id)).to.equal(String(bookmark.id))
+      }
+      expect(serverTitles(harness)).to.deep.equal(['fromA1', 'fromA2', 'seed'])
+    })
+
+    it('does not commit when a slave profile is only checked for changes', async function() {
+      const { A, B } = harness.clients
+      await bothSyncedWith('shared')
+      await A.createBookmark('later', 'http://later.example/', await A.rootId())
+      await harness.sync('A')
+      await B.account.setData({ strategy: 'slave' })
+
+      const commits = await countCommits(B)
+      const pending = await B.account.detectChanges()
+      expect(B.account.getData().error).to.not.be.ok
+      expect(pending).to.deep.include({ local: 1, server: 0 })
+      expect(commits.count).to.equal(0)
+      expect(await localTitles(B)).to.deep.equal(['shared'])
+    })
+
+    it('leaves the server and the stored state alone when the commit of an overwrite fails', async function() {
+      const { A, B } = harness.clients
+      await bothSyncedWith('shared')
+
+      await A.createBookmark('later', 'http://later.example/', await A.rootId())
+      await harness.sync('A')
+      await B.createBookmark('local', 'http://local.example/', await B.rootId())
+      const cacheBefore = titles(await B.account.storage.getCache())
+
+      const server = await B.account.getServer()
+      server.failNextCommit = new RemoteFileChangedError()
+      await B.account.sync('overwrite')
+      expect(B.account.getData().error).to.contain('E060')
+
+      expect(serverTitles(harness)).to.deep.equal(['later', 'shared'])
+      expect(await localTitles(B)).to.deep.equal(['local', 'shared'])
+      // Nothing the server did not take was recorded as synced
+      expect(titles(await B.account.storage.getCache())).to.deep.equal(cacheBefore)
+      expect(await B.account.storage.getCurrentContinuation()).to.not.be.ok
+
+      await B.account.sync('overwrite')
+      expect(B.account.getData().error).to.not.be.ok
+      expect(serverTitles(harness)).to.deep.equal(['local', 'shared'])
+      expect(await localTitles(B)).to.deep.equal(['local', 'shared'])
+    })
+
+    it('starts an interrupted overwrite over without creating anything twice', async function() {
+      const { B } = harness.clients
+      await bothSyncedWith('seed')
+
+      await B.createBookmark('fromB1', 'http://fromb1.example/', await B.rootId())
+      await B.createBookmark('fromB2', 'http://fromb2.example/', await B.rootId())
+      const writes = [...harness.server.writes]
+      const cacheBefore = titles(await B.account.storage.getCache())
+
+      B.account.onSyncProcessCreated = (syncProcess) => {
+        syncProcess.setInterruptAfterActions(1)
+      }
+      await B.account.sync('overwrite')
+      B.account.onSyncProcessCreated = null
+      expect(B.account.getData().error).to.contain('E026')
+
+      // The interrupt came before the one commit of an overwrite: the server
+      // has none of it, so there is nothing to resume from.
+      expect(harness.server.writes).to.deep.equal(writes)
+      expect(serverTitles(harness)).to.deep.equal(['seed'])
+      expect(await B.account.storage.getCurrentContinuation()).to.not.be.ok
+      expect(titles(await B.account.storage.getCache())).to.deep.equal(cacheBefore)
+
+      await B.account.sync('overwrite')
+      expect(B.account.getData().error).to.not.be.ok
+      expect(serverTitles(harness)).to.deep.equal(['fromB1', 'fromB2', 'seed'])
+      expect(await localTitles(B)).to.deep.equal(['fromB1', 'fromB2', 'seed'])
+      expect(harness.server.writes).to.deep.equal([...writes, 'B'])
+    })
+  })
+
   describe('git smart-HTTP backend', function() {
     it('does not advance the local tree when the push is rejected', async function() {
       setGitHttpClient(httpNode)
