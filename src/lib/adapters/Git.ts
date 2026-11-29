@@ -243,10 +243,10 @@ export default class GitAdapter extends CachingAdapter {
   /**
    * Write and push the server side of the sync, before the local plan runs.
    *
-   * A failed write or push restores the id counter, the upload flag and the
-   * initial tree hash the adapter read in onSyncStart, so the next attempt
-   * compares against the state the server still has rather than against a
-   * commit that never landed.
+   * A failed write or push restores the upload flag and the initial tree hash.
+   * Nothing in floccus retries a commit on the same connection, though: the
+   * sync fails, and the next one's onSyncStart reads the id counter, the tree
+   * and both of those from the server again.
    */
   async onSyncCommit(): Promise<string | null> {
     Logger.log('onSyncCommit')

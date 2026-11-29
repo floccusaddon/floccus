@@ -23,7 +23,11 @@ export default interface IAdapter {
    * by the time the action is done, so there is nothing to commit separately.
    *
    * Throwing means the server did not take the changes; the strategy then stops
-   * before touching the local tree and restores the mappings it had before.
+   * before touching the local tree. Nothing of the run has been persisted yet
+   * (see Account#canPersistProgress), so the next sync starts from the cache
+   * and mappings the last successful one stored, and from the server file as
+   * its onSyncStart reads it again -- the adapter need not roll back its own
+   * state.
    */
   onSyncCommit?():Promise<string|null>
   /**

@@ -641,8 +641,10 @@ export default class SyncProcess {
    * A failed commit leaves the mappings this run added pointing at server
    * items that never came into existence. Nothing persisted them, though --
    * Account#canPersistProgress writes nothing before the commit -- so the next
-   * sync loads the mappings the last successful sync stored. The adapter
-   * rolls back its own highestId/initial tree hash (see onSyncCommit).
+   * sync loads the mappings the last successful sync stored. The adapter's own
+   * state (id counter, initial tree hash, upload flag, cached tree) needs no
+   * rollback either: the failed sync ends, and the next one's onSyncStart
+   * reads it all from the server file again.
    *
    * Adapters that write every action straight to the server (no onSyncCommit)
    * have nothing to commit: their server plan is durable once its actions ran.
