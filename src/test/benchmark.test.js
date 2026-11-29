@@ -141,6 +141,11 @@ describe('Floccus', function() {
               () => account1.server.highestId
             )
           }
+          if (ACCOUNT_DATA.type === 'fake-file-snapshot') {
+            // Both accounts write the same whole-file snapshot; each one reads
+            // it in onSyncStart and writes it back on commit
+            await account2.setData({ snapshotId: account1.server.snapshotId })
+          }
           if (ACCOUNT_DATA.noCache) {
             disableCachePersistence(account1)
             account1.storage.setMappings = () => {

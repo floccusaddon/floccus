@@ -102,7 +102,11 @@ function highestIdIn(tree: Folder<TItemLocation>): number {
  *
  * The whole snapshot lives in {@link FakeFileSnapshotServer}, keyed by
  * `snapshotId` in the account data, so two adapters constructed from separate
- * account data objects still share one server instance.
+ * account data objects still share one server instance. Without a
+ * `snapshotId` the adapter gets a server of its own, like the plain fake
+ * adapter: that is what the generic sync suite (`fake-file-snapshot` in
+ * FLOCCUS_TEST_ACCOUNTS) relies on, and its two-client tests share one by
+ * setting the first account's {@link snapshotId} on the second.
  */
 export default class FakeFileSnapshotAdapter extends CachingAdapter {
   private config: any
@@ -114,6 +118,8 @@ export default class FakeFileSnapshotAdapter extends CachingAdapter {
    * failed push would. The server snapshot stays as it was.
    */
   public failNextCommit: Error | null = null
+  // The server of an adapter configured without a snapshotId
+  private ownServer: FakeFileSnapshotServer | null = null
 
   constructor(server: any) {
     super(server)
@@ -127,7 +133,18 @@ export default class FakeFileSnapshotAdapter extends CachingAdapter {
   }
 
   private get snapshotServer(): FakeFileSnapshotServer {
-    return FakeFileSnapshotServer.get(this.config.snapshotId)
+    if (this.config.snapshotId) {
+      return FakeFileSnapshotServer.get(this.config.snapshotId)
+    }
+    if (!this.ownServer) {
+      this.ownServer = new FakeFileSnapshotServer()
+    }
+    return this.ownServer
+  }
+
+  /** The id another adapter can be given to share this one's server */
+  get snapshotId(): string {
+    return this.snapshotServer.snapshotId
   }
 
   setData(data: any): void {

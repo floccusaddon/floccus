@@ -49,6 +49,10 @@ AdapterFactory.register(
   'fake-nc-bookmarks',
   async() => (await import('./adapters/FakeNcBookmarks')).default
 )
+AdapterFactory.register(
+  'fake-file-snapshot',
+  async() => (await import('./adapters/FakeFileSnapshot')).default
+)
 
 // 2h
 const LOCK_TIMEOUT = 1000 * 60 * 60 * 2

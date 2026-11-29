@@ -8,6 +8,7 @@ import FakeAdapter from '../lib/adapters/Fake'
 import random from 'random'
 import seedrandom from 'seedrandom'
 import FakeNcBookmarksAdapter from '../lib/adapters/FakeNcBookmarks'
+import FakeFileSnapshotAdapter from '../lib/adapters/FakeFileSnapshot'
 
 const DEFAULT_SEED = Math.random() + ''
 
@@ -111,6 +112,7 @@ export function getEnv() {
     [
       FakeAdapter.getDefaultValues(),
       FakeNcBookmarksAdapter.getDefaultValues(),
+      FakeFileSnapshotAdapter.getDefaultValues(),
       {
         ...FakeAdapter.getDefaultValues(),
         noCache: true,

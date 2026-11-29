@@ -10,6 +10,7 @@ import {
   getEnv,
   seedTestRandom,
   stringifyAccountData,
+  withSyncConnection,
 } from './utils'
 
 describe('Floccus', function() {
@@ -23,7 +24,7 @@ describe('Floccus', function() {
     describe(`${stringifyAccountData(ACCOUNT_DATA)} atomic interrupts`, function() {
       let account
       beforeEach(async function() {
-        if (ACCOUNT_DATA.type !== 'fake') return this.skip()
+        if (ACCOUNT_DATA.type !== 'fake' && ACCOUNT_DATA.type !== 'fake-file-snapshot') return this.skip()
         account = await Account.create({ ...ACCOUNT_DATA, ...(await createTestLocalRoot()) })
         await account.init()
       })
@@ -36,9 +37,19 @@ describe('Floccus', function() {
       })
 
       // Make the fake server behave like WebDAV: changes only land when
-      // onSyncComplete uploads them; a failed upload leaves the file as it was
+      // onSyncComplete uploads them; a failed upload leaves the file as it was.
+      // The file-snapshot fake is a staged backend of its own, so all it needs
+      // is its upload to fail -- through onSyncCommit, as WebDAV's would.
       function makeWebdavLike(failUpload) {
         const server = account.server
+        if (ACCOUNT_DATA.type === 'fake-file-snapshot') {
+          const commit = server.onSyncCommit.bind(server)
+          server.onSyncCommit = async() => {
+            if (failUpload()) throw new NetworkError()
+            return commit()
+          }
+          return
+        }
         let snapshot
         server.onSyncStart = async() => { snapshot = server.bookmarksCache.clone(true) }
         server.onSyncFail = async() => { server.bookmarksCache = snapshot }
@@ -123,12 +134,20 @@ describe('Floccus', function() {
         await account.sync()
         expect(account.getData().error).to.not.be.ok
 
-        const serverTree = await account.server.getBookmarksTree()
-        const serverFrom = serverTree.children.find(item => item.title === 'from')
-        const serverTo = serverTree.children.find(item => item.title === 'to')
-        const serverBookmark = serverFrom.children[0]
-        await account.server.updateBookmark(new Bookmark({ ...serverBookmark, parentId: serverTo.id }))
-        await account.server.removeFolder(new Folder({ ...serverFrom, children: [] }))
+        const changeServer = async() => {
+          const serverTree = await account.server.getBookmarksTree()
+          const serverFrom = serverTree.children.find(item => item.title === 'from')
+          const serverTo = serverTree.children.find(item => item.title === 'to')
+          const serverBookmark = serverFrom.children[0]
+          await account.server.updateBookmark(new Bookmark({ ...serverBookmark, parentId: serverTo.id }))
+          await account.server.removeFolder(new Folder({ ...serverFrom, children: [] }))
+        }
+        if (ACCOUNT_DATA.type === 'fake-file-snapshot') {
+          // A change only reaches a whole-file server with an upload
+          await withSyncConnection(account, changeServer)
+        } else {
+          await changeServer()
+        }
 
         const localTree = await localResource.getBookmarksTree(true)
         await localResource.updateBookmark(new Bookmark({ ...localTree.findBookmark(bookmarkId), parentId: toId }))
