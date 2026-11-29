@@ -94,10 +94,11 @@ function highestIdIn(tree: Folder<TItemLocation>): number {
  * is one whole tree, read once in onSyncStart and written back whole in
  * onSyncComplete.
  *
- * Deliberately not atomic: a mutation changes only this adapter's cache, and
- * an upload replaces the whole file. Two clients that read the same snapshot
- * and write in turn therefore overwrite each other's changes, which is what
- * the two-client harness needs to reproduce.
+ * Atomic, like every real file backend (it keeps CachingAdapter#isAtomic): a
+ * mutation changes only this adapter's cache, and the server takes all of a
+ * run's changes at once or none of them. An upload replaces the whole file, so
+ * two clients that read the same snapshot and write in turn overwrite each
+ * other's changes, which is what the two-client harness needs to reproduce.
  *
  * The whole snapshot lives in {@link FakeFileSnapshotServer}, keyed by
  * `snapshotId` in the account data, so two adapters constructed from separate
@@ -146,10 +147,6 @@ export default class FakeFileSnapshotAdapter extends CachingAdapter {
     // real file backends; take the hash the first commit compares against
     this.initialTreeHash = await this.bookmarksCache.hash(this.hashSettings)
     return super.getBookmarksTree()
-  }
-
-  isAtomic(): boolean {
-    return false
   }
 
   async onSyncStart(): Promise<void> {

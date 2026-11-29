@@ -61,7 +61,7 @@ describe('File snapshot harness', function() {
 
     it('syncs a local tree into one whole-file snapshot', async function() {
       const client = harness.clients.A
-      expect((await client.account.getServer()).isAtomic()).to.be.false
+      expect((await client.account.getServer()).isAtomic()).to.be.true
 
       const rootId = await client.rootId()
       const fooId = await client.createFolder('foo', rootId)
