@@ -292,10 +292,10 @@ describe('Git conditional writes and lease', function() {
       expect(await remoteTitles(server)).to.deep.equal(['seed'])
     })
 
-    // A concurrent client may push on top of our commit between our push and
-    // the post-push head check. Our commit is then still on the remote, so the
-    // sync has not conflicted with anything.
-    it('accepts a remote branch that moved on top of our commit after the push', async function() {
+    // The push's report-status is the server's word that our commit landed.
+    // Nothing read afterwards may turn that into a conflict, or the sync never
+    // persists its cache and mappings and the next one re-merges its own items.
+    it('trusts an accepted push even if the remote cannot be read afterwards', async function() {
       await seed(['seed'])
 
       const adapter = adapterFor(server)
@@ -303,28 +303,25 @@ describe('Git conditional writes and lease', function() {
       await addBookmark(adapter, 'fromSlow')
 
       let receivePackRequests = 0
-      let descendant = null
+      let pushed = false
       server.beforeRequest = async(req) => {
         if (!req.url.includes('git-receive-pack')) {
           return
         }
         receivePackRequests++
-        // GET #4 is the head check after the push (POST #3)
-        if (req.method === 'GET' && receivePackRequests === 4) {
-          const head = (await server.git(['rev-parse', '--verify', 'refs/heads/' + BRANCH])).trim()
-          const tree = (await server.git(['rev-parse', '--verify', head + '^{tree}'])).trim()
-          descendant = (await server.git([
-            '-c', 'user.name=racing', '-c', 'user.email=racing@example.org',
-            'commit-tree', tree, '-p', head, '-m', 'concurrent commit',
-          ])).trim()
-          await server.git(['update-ref', 'refs/heads/' + BRANCH, descendant])
+        // GET #1 is the head check, GET #2 the push's discovery, POST #3 the
+        // push; fail everything after it
+        if (receivePackRequests === 3) {
+          pushed = true
+        } else if (pushed) {
+          throw new Error('network blip')
         }
       }
 
       await adapter.onSyncComplete()
       server.beforeRequest = null
 
-      expect(await remoteHead(server)).to.equal(descendant)
+      expect(pushed).to.equal(true)
       expect(await remoteTitles(server)).to.deep.equal(['fromSlow', 'seed'])
     })
   })

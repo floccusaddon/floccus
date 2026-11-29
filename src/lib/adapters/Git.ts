@@ -314,8 +314,7 @@ export default class GitAdapter extends CachingAdapter {
    *
    * A pre-push check of the advertised remote head catches most races early;
    * the non-force push is the actual compare-and-swap, because the server
-   * rejects the update if the ref moved between the check and the push. The
-   * post-push check confirms the remote accepted exactly our commit. Any
+   * rejects the update if the ref moved between the check and the push. Any
    * mismatch is a conflict, never a reason to force: the other side's commit
    * stays and this sync is retried against the new tip.
    */
@@ -335,7 +334,12 @@ export default class GitAdapter extends CachingAdapter {
       if (result.error) {
         throw new GitPushError(result.error)
       }
-      await this.confirmPushedHead(commitOid)
+      // isomorphic-git throws unless the server's report-status says our ref
+      // was updated, so a resolved push is the server's word that the commit
+      // landed. Reading the remote head again would only add ways to fail
+      // after the fact: a network blip there must not turn an accepted push
+      // into a conflict, or the cache and mappings are never persisted and
+      // the next sync re-merges our own items.
       this.expectedRevision = commitOid
     } catch (e) {
       if (this.isPushConflict(e)) {
@@ -346,62 +350,6 @@ export default class GitAdapter extends CachingAdapter {
         throw e
       }
       throw new GitPushError(e && e.message ? e.message : String(e))
-    }
-  }
-
-  /**
-   * Confirm the remote actually carries our commit.
-   *
-   * It need not be the tip: a concurrent client may have pushed on top of it
-   * between our push and this read, which is not a conflict -- their commit
-   * descends from ours, so both changes are on the remote. Only when our
-   * commit is not in the remote history did the write not land.
-   */
-  private async confirmPushedHead(commitOid: string): Promise<void> {
-    const remoteHead = await this.readRemoteHeadRetrying()
-    if (remoteHead === commitOid) {
-      return
-    }
-    let remoteCarriesOurCommit = false
-    if (remoteHead) {
-      try {
-        // isDescendent walks the commit graph locally, so the remote head has
-        // to be downloaded first
-        await git.fetch({
-          http,
-          fs: this.fs,
-          dir: this.dir,
-          ref: this.server.branch,
-          remoteRef: this.server.branch,
-          singleBranch: true,
-          depth: 10,
-          remote: 'origin',
-          onAuth: () => this.onAuth(),
-        })
-        remoteCarriesOurCommit = await git.isDescendent({
-          fs: this.fs,
-          dir: this.dir,
-          oid: remoteHead,
-          ancestor: commitOid,
-        })
-      } catch (e) {
-        Logger.log('(git) could not check whether the remote carries our commit', e)
-      }
-    }
-    if (!remoteCarriesOurCommit) {
-      Logger.log('(git) the remote does not carry the pushed commit')
-      throw new RemoteFileChangedError()
-    }
-    Logger.log('(git) the remote branch moved on top of our commit, not a conflict')
-  }
-
-  /** The oid the remote branch points at, read once more if the read fails. */
-  private async readRemoteHeadRetrying(): Promise<string|null> {
-    try {
-      return await this.readRemoteRef('refs/heads/' + this.server.branch)
-    } catch (e) {
-      Logger.log('(git) reading the remote head failed, retrying', e)
-      return this.readRemoteRef('refs/heads/' + this.server.branch)
     }
   }
 
