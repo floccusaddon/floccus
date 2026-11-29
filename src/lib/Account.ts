@@ -924,6 +924,15 @@ export default class Account {
         if (!this.syncProcess) {
           return
         }
+        // Asked again: canPersistProgress held when this tick started, but a
+        // tick waits here for the lock and the update yields while it is
+        // built. If the server reorders started meanwhile, they may already
+        // be drained from their diff without being committed, and an update
+        // built from it would drop them for good should the commit fail.
+        if (!this.canPersistProgress()) {
+          Logger.log('persistProgress: Persistence was suspended meanwhile, not persisting the continuation')
+          return
+        }
         Logger.log('persistProgress: Persisting continuation')
         try {
           await this.storage.updateCurrentContinuation(update)

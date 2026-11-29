@@ -10,7 +10,7 @@ import Controller from '../lib/Controller'
 import GitAdapter, { setGitHttpClient } from '../lib/adapters/Git'
 import XbelSerializer from '../lib/serializers/Xbel'
 import { Bookmark, ItemLocation } from '../lib/Tree'
-import { RemoteFileChangedError } from '../errors/Error'
+import { NetworkError, RemoteFileChangedError } from '../errors/Error'
 import { clearLocalResource, createTestLocalRoot, expect } from './utils'
 import { createFileSnapshotHarness } from './file-snapshot-harness'
 import { createGitHttpServer } from './git-http-server'
@@ -416,6 +416,79 @@ describe('Commit-before-local ordering', function() {
       // and must not hash and upload the unchanged tree again.
       expect(commits).to.equal(1)
       expect(harness.server.writes).to.deep.equal(['A'])
+    })
+
+    // A progress tick that passed canPersistProgress before the server
+    // reorders started, but only gets to write once they are drained from
+    // their diff and not committed yet, must not store a continuation without
+    // them: if the commit then fails, the resumed sync would never reorder
+    // the server.
+    it('does not let an earlier tick persist drained server reorders', async function() {
+      const { A } = harness.clients
+      const root = await A.rootId()
+      for (const title of ['a', 'b', 'c']) {
+        await A.createBookmark(title, `http://${title}.example/`, root)
+      }
+      await harness.sync('A')
+
+      // A server CREATE, so actions are done, and a reorder for the server
+      await A.createBookmark('d', 'http://d.example/', root)
+      const resource = await A.getResource()
+      const children = (await resource.getBookmarksTree(true)).children
+      const byTitle = Object.fromEntries(children.map((child) => [child.title, child]))
+      const order = ['d', 'c', 'b', 'a']
+      await resource.orderFolder(root, order.map((title) => ({ type: byTitle[title].type, id: byTitle[title].id })))
+
+      const server = await A.account.getServer()
+      let release
+      const gate = new Promise((resolve) => { release = resolve })
+      let tick = null
+      let commits = 0
+      const commit = server.onSyncCommit.bind(server)
+      server.onSyncCommit = async() => {
+        commits++
+        if (commits === 2) {
+          // The reorder commit: the reorders are drained by now. Let the
+          // earlier tick write, then fail the upload the way a dropped
+          // connection would -- an error that keeps the continuation.
+          release()
+          await tick
+          throw new NetworkError()
+        }
+        return commit()
+      }
+      A.account.onSyncProcessCreated = (syncProcess) => {
+        const executeServerReorders = syncProcess.executeServerReorders.bind(syncProcess)
+        syncProcess.executeServerReorders = async(reorderings) => {
+          // A tick that is past its entry check and waits in saveCache
+          const cache = A.account.localCachingResource
+          const isCacheDirty = cache.isCacheDirty.bind(cache)
+          const saveCache = cache.saveCache.bind(cache)
+          let held = false
+          cache.isCacheDirty = () => true
+          cache.saveCache = async(...args) => {
+            if (!held) {
+              held = true
+              await gate
+            }
+            cache.isCacheDirty = isCacheDirty
+            return saveCache(...args)
+          }
+          tick = A.account.persistProgress()
+          return executeServerReorders(reorderings)
+        }
+      }
+
+      await A.account.sync()
+      A.account.onSyncProcessCreated = null
+      server.onSyncCommit = commit
+      expect(commits).to.equal(2)
+      expect(A.account.getData().error).to.contain('E017')
+      expect(await A.account.storage.getCurrentContinuation()).to.be.ok
+
+      await harness.syncClient('A')
+      expect(harness.serverTree().children.map((child) => child.title)).to.deep.equal(order)
+      expect((await A.localTree()).children.map((child) => child.title)).to.deep.equal(order)
     })
   })
 
