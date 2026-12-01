@@ -162,7 +162,7 @@ export const actionsDefinition = {
   },
   async [actions.TEST_KARAKEEP_SERVER]({commit, dispatch, state}, {rootUrl, token}) {
     await dispatch(actions.REQUEST_NETWORK_PERMISSIONS)
-    let res = await fetch(`${rootUrl}/api/v1/users/me`, {
+    let res = await fetch(`${rootUrl}/api/v1/lists`, {
       method: 'GET',
       credentials: 'omit',
       headers: {
