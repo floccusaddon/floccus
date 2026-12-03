@@ -331,12 +331,16 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
       return
     }
 
-    // Update the tab's URL
-    await this.queue.add(() =>
-      browser.tabs.update(bookmark.id, {
-        url: bookmark.url,
-      })
-    )
+    await this.queue.add(async() => {
+      const tab = await browser.tabs.get(bookmark.id)
+      // UPDATE also handles title changes and moves. Setting an unchanged URL
+      // navigates again, interrupting videos and other state on the page.
+      if (tab.url !== bookmark.url) {
+        await browser.tabs.update(bookmark.id, {
+          url: bookmark.url,
+        })
+      }
+    })
 
     if (this.isFlattenedFolder(bookmark.parentId)) {
       Logger.log('Parent was flattened, not moving the tab')

@@ -25,4 +25,5 @@ export async function registerNodeSuite() {
   if (process.env.FLOCCUS_NODE_INCLUDE_BENCHMARK === 'true') {
     await import('./benchmark.test.js')
   }
+  await import('./local_tabs_updates.test.js')
 }
