@@ -574,6 +574,12 @@
   "DescriptionSyncTabs": {
     "message": "储存在服务器上的链接将作为浏览器标签页在你的浏览器中打开，现有的已打开的浏览器标签作为链接存储在你的服务器上。请注意，如果服务器上存储的链接数很多，你的浏览器可能不堪重负，因为所有这些链接在下次运行同步时都将作为标签页在浏览器中打开。"
   },
+  "LabelIgnorePinnedTabs": {
+    "message": "忽略固定的标签页"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "固定的标签页不会被上传到服务器也不会被同步关闭或移动。为已同步了固定的标签页的配置文件打开此选项会从服务器删除它们，这会关闭其他设备上的它们的副本。"
+  },
   "LabelTabs": {
     "message": "选项卡"
   },
@@ -960,6 +966,9 @@
   },
   "LabelApiKey":  {
     "message": "API 密钥"
+  },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "API 密钥需要这些作用域：书签：读取/写入。列表：读取/写入。其他一切可设为 None。"
   },
   "LabelKarakeepurl":  {
     "message": "Karakeep 服务器的 URL"
