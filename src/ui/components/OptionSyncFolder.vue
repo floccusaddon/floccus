@@ -13,13 +13,16 @@
       <v-radio-group
         v-model="mode"
         column>
-        <v-radio value="folder">
+        <v-radio
+          value="folder"
+          :disabled="bookmarksUnavailable">
           <template #label>
             {{ t('LabelLocalfolder') }}
             <v-text-field
               v-model="path"
               class="ms-2"
               readonly
+              :disabled="bookmarksUnavailable"
               :aria-label="t('LabelLocalfolder')"
               @click="onTriggerFinder">
               <template #append>
@@ -33,7 +36,14 @@
             </v-text-field>
           </template>
         </v-radio>
-        <div class="caption ms-8 mb-6">
+        <div
+          v-if="bookmarksUnavailable"
+          class="caption error--text ms-8 mb-6">
+          {{ t('DescriptionBookmarksUnavailable') }}
+        </div>
+        <div
+          v-else
+          class="caption ms-8 mb-6">
           {{ t('DescriptionLocalfolder') }}
         </div>
         <v-radio
@@ -119,6 +129,7 @@ export default {
       mode: 'folder',
       finder: false,
       folders: [],
+      bookmarksUnavailable: false,
     }
   },
   watch: {
@@ -137,6 +148,7 @@ export default {
   },
   created() {
     this.updatePath()
+    this.checkBookmarksAvailable()
   },
   methods: {
     async updatePath() {
@@ -153,11 +165,59 @@ export default {
         this.path = this.t('LabelSelectfolder')
       }
     },
-    async onTriggerFinder() {
+    /**
+     * Some browsers don't give extensions their bookmarks at all (no
+     * `bookmarks` API, e.g. Firefox for Android) or only a root without any
+     * folders below it (e.g. Xiaomi MI Browser, #2440). There is nothing to
+     * sync to in either case, so this rejects rather than return a tree with
+     * nothing to pick from.
+     */
+    async loadFolders() {
       const browser = (await import('../../lib/browser-api')).default
+      if (typeof browser.bookmarks === 'undefined') {
+        throw new Error('This browser has no bookmarks API')
+      }
+      const vivaldi = await isVivaldi()
+      const folders = this.filterOutBookmarks(vivaldi ? await browser.bookmarks.getSubTree('1') : await browser.bookmarks.getTree())
+      // getTree() returns the invisible root, which can't be synced itself;
+      // Vivaldi's getSubTree('1') returns the bookmarks bar, which can.
+      const usable = vivaldi
+        ? folders.length > 0
+        : folders.some(root => root.children && root.children.length > 0)
+      if (!usable) {
+        throw new Error('This browser exposes no bookmark folders')
+      }
+      return folders
+    },
+    async checkBookmarksAvailable() {
+      try {
+        await this.loadFolders()
+      } catch (e) {
+        console.warn(e)
+        this.onBookmarksUnavailable()
+      }
+    },
+    onBookmarksUnavailable() {
+      this.bookmarksUnavailable = true
+      this.finder = false
+      // A new profile can only sync tabs here. An existing one keeps its
+      // setting, rather than being switched to tabs behind the user's back.
+      if (!this.value) {
+        this.mode = 'tabs'
+      }
+    },
+    async onTriggerFinder() {
+      if (this.bookmarksUnavailable) {
+        return
+      }
       this.selectedLocalRoot = this.value
       this.finder = true
-      this.folders = this.filterOutBookmarks(await isVivaldi() ? await browser.bookmarks.getSubTree('1') : await browser.bookmarks.getTree())
+      try {
+        this.folders = await this.loadFolders()
+      } catch (e) {
+        console.warn(e)
+        this.onBookmarksUnavailable()
+      }
     },
     filterOutBookmarks(children) {
       return children.filter(item => {

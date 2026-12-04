@@ -230,6 +230,9 @@
   "DescriptionLocalfolder": {
     "message": "Bookmarks in this bookmarks folder will be stored as links on the server and links on the server will be stored as bookmarks in this bookmarks folder in this browser."
   },
+  "DescriptionBookmarksUnavailable": {
+    "message": "This browser does not give extensions access to its bookmarks, so floccus cannot sync a bookmarks folder here. You can sync your browser tabs instead, or use the floccus app for Android or iOS to sync your bookmarks on this device."
+  },
   "LabelRootfolder": {
     "message": "Root folder"
   },
