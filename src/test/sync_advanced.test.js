@@ -100,6 +100,11 @@ describe('Floccus', function() {
               })
               account2.server.__defineGetter__('highestId', () => account1.server.highestId)
             }
+            if (ACCOUNT_DATA.type === 'fake-file-snapshot') {
+              // Both accounts write the same whole-file snapshot; each one
+              // reads it in onSyncStart and writes it back on commit
+              await account2.setData({ snapshotId: account1.server.snapshotId })
+            }
           })
           afterEach('clean up accounts', async function() {
             DUMP_LOGS(this.currentTest)
@@ -154,8 +159,8 @@ describe('Floccus', function() {
             await account2.delete()
           })
           it('should not sync two clients at the same time', async function() {
-            // Neither fake adapter implements server-side locking
-            if (ACCOUNT_DATA.type === 'fake' || ACCOUNT_DATA.type === 'fake-nc-bookmarks') {
+            // None of the fake adapters implements server-side locking
+            if (['fake', 'fake-nc-bookmarks', 'fake-file-snapshot'].includes(ACCOUNT_DATA.type)) {
               return this.skip()
             }
             if (ACCOUNT_DATA.type === 'nextcloud-bookmarks' && ['v1.1.2', 'v2.3.4', 'stable3', 'stable4'].includes(APP_VERSION)) {

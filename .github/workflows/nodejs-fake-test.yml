@@ -44,6 +44,7 @@ jobs:
         adapter:
           - fake
           - fake-nc-bookmarks
+          - fake-file-snapshot
 
     steps:
       - name: Checkout floccus
@@ -97,6 +98,7 @@ jobs:
         adapter:
           - fake
           - fake-nc-bookmarks
+          - fake-file-snapshot
         seed:
           - ${{ github.sha }}
           - "3"
