@@ -99,6 +99,7 @@ This project exists thanks to all the people who contribute.
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/cooukiez"><img src="https://avatars.githubusercontent.com/u/61082023?v=4&size=70" width="70px" height="70px" alt="Ludw"/><br /><sub><b>Ludw</b></sub></a><br /><a href="https://github.com/floccusaddon/floccus/commits?author=cooukiez" title="Documentation">📖</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/robertsilen"><img src="https://avatars.githubusercontent.com/u/6599142?v=4&size=70" width="70px" height="70px" alt="Robert Silén"/><br /><sub><b>Robert Silén</b></sub></a><br /><a href="https://github.com/floccusaddon/floccus/commits?author=robertsilen" title="Documentation">📖</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/codeshell"><img src="https://avatars.githubusercontent.com/u/23580812?v=4&size=70" width="70px" height="70px" alt="TMW"/><br /><sub><b>TMW</b></sub></a><br /><a href="https://github.com/floccusaddon/floccus/commits?author=codeshell" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/tioan"><img src="https://avatars.githubusercontent.com/u/259990?v=4&size=70" width="70px" height="70px" alt="Mattheus"/><br /><sub><b>Mattheus</b></sub></a><br /><a href="https://github.com/floccusaddon/floccus/commits?author=tioan" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
