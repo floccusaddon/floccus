@@ -344,6 +344,15 @@
       "contributions": [
         "doc"
       ]
+    },
+    {
+      "login": "tioan",
+      "name": "Mattheus",
+      "avatar_url": "https://avatars.githubusercontent.com/u/259990?v=4",
+      "profile": "https://github.com/tioan",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "skipCi": true,
