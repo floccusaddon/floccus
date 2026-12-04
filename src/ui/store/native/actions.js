@@ -397,7 +397,7 @@ export const actionsDefinition = {
   },
   async [actions.TEST_KARAKEEP_SERVER]({commit, dispatch, state}, {rootUrl, token}) {
     let res = await Http.request({
-      url: `${rootUrl}/api/v1/users/me`,
+      url: `${rootUrl}/api/v1/lists`,
       method: 'GET',
       headers: {
         'User-Agent': 'Floccus bookmarks sync',
