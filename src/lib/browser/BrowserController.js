@@ -91,6 +91,13 @@ export default class BrowserController {
       })
     }
 
+    // Show the profile overview after a fresh install, so people don't have to look for it.
+    // Registered synchronously, as the event would otherwise be missed in an MV3 service worker
+    browser.runtime.onInstalled.addListener(({ reason }) => {
+      if (reason !== 'install') return
+      browser.tabs.create({ url: '/dist/html/options.html#/' })
+    })
+
     browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) =>
       this.onTabsChanged(tabId)
     )
