@@ -270,6 +270,16 @@ export default class S3Adapter extends CachingAdapter {
   }
 
   /**
+   * Strips the weak ETag prefix (`W/`). Edge proxies (e.g. Cloudflare R2)
+   * dynamically compress XML/text responses and downgrade the ETag to a weak
+   * one, which RFC 9110 rejects in strong `If-Match` comparisons (412).
+   */
+  static normalizeEtag(etag?: string | null): string | null {
+    if (!etag) return null
+    return etag.replace(/^W\//, '')
+  }
+
+  /**
    * Throws for the errors every request can run into; 404 for a missing
    * object, 412 for a failed condition and 501 are left to the caller.
    */
@@ -345,7 +355,7 @@ export default class S3Adapter extends CachingAdapter {
         throw new ResourceLockedError()
       }
       // The lock is stale: take it over, unless someone else beats us to it
-      await this.setLock({ ifMatch: res.headers['etag'] })
+      await this.setLock({ ifMatch: S3Adapter.normalizeEtag(res.headers['etag']) || undefined })
     } else if (res.status === 404) {
       await this.setLock({ ifNoneMatch: true })
     } else {
@@ -421,7 +431,7 @@ export default class S3Adapter extends CachingAdapter {
       throw new HttpError(res.status, 'GET')
     }
 
-    this.remoteEtag = res.headers['etag'] || null
+    this.remoteEtag = S3Adapter.normalizeEtag(res.headers['etag'])
     let xmlDocText = res.data
 
     if (this.server.passphrase) {
@@ -575,7 +585,7 @@ export default class S3Adapter extends CachingAdapter {
           // frees the lock.
           throw new RemoteFileChangedError()
         }
-        this.remoteEtag = res.headers['etag'] || null
+        this.remoteEtag = S3Adapter.normalizeEtag(res.headers['etag'])
       } else {
         Logger.log('No changes to the server version necessary')
       }
