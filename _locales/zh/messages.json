@@ -230,6 +230,9 @@
   "DescriptionLocalfolder": {
     "message": "这个书签文件夹中的书签将被存储为服务器上的链接，并且服务器上的链接将被存储为这个浏览器中的书签文件夹中的书签。"
   },
+  "DescriptionBookmarksUnavailable": {
+    "message": "此浏览器未给予扩展程序访问其书签的权限，因此 floccus 无法在此同步书签文件夹。你可以同步浏览器标签页，或用 floccus 的 Android 或 iOS 应用来同步此设备上的书签。"
+  },
   "LabelRootfolder": {
     "message": "根目录"
   },
@@ -1109,6 +1112,6 @@
     "message": "{0} 需要一个同步"
   },
   "DescriptionIgnoredBookmarks": {
-    "message": "上次同步未同步 {0} 个书签，因为这种同步方式不支持它们的 URL。调试日志中列出了这些 URL."
+    "message": "上次同步未同步 {0} 个书签，因为这种同步方式不支持它们的 URL。调试日志将这些书签列在 \"Ignoring … local bookmarks the server does not accept' 下。请下载未掩藏信息的日志来查看它们的 URL。"
   }
 }
