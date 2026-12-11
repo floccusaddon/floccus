@@ -38,6 +38,7 @@ body:
         - Google Drive
         - Dropbox
         - Git
+        - S3
     validations:
       required: true
   - type: input
