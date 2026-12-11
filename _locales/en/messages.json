@@ -554,7 +554,7 @@
     "message": "Nested profiles"
   },
   "DescriptionNestedSync": {
-    "message": "You can nest profiles so that a parent folder belongs to profile A and a sub folder to profile A and B. Do you want to allow other profiles to sync this profile's folder as well?"
+    "message": "This profile's folder may be inside a folder that another profile syncs. By default, that other profile skips this folder, so its contents are only synced by this profile. If you allow it, the folder is synced by both profiles."
   },
   "LabelNestedSyncNo": {
     "message": "No, ignore this profile's folder in other profiles"
