@@ -311,6 +311,15 @@
   "DescriptionRemoveaccount": {
     "message": "Delete this profile (this will not remove your bookmarks)"
   },
+  "DescriptionRemoveaccountnative": {
+    "message": "Delete this profile together with its bookmarks. The bookmarks are deleted from this device, and only a copy on your server will remain. Use \"Export Bookmarks\" above first if you want to keep them."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Do you really want to remove this profile? Your bookmarks will not be removed."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Do you really want to remove this profile? All bookmarks in this profile will be deleted from this device. Only a copy on your server, if any, will remain."
+  },
   "LabelSyncfromscratch": {
     "message": "Trigger sync from scratch"
   },
@@ -563,7 +572,7 @@
     "message": "Import profiles"
   },
   "DescriptionExport": {
-    "message": "Select profiles below that you would like to export to a file, so you can easily re-create the same profiles on a different device or browser."
+    "message": "Select profiles below that you would like to export to a file, so you can easily re-create the same profiles on a different device or browser. The file contains only the profiles' settings, not your bookmarks."
   },
   "DescriptionImport": {
     "message": "Import a file with exported profiles here to re-create profiles exported on a different device or browser. Please make sure to set the correct sync folders again after importing."

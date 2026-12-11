@@ -7,7 +7,7 @@
       {{ t('LabelRemoveaccount') }}
     </div>
     <div class="caption">
-      {{ t('DescriptionRemoveaccount') }}
+      {{ isBrowser ? t('DescriptionRemoveaccount') : t('DescriptionRemoveaccountnative') }}
     </div>
     <v-btn
       small
@@ -24,7 +24,7 @@ export default {
   name: 'OptionDeleteAccount',
   methods: {
     onClick() {
-      if (window.confirm('Do you really want to remove this account?')) {
+      if (window.confirm(this.isBrowser ? this.t('ConfirmRemoveaccount') : this.t('ConfirmRemoveaccountnative'))) {
         this.$emit('click')
       }
     }
