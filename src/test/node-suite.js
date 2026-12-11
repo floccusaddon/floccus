@@ -9,6 +9,7 @@ export async function registerNodeSuite() {
   await import('./serializers.test.js')
   await import('./shared_urls.test.js')
   await import('./sync_schedule.test.js')
+  await import('./quick_setup.test.js')
   await import('./local_tabs.test.js')
   await import('./unsupported_items.test.js')
   await import('./diff.test.js')

@@ -1,5 +1,36 @@
 # Changelog
 
+## [] - 2026-12-11
+
+### New
+* [native] feat: Add support for syncing tags for GoogleDrive, Dropbox, WebDAV and Git adapters
+* feat(sync): Commit the server plan before applying the local plan (thanks to @gujunxiang)
+* feat(git): Conditional writes, conflict retry, best-effort lease (thanks to @gujunxiang)
+* feat(tabs): Add option to ignore pinned tabs
+* feat(BrowserController): Improve UX by opening the extension overview in a tab upon installation
+* enh: Add Wero and Bank wire options to donation options
+
+### Fixed
+* [native] fix: "Cannot call includes on non-string" Error
+* [native] fix(AddBookmarkIntent): Accept URLs without schemes
+* [native] fix(notifications): Actually remove delivered notifications
+* [native] fix(OptionDeleteAccount): Correct messages to no longer indicate bookmarks will stay intact
+* fix(sync): Preserve cache, mappings and continuation on failed syncs (thanks to @gujunxiang)
+* fix(sync): Reset clears the continuation; git keeps state on read errors and lease mishaps (thanks to @gujunxiang)
+* fix(sync): Do not persist server reorders before their commit (thanks to @gujunxiang)
+* fix(Account#sync): Fix race condition in persistProgress
+* fix(Git): Trust an accepted push even if we can't read the remote afterward
+* fix(S3): Turn weak ETags into strong ones
+* fix(karakeep): Test the connection with an endpoint the sync scopes cover (thanks to @tioan)
+* fix(karakeep): Add a hint about needed API scopes
+* fix(KaraKeep,Linkwarden): Normalize baseURL
+* fix(LocalTabs): Avoid navigating tabs when their URL is unchanged (thanks to Hans Puac)
+* fix(Logger): Truncate log entries where appropriate, to avoid gigantuous logs that freeze the browser
+* fix(OptionSyncFolder): Display a message if the browser doesn't support bookmark sync
+* fix(messages): Improve wording for ignored bookmarks warning
+* Translation updates
+* Dependency updates
+
 ## [5.14.0] - 2026-11-20
 
 ### New

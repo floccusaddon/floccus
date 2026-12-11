@@ -1125,5 +1125,143 @@
   },
   "DescriptionIgnoredBookmarks": {
     "message": "{0} bookmarks were left out of the last sync, because their URLs are not supported by this sync method. The debug logs list them under 'Ignoring … local bookmarks the server does not accept'. Download the unredacted log to see their URLs."
+  },
+  "LabelNewProfile": {
+    "message": "Set up a new profile"
+  },
+  "LabelQuickSetup": {
+    "message": "Quick setup"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Tell floccus what you want to do and where to keep your bookmarks. Floccus chooses sensible settings for everything else; you can review them before the profile is created."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Advanced setup"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Choose from all sync methods and configure every setting yourself."
+  },
+  "LabelSetupImport": {
+    "message": "I already use floccus on another device"
+  },
+  "DescriptionSetupImport": {
+    "message": "Export your profiles on your other device and import them here, so that both use the same settings. You will only need to choose the local folder again and, for Google Drive and Dropbox, log in again."
+  },
+  "LabelQuickUseCase": {
+    "message": "What do you want to do?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Sync my bookmarks"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Keep a bookmarks folder the same on all your browsers and devices."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Sync my tabs between devices"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "All your browsers share one set of open tabs: opening or closing a tab on one device opens or closes it on the others. Works best if you use one device at a time."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Back up this browser's tabs"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Regularly upload the open tabs of this browser into a folder of its own on the server. Every device keeps its own folder, and you can view all of them with \"Show tabs from other devices\"."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Move my tabs by hand"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus never syncs your tabs on its own. When you switch devices, choose \"Push up once\" on the device you leave and \"Pull down once\" on the one you switch to."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Show tabs from other devices"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Download the tabs that your other devices sync or back up into a bookmarks folder, without changing them."
+  },
+  "LabelDeviceName": {
+    "message": "Device name"
+  },
+  "DescriptionDeviceName": {
+    "message": "The name of the folder on the server that holds the tabs of this browser."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Tabs from other devices"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "This folder is not empty. Its contents will be replaced by what is on the server."
+  },
+  "LabelNewFolder": {
+    "message": "New folder"
+  },
+  "LabelNewFolderName": {
+    "message": "Folder name"
+  },
+  "DescriptionNewFolder": {
+    "message": "The new folder is created inside the selected folder."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Could not create a folder here. Select a different folder."
+  },
+  "LabelEncrypt": {
+    "message": "Encrypt my bookmarks"
+  },
+  "DescriptionEncrypt": {
+    "message": "Encrypt your bookmarks with a passphrase before they are uploaded, so that only your devices can read them."
+  },
+  "LabelQuickSummary": {
+    "message": "Ready to create your profile"
+  },
+  "DescriptionQuickSummary": {
+    "message": "You can change all of these later in the profile settings, or right away with \"Customize\"."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Sync method"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Account"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Syncs"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Only when you start it"
+  },
+  "LabelCustomize": {
+    "message": "Customize"
+  },
+  "LabelCreate": {
+    "message": "Create"
+  },
+  "LabelYes": {
+    "message": "Yes"
+  },
+  "LabelNo": {
+    "message": "No"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Bookmarks"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Tabs"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Tabs backup ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Tabs"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Tabs from other devices"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Which bookmarks folder do you want to sync?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "What is this device called?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Do you want to encrypt your bookmarks?"
   }
 }
