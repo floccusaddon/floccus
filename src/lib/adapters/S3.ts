@@ -294,6 +294,19 @@ export default class S3Adapter extends CachingAdapter {
     throw new HttpError(res.status, method)
   }
 
+  /**
+   * The strong form of an ETag from a GET, for use in If-Match. Proxies that
+   * compress the response (Cloudflare in front of R2, nginx' gzip) mark the
+   * ETag weak by prefixing W/ but keep its value, and If-Match compares
+   * strongly, so the weak tag would never match (#2451). Keeping the value is
+   * what these proxies do, not what RFC 9110 requires; should a server send a
+   * weak tag with a different value, the write fails with 412 just as it would
+   * with the weak tag.
+   */
+  static toStrongEtag(etag: string | undefined): string | null {
+    return etag ? etag.replace(/^W\//, '') : null
+  }
+
   static isConditionUnsupported(res: IS3Response): boolean {
     return res.status === 501 || (res.status === 400 && S3Adapter.getErrorCode(res) === 'NotImplemented')
   }
@@ -345,7 +358,7 @@ export default class S3Adapter extends CachingAdapter {
         throw new ResourceLockedError()
       }
       // The lock is stale: take it over, unless someone else beats us to it
-      await this.setLock({ ifMatch: res.headers['etag'] })
+      await this.setLock({ ifMatch: S3Adapter.toStrongEtag(res.headers['etag']) })
     } else if (res.status === 404) {
       await this.setLock({ ifNoneMatch: true })
     } else {
@@ -421,7 +434,7 @@ export default class S3Adapter extends CachingAdapter {
       throw new HttpError(res.status, 'GET')
     }
 
-    this.remoteEtag = res.headers['etag'] || null
+    this.remoteEtag = S3Adapter.toStrongEtag(res.headers['etag'])
     let xmlDocText = res.data
 
     if (this.server.passphrase) {
