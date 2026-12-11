@@ -548,7 +548,9 @@ export default class GoogleDriveAdapter extends CachingAdapter {
     return {
       status: res.status,
       json: () => Promise.resolve(res.data),
-      text: () => Promise.resolve(res.data),
+      // CapacitorHttp parses the body of a response served as application/json,
+      // whatever responseType says (#2453)
+      text: () => Promise.resolve(res.data !== null && typeof res.data === 'object' ? JSON.stringify(res.data) : res.data),
     }
   }
 

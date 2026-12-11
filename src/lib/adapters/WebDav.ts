@@ -891,6 +891,12 @@ export default class WebDavAdapter extends CachingAdapter {
       throw new HttpError(res.status, 'GET')
     }
 
+    // CapacitorHttp parses the body of a response served as application/json,
+    // whatever responseType says -- and an encrypted bookmarks file is JSON (#2453)
+    if (res.data !== null && typeof res.data === 'object') {
+      res.data = JSON.stringify(res.data)
+    }
+
     return res
   }
 }
