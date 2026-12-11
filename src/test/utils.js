@@ -114,6 +114,10 @@ export function getEnv() {
       FakeNcBookmarksAdapter.getDefaultValues(),
       FakeFileSnapshotAdapter.getDefaultValues(),
       {
+        ...FakeFileSnapshotAdapter.getDefaultValues(),
+        bookmark_file_folder: SUBFOLDER,
+      },
+      {
         ...FakeAdapter.getDefaultValues(),
         noCache: true,
       },
@@ -125,7 +129,7 @@ export function getEnv() {
       {
         type: 'nextcloud-bookmarks',
         url: SERVER,
-        serverRoot: '/my folder/some subfolder',
+        serverRoot: SUBFOLDER,
         ...CREDENTIALS,
       },
       {
@@ -133,6 +137,14 @@ export function getEnv() {
         url: `${SERVER}/remote.php/webdav/`,
         bookmark_file: 'bookmarks书签.xbel',
         bookmark_file_type: 'xbel',
+        ...CREDENTIALS,
+      },
+      {
+        type: 'webdav',
+        url: `${SERVER}/remote.php/webdav/`,
+        bookmark_file: 'bookmarks书签.xbel',
+        bookmark_file_type: 'xbel',
+        bookmark_file_folder: SUBFOLDER,
         ...CREDENTIALS,
       },
       {
@@ -165,6 +177,12 @@ export function getEnv() {
       },
       {
         ...S3,
+        bookmark_file: 'floccus/bookmarks书签.xbel',
+        bookmark_file_type: 'xbel',
+        bookmark_file_folder: SUBFOLDER,
+      },
+      {
+        ...S3,
         bookmark_file: 'floccus/bookmarks书签-encrypted.xbel',
         bookmark_file_type: 'xbel',
         passphrase: testRandom.float(),
@@ -192,6 +210,15 @@ export function getEnv() {
         type: 'git',
         url: `${SERVER}/test.git`,
         branch: 'main',
+        bookmark_file: 'bookmarks书签.xbel',
+        bookmark_file_type: 'xbel',
+        bookmark_file_folder: SUBFOLDER,
+        ...CREDENTIALS,
+      },
+      {
+        type: 'git',
+        url: `${SERVER}/test.git`,
+        branch: 'main',
         bookmark_file: 'bookmarks书签.html',
         bookmark_file_type: 'html',
         ...CREDENTIALS,
@@ -205,12 +232,26 @@ export function getEnv() {
       {
         type: 'google-drive',
         bookmark_file: Math.random() + '_书签.xbel',
+        bookmark_file_folder: SUBFOLDER,
+        password: '',
+        refreshToken: CREDENTIALS.password,
+      },
+      {
+        type: 'google-drive',
+        bookmark_file: Math.random() + '_书签.xbel',
         password: testRandom.float(),
         refreshToken: CREDENTIALS.password,
       },
       {
         type: 'dropbox',
         bookmark_file: Math.random() + '_书签.xbel',
+        password: '',
+        refreshToken: CREDENTIALS.password,
+      },
+      {
+        type: 'dropbox',
+        bookmark_file: Math.random() + '_书签.xbel',
+        bookmark_file_folder: SUBFOLDER,
         password: '',
         refreshToken: CREDENTIALS.password,
       },
@@ -687,6 +728,18 @@ export async function syncAccountWithInterrupts(account) {
       await syncAccountWithInterrupts(account)
     }
   }
+}
+
+// The backends that keep all bookmarks in one file, see `bookmark_file_folder`
+export const FILE_BACKENDS = ['webdav', 's3', 'git', 'google-drive', 'dropbox', 'fake-file-snapshot']
+
+// The matrix runs some backends a second time with only a folder of the
+// server synced: `serverRoot` for nextcloud-bookmarks, `bookmark_file_folder`
+// for the file backends. The suites call them "subfolder" in their names.
+export const SUBFOLDER = '/my folder/some subfolder'
+
+export function isSubfolderAccount(ACCOUNT_DATA) {
+  return Boolean(ACCOUNT_DATA.serverRoot || ACCOUNT_DATA.bookmark_file_folder)
 }
 
 export function stringifyAccountData(ACCOUNT_DATA) {

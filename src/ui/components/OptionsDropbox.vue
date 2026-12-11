@@ -51,6 +51,9 @@
           :hint="t('DescriptionBookmarksfiledropbox')"
           :persistent-hint="true"
           @input="$emit('update:bookmark_file', $event)" />
+        <OptionFileFolder
+          :value="bookmark_file_folder"
+          @input="$emit('update:bookmark_file_folder', $event)" />
         <OptionPassphrase
           :value="password"
           @input="$emit('update:password', $event)" />
@@ -166,6 +169,7 @@
 </template>
 
 <script>
+import OptionFileFolder from './OptionFileFolder.vue'
 import OptionSyncInterval from './OptionSyncInterval'
 import OptionResetCache from './OptionResetCache'
 import OptionSyncStrategy from './OptionSyncStrategy'
@@ -185,6 +189,7 @@ import OptionNotifyOnly from './OptionNotifyOnly.vue'
 export default {
   name: 'OptionsDropbox',
   components: {
+    OptionFileFolder,
     OptionSyncOnStartup,
     OptionNotifyOnly,
     OptionSyncIntervalEnabled,
@@ -210,6 +215,7 @@ export default {
     'syncInterval',
     'strategy',
     'bookmark_file',
+    'bookmark_file_folder',
     'nestedSync',
     'ignorePinnedTabs',
     'failsafe',

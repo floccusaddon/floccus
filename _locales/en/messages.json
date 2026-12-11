@@ -1166,7 +1166,7 @@
     "message": "Back up this browser's tabs"
   },
   "DescriptionQuickUseCasetabsBackup": {
-    "message": "Regularly upload the open tabs of this browser into a folder of its own on the server. Every device keeps its own folder, and you can view all of them with \"Show tabs from other devices\"."
+    "message": "Regularly upload the open tabs of this browser into a folder of its own on the server. Every device that you set up like this keeps its own folder, and you can view all of them with \"Show tabs from other devices\"."
   },
   "LabelQuickUseCasetabsByHand": {
     "message": "Move my tabs by hand"
@@ -1178,7 +1178,7 @@
     "message": "Show tabs from other devices"
   },
   "DescriptionQuickUseCasetabsViewer": {
-    "message": "Download the tabs that your other devices sync or back up into a bookmarks folder, without changing them."
+    "message": "Download the tabs that your other devices back up with \"Back up this browser's tabs\" into a bookmarks folder, one folder per device, without changing them."
   },
   "LabelDeviceName": {
     "message": "Device name"
@@ -1263,5 +1263,11 @@
   },
   "LabelQuickTargetEncryption": {
     "message": "Do you want to encrypt your bookmarks?"
+  },
+  "LabelFileFolder": {
+    "message": "Folder in the bookmarks file"
+  },
+  "DescriptionFileFolder": {
+    "message": "Only sync this folder of the bookmarks file, e.g. /Device tabs/Laptop, and leave the rest of the file alone. Folders that don't exist yet are created. Leave empty to sync the whole file."
   }
 }

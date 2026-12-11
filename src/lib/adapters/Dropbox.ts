@@ -276,6 +276,8 @@ export default class DropboxAdapter extends CachingAdapter {
       password: '',
       refreshToken: null,
       bookmark_file: 'bookmarks.xbel',
+      // a top-level folder of the file to sync instead of all of it
+      bookmark_file_folder: '',
       allowNetwork: false,
     }
   }
@@ -395,7 +397,7 @@ export default class DropboxAdapter extends CachingAdapter {
       }
 
       const parsed = XbelSerializer.deserializeFile(xmlDocText)
-      this.bookmarksCache = parsed.tree
+      this.loadFileTree(parsed.tree)
       if (parsed.persistIds) {
         // Store the ids derived for some of the items, see mustPersistDerivedIds
         this.alwaysUpload = true
@@ -439,7 +441,7 @@ export default class DropboxAdapter extends CachingAdapter {
    * Gets XBEL content from bookmarks cache to create bookmarks.xbel file
    */
   async getXBELContent() {
-    let xbel = createXBEL(this.bookmarksCache, this.highestId)
+    let xbel = createXBEL(this.getFileTree(), this.highestId)
 
     if (this.server.password) {
       const salt = Crypto.bufferToHexstr(Crypto.getRandomBytes(64))
@@ -462,6 +464,7 @@ export default class DropboxAdapter extends CachingAdapter {
 
       if (!this.fileId) {
         await this.createFile(await this.getXBELContent(), this.server.bookmark_file)
+        this.onFileWritten()
         // createFile sets fileId; keep it so a later commit (the reorderings)
         // uploads into the same file instead of creating a second one
         this.initialTreeHash = newTreeHash
@@ -469,9 +472,10 @@ export default class DropboxAdapter extends CachingAdapter {
         return newTreeHash
       }
 
-      if (newTreeHash !== this.initialTreeHash || this.alwaysUpload) {
+      if (newTreeHash !== this.initialTreeHash || this.alwaysUpload || this.mustWriteFile()) {
         await this.uploadFile(this.fileId, await this.getXBELContent())
         this.alwaysUpload = false // reset flag
+        this.onFileWritten()
       } else {
         Logger.log('No changes to the server version necessary')
       }

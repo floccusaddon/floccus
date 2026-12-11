@@ -13,28 +13,35 @@ describe('QuickSetup', function() {
     expect(getQuickUseCases(false)).to.deep.equal(['bookmarks', 'tabsViewer'])
   })
 
-  it('leaves karakeep out for tabs and per-device backups to folder-based services', function() {
+  it('leaves karakeep out for tabs', function() {
     expect(getQuickServices('bookmarks')).to.include('karakeep')
-    expect(getQuickServices('tabs')).not.to.include('karakeep')
-    expect(getQuickServices('tabsViewer')).not.to.include('karakeep')
-    expect(getQuickServices('tabsBackup')).to.deep.equal(['nextcloud-bookmarks', 'linkwarden'])
+    for (const useCase of ['tabs', 'tabsBackup', 'tabsByHand', 'tabsViewer']) {
+      expect(getQuickServices(useCase)).not.to.include('karakeep')
+      expect(getQuickServices(useCase)).to.include.members(['nextcloud-bookmarks', 'linkwarden', 'webdav', 'google-drive', 'dropbox'])
+    }
   })
 
-  it('points the tab viewer at the spot the tab profiles write to', function() {
+  it('points the tab viewer at the device backups, apart from the shared tabs', function() {
     for (const service of ['nextcloud-bookmarks', 'linkwarden', 'webdav', 'google-drive']) {
-      expect(getQuickServerLocation('tabsViewer', service)).to.deep.equal(getQuickServerLocation('tabs', service))
       expect(getQuickServerLocation('tabsByHand', service)).to.deep.equal(getQuickServerLocation('tabs', service))
+      expect(getQuickServerLocation('tabsViewer', service)).not.to.deep.equal(getQuickServerLocation('tabs', service))
     }
+    expect(getQuickServerLocation('tabsViewer', 'nextcloud-bookmarks')).to.deep.equal({ serverRoot: '/Device tabs' })
     expect(getQuickServerLocation('tabsBackup', 'nextcloud-bookmarks', 'Firefox/Linux'))
-      .to.deep.equal({ serverRoot: '/Tabs/Firefox-Linux' })
+      .to.deep.equal({ serverRoot: '/Device tabs/Firefox-Linux' })
     expect(getQuickServerLocation('tabsBackup', 'linkwarden', 'Work laptop'))
-      .to.deep.equal({ serverFolder: 'Floccus Tabs/Work laptop' })
+      .to.deep.equal({ serverFolder: 'Floccus Device Tabs/Work laptop' })
+    // the file services keep all devices in one file, each in its own folder
+    expect(getQuickServerLocation('tabsBackup', 'dropbox', 'Work laptop'))
+      .to.deep.equal({ bookmark_file: 'device-tabs.xbel', bookmark_file_folder: '/Work laptop' })
+    expect(getQuickServerLocation('tabsViewer', 'dropbox'))
+      .to.deep.equal({ bookmark_file: 'device-tabs.xbel', bookmark_file_folder: '' })
   })
 
   it('keeps bookmarks where the advanced setup puts them by default', function() {
     expect(getQuickServerLocation('bookmarks', 'nextcloud-bookmarks')).to.deep.equal({ serverRoot: '' })
     expect(getQuickServerLocation('bookmarks', 'karakeep')).to.deep.equal({ serverFolder: 'Floccus' })
-    expect(getQuickServerLocation('bookmarks', 'dropbox')).to.deep.equal({ bookmark_file: 'bookmarks.xbel' })
+    expect(getQuickServerLocation('bookmarks', 'dropbox')).to.deep.equal({ bookmark_file: 'bookmarks.xbel', bookmark_file_folder: '' })
   })
 
   it('follows the tabs guide for sync behavior', function() {

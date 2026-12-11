@@ -702,6 +702,7 @@
                 :label="t('LabelBookmarksfile')"
                 :hint="t('DescriptionBookmarksfile')"
                 :persistent-hint="true" />
+              <OptionFileFolder v-model="bookmark_file_folder" />
               <OptionFileType v-model="bookmark_file_type" />
             </template>
 
@@ -720,6 +721,7 @@
                 :label="t('LabelBookmarksfile')"
                 :hint="t('DescriptionBookmarksfiles3')"
                 :persistent-hint="true" />
+              <OptionFileFolder v-model="bookmark_file_folder" />
               <OptionFileType v-model="bookmark_file_type" />
             </template>
 
@@ -738,6 +740,7 @@
                 :label="t('LabelBookmarksfile')"
                 :hint="t('DescriptionBookmarksfilegit')"
                 :persistent-hint="true" />
+              <OptionFileFolder v-model="bookmark_file_folder" />
               <OptionFileType v-model="bookmark_file_type" />
               <v-text-field
                 v-model="branch"
@@ -759,6 +762,7 @@
                 :label="t('LabelBookmarksfile')"
                 :hint="t('DescriptionBookmarksfilegoogle')"
                 :persistent-hint="true" />
+              <OptionFileFolder v-model="bookmark_file_folder" />
               <v-text-field
                 v-model="passphrase"
                 :type="showPassphrase ? 'text' : 'password'"
@@ -798,6 +802,7 @@
                 :label="t('LabelBookmarksfile')"
                 :hint="t('DescriptionBookmarksfiledropbox')"
                 :persistent-hint="true" />
+              <OptionFileFolder v-model="bookmark_file_folder" />
               <v-text-field
                 v-model="passphrase"
                 :type="showPassphrase ? 'text' : 'password'"
@@ -1048,6 +1053,7 @@ import OptionAutoSync from '../components/OptionAutoSync.vue'
 import OptionClientCert from '../components/OptionClientCert.vue'
 import OptionSyncOnStartup from '../components/OptionSyncOnStartup.vue'
 import OptionNotifyOnly from '../components/OptionNotifyOnly.vue'
+import OptionFileFolder from '../components/OptionFileFolder.vue'
 import {
   FILE_SERVICES,
   TAB_USE_CASES,
@@ -1072,6 +1078,7 @@ const USE_CASE_ICONS = {
 export default {
   name: 'NewAccount',
   components: {
+    OptionFileFolder,
     OptionSyncOnStartup,
     OptionNotifyOnly,
     OptionClientCert,
@@ -1107,6 +1114,7 @@ export default {
       refreshToken: '',
       bookmark_file: 'bookmarks.xbel',
       bookmark_file_type: 'xbel',
+      bookmark_file_folder: '',
       serverFolder: 'Floccus',
       serverRoot: '',
       localRoot: null,
@@ -1264,6 +1272,9 @@ export default {
         items.push({ label: this.t('LabelServerfolder'), value: this.serverFolder })
       } else {
         items.push({ label: this.t('LabelBookmarksfile'), value: this.bookmark_file })
+        if (this.bookmark_file_folder) {
+          items.push({ label: this.t('LabelFileFolder'), value: this.bookmark_file_folder })
+        }
       }
       if (this.isBrowser) {
         items.push({
@@ -1479,6 +1490,7 @@ export default {
           this.adapter === 'dropbox' ||
           this.adapter === 'git') && {
           bookmark_file_type: this.bookmark_file_type,
+          bookmark_file_folder: this.bookmark_file_folder,
         }),
         ...(this.adapter === 'google-drive' && {
           refreshToken: this.refreshToken,

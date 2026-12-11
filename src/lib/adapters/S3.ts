@@ -89,6 +89,8 @@ export default class S3Adapter extends CachingAdapter {
       username: '',
       password: '',
       bookmark_file: 'bookmarks.xbel',
+      // a top-level folder of the file to sync instead of all of it
+      bookmark_file_folder: '',
       bookmark_file_type: 'xbel',
       passphrase: '',
       allowNetwork: false,
@@ -470,13 +472,13 @@ export default class S3Adapter extends CachingAdapter {
         if (!xmlDocText.includes('<?xml version="1.0" encoding="UTF-8"?>')) {
           throw new FileUnreadableError()
         }
-        this.bookmarksCache = XbelSerializer.deserialize(xmlDocText)
+        this.loadFileTree(XbelSerializer.deserialize(xmlDocText))
         break
       case 'html':
         if (!xmlDocText.includes('<!DOCTYPE NETSCAPE-Bookmark-file-1>')) {
           throw new FileUnreadableError()
         }
-        this.bookmarksCache = Html.deserialize(xmlDocText)
+        this.loadFileTree(Html.deserialize(xmlDocText))
         break
       default:
         throw new Error('Invalid bookmark file type')
@@ -567,10 +569,11 @@ export default class S3Adapter extends CachingAdapter {
     try {
       this.bookmarksCache = this.bookmarksCache.clone(false)
       const newTreeHash = await this.bookmarksCache.hash(this.hashSettings)
-      if (newTreeHash !== this.initialTreeHash) {
+      if (newTreeHash !== this.initialTreeHash || this.mustWriteFile()) {
+        const fileTree = this.getFileTree()
         let content = this.server.bookmark_file_type === 'xbel'
-          ? createXBEL(this.bookmarksCache, this.highestId)
-          : createHTML(this.bookmarksCache, this.highestId)
+          ? createXBEL(fileTree, this.highestId)
+          : createHTML(fileTree, this.highestId)
         if (this.server.passphrase) {
           const salt = Crypto.bufferToHexstr(Crypto.getRandomBytes(64))
           const ciphertext = await Crypto.encryptAES(this.server.passphrase, content, salt)
@@ -589,6 +592,7 @@ export default class S3Adapter extends CachingAdapter {
           throw new RemoteFileChangedError()
         }
         this.remoteEtag = res.headers['etag'] || null
+        this.onFileWritten()
       } else {
         Logger.log('No changes to the server version necessary')
       }

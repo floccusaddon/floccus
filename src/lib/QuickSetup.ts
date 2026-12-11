@@ -22,18 +22,24 @@ export const TAB_USE_CASES: TQuickUseCase[] = ['tabs', 'tabsBackup', 'tabsByHand
 
 const ALL_SERVICES = ['nextcloud-bookmarks', 'linkwarden', 'karakeep', 'webdav', 'google-drive', 'dropbox']
 
-/**
- * Services whose single bookmarks file can't hold a folder per device yet:
- * `tabsBackup` needs a server location of its own per device, which today
- * only the folder-based services can give it.
- */
-const PER_DEVICE_SERVICES = ['nextcloud-bookmarks', 'linkwarden']
-
 export const FILE_SERVICES = ['webdav', 'google-drive', 'dropbox']
 
+/**
+ * The tabs that all devices share ("tabs", "tabsByHand"): every top-level
+ * folder in there is a window
+ */
 export const TABS_FILE = 'tabs.xbel'
 export const TABS_NEXTCLOUD_FOLDER = '/Tabs'
 export const TABS_COLLECTION = 'Floccus Tabs'
+
+/**
+ * The per-device tab backups ("tabsBackup") and what "tabsViewer" shows: one
+ * top-level folder per device. Kept apart from the shared tabs, whose profiles
+ * would otherwise open every device's backup as windows of their own.
+ */
+export const DEVICE_TABS_FILE = 'device-tabs.xbel'
+export const DEVICE_TABS_NEXTCLOUD_FOLDER = '/Device tabs'
+export const DEVICE_TABS_COLLECTION = 'Floccus Device Tabs'
 
 export function getQuickUseCases(isBrowser: boolean): TQuickUseCase[] {
   return isBrowser ? QUICK_USE_CASES : QUICK_USE_CASES.filter(u => !TAB_USE_CASES.includes(u))
@@ -46,9 +52,6 @@ export function getQuickUseCases(isBrowser: boolean): TQuickUseCase[] {
 export function getQuickServices(useCase: TQuickUseCase): string[] {
   if (useCase === 'bookmarks') {
     return ALL_SERVICES
-  }
-  if (useCase === 'tabsBackup') {
-    return PER_DEVICE_SERVICES
   }
   return ALL_SERVICES.filter(s => s !== 'karakeep')
 }
@@ -65,7 +68,6 @@ export function sanitizeDeviceName(name: string): string {
  * Where on the server a use case keeps its bookmarks
  */
 export function getQuickServerLocation(useCase: TQuickUseCase, service: string, deviceName = ''): Record<string, string> {
-  const device = sanitizeDeviceName(deviceName)
   if (useCase === 'bookmarks') {
     switch (service) {
       case 'nextcloud-bookmarks':
@@ -74,20 +76,29 @@ export function getQuickServerLocation(useCase: TQuickUseCase, service: string, 
       case 'karakeep':
         return { serverFolder: 'Floccus' }
       default:
-        return { bookmark_file: 'bookmarks.xbel' }
+        return { bookmark_file: 'bookmarks.xbel', bookmark_file_folder: '' }
     }
   }
+  if (useCase === 'tabs' || useCase === 'tabsByHand') {
+    switch (service) {
+      case 'nextcloud-bookmarks':
+        return { serverRoot: TABS_NEXTCLOUD_FOLDER }
+      case 'linkwarden':
+        return { serverFolder: TABS_COLLECTION }
+      default:
+        return { bookmark_file: TABS_FILE, bookmark_file_folder: '' }
+    }
+  }
+  // tabsBackup writes its own device's folder, tabsViewer reads all of them
+  const device = useCase === 'tabsBackup' ? sanitizeDeviceName(deviceName) : ''
   switch (service) {
     case 'nextcloud-bookmarks':
-      return {
-        serverRoot: useCase === 'tabsBackup' ? `${TABS_NEXTCLOUD_FOLDER}/${device}` : TABS_NEXTCLOUD_FOLDER,
-      }
+      return { serverRoot: device ? `${DEVICE_TABS_NEXTCLOUD_FOLDER}/${device}` : DEVICE_TABS_NEXTCLOUD_FOLDER }
     case 'linkwarden':
-      return {
-        serverFolder: useCase === 'tabsBackup' ? `${TABS_COLLECTION}/${device}` : TABS_COLLECTION,
-      }
+      return { serverFolder: device ? `${DEVICE_TABS_COLLECTION}/${device}` : DEVICE_TABS_COLLECTION }
     default:
-      return { bookmark_file: TABS_FILE }
+      // One file, in which the profile owns only its device's folder
+      return { bookmark_file: DEVICE_TABS_FILE, bookmark_file_folder: device ? `/${device}` : '' }
   }
 }
 

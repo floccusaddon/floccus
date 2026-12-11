@@ -49,6 +49,8 @@ export default class WebDavAdapter extends CachingAdapter {
       username: 'bob',
       password: 's3cret',
       bookmark_file: 'bookmarks.xbel',
+      // a top-level folder of the file to sync instead of all of it
+      bookmark_file_folder: '',
       bookmark_file_type: 'xbel',
       includeCredentials: false,
       allowRedirects: false,
@@ -285,7 +287,7 @@ export default class WebDavAdapter extends CachingAdapter {
         default:
           throw new Error('Invalid bookmark file type')
       }
-      this.bookmarksCache = file.tree
+      this.loadFileTree(file.tree)
       this.alwaysUpload = file.persistIds
     }
 
@@ -373,16 +375,18 @@ export default class WebDavAdapter extends CachingAdapter {
     try {
       this.bookmarksCache = this.bookmarksCache.clone(false)
       const newTreeHash = await this.bookmarksCache.hash(this.hashSettings)
-      if (newTreeHash !== this.initialTreeHash || this.alwaysUpload) {
+      if (newTreeHash !== this.initialTreeHash || this.alwaysUpload || this.mustWriteFile()) {
         this.alwaysUpload = false
         const fullUrl = this.getBookmarkURL()
-        let xbel = this.server.bookmark_file_type === 'xbel' ? createXBEL(this.bookmarksCache, this.highestId) : createHTML(this.bookmarksCache, this.highestId)
+        const fileTree = this.getFileTree()
+        let xbel = this.server.bookmark_file_type === 'xbel' ? createXBEL(fileTree, this.highestId) : createHTML(fileTree, this.highestId)
         if (this.server.passphrase) {
           const salt = Crypto.bufferToHexstr(Crypto.getRandomBytes(64))
           const ciphertext = await Crypto.encryptAES(this.server.passphrase, xbel, salt)
           xbel = JSON.stringify({ciphertext, salt})
         }
         await this.uploadBookmarkFile(fullUrl, this.server.bookmark_file_type === 'xbel' ? 'application/xml' : 'text/html', xbel)
+        this.onFileWritten()
       } else {
         Logger.log('No changes to the server version necessary')
       }
