@@ -7,10 +7,8 @@ import { STATUS_ALLGOOD, STATUS_DISABLED, STATUS_ERROR, STATUS_SYNCING } from '.
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { i18n } from './I18n'
 import ScreenWakeLock from './ScreenWakeLock'
-import { isSyncDue } from '../SyncSchedule'
 
 const INACTIVITY_TIMEOUT = 1000 * 7
-const NETWORK_SETTLE_TIMEOUT = 1000 * 5
 
 class AlarmManager {
   constructor(ctl) {
@@ -20,17 +18,7 @@ class AlarmManager {
     setInterval(() => this.checkStorage(), 30 * 1000)
 
     Network.addListener('networkStatusChange', status => {
-      if (status.connected) {
-        const restored = !this.backgroundSyncEnabled
-        this.backgroundSyncEnabled = true
-        if (restored) {
-          // Retry failed syncs right away instead of waiting out the backoff,
-          // once the network had a moment to settle
-          setTimeout(() => this.checkSync(true), NETWORK_SETTLE_TIMEOUT)
-        }
-      } else {
-        this.backgroundSyncEnabled = false
-      }
+      this.backgroundSyncEnabled = status.connected
     })
   }
 
@@ -39,16 +27,20 @@ class AlarmManager {
   }
 
   /**
-   * @param {boolean} networkRestored - the connection just came back, see isSyncDue
+   * Starts the syncs that are waiting for their turn: a profile is flagged
+   * `scheduled` when it was asked to sync while another one was syncing, or
+   * when it found the server locked. Nothing else syncs by itself here --
+   * there is no interval sync on mobile, and a failed sync is not retried
+   * until the user syncs again (or edits something, or restarts the app).
    */
-  async checkSync(networkRestored = false) {
+  async checkSync() {
     if (!this.backgroundSyncEnabled) {
       return
     }
     const accounts = await NativeAccountStorage.getAllAccounts()
     for (let accountId of accounts) {
       const account = await Account.get(accountId)
-      if (isSyncDue(account.getData(), Date.now(), true, networkRestored)) {
+      if (account.getData().scheduled) {
         await this.ctl.scheduleSync(accountId)
       }
     }
