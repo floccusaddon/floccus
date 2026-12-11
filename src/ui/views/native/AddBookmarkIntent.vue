@@ -97,7 +97,8 @@
               v-model="url"
               :error="Boolean(urlError)"
               :error-messages="urlError"
-              :label="t('LabelLink')" />
+              :label="t('LabelLink')"
+              @blur="onUrlBlur" />
           </template>
           <v-combobox
             v-if="supportsTags"
@@ -146,6 +147,7 @@ import { SendIntent } from '@mindlib-capacitor/send-intent'
 import { CapacitorHttp as Http } from '@capacitor/core'
 import Logger from '../../../lib/Logger'
 import { isHttpUrl } from '../../../lib/getFavicon'
+import { completeUrl } from '../../../lib/SharedUrls'
 
 // Waiting longer than this for an unresponsive site isn't worth it: the user
 // can type a title themselves in the meantime
@@ -309,7 +311,7 @@ export default {
         } else {
           await this.$store.dispatch(actions.CREATE_BOOKMARK, {
             accountId: this.id,
-            bookmark: this.newBookmark(this.title, this.url),
+            bookmark: this.newBookmark(this.title, completeUrl(this.url)),
           })
         }
       } finally {
@@ -351,7 +353,7 @@ export default {
     },
     async fetchTitle(url) {
       this.fetchingTitle = true
-      const title = await this.loadTitle(url)
+      const title = await this.loadTitle(completeUrl(url) || url)
       this.fetchingTitle = false
       // Don't overwrite what the user has entered while we were waiting
       if (title && !this.title && url === this.url) {
@@ -406,7 +408,7 @@ export default {
       const url = this.url
       const found = await this.$store.dispatch(actions.FIND_BOOKMARK_BY_URL, {
         accountId: this.id,
-        url,
+        url: completeUrl(url) || url,
       })
       // The field is editable while we're querying
       if (url === this.url) {
@@ -414,14 +416,15 @@ export default {
       }
     },
     checkUrl(url) {
-      try {
-        // eslint-disable-next-line
-        new URL(url)
-        return null
-      } catch (e) {
-        return 'Invalid URL'
+      return completeUrl(url) ? null : this.t('ErrorInvalidurl')
+    },
+    onUrlBlur() {
+      // Show the user what we're going to store, e.g. `https://example.com` for `example.com`
+      const url = completeUrl(this.url)
+      if (url) {
+        this.url = url
       }
-    }
+    },
   }
 }
 </script>

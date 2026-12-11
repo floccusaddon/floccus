@@ -18,7 +18,8 @@
           v-model="temporaryUrl"
           :error="Boolean(urlError)"
           :error-messages="urlError"
-          :label="t('LabelLink')" />
+          :label="t('LabelLink')"
+          @blur="onUrlBlur" />
         <v-combobox
           v-if="supportsTags"
           v-model="temporaryTags"
@@ -73,6 +74,7 @@
 
 <script>
 import DialogChooseFolder from './DialogChooseFolder'
+import { completeUrl } from '../../../lib/SharedUrls'
 export default {
   name: 'DialogEditBookmark',
   components: { DialogChooseFolder },
@@ -125,13 +127,7 @@ export default {
   },
   watch: {
     temporaryUrl() {
-      this.urlError = null
-      try {
-        // eslint-disable-next-line
-        new URL(this.temporaryUrl)
-      } catch (e) {
-        this.urlError = 'Invalid URL'
-      }
+      this.urlError = completeUrl(this.temporaryUrl) ? null : this.t('ErrorInvalidurl')
     },
     display() {
       if (!this.display) {
@@ -151,7 +147,8 @@ export default {
   },
   methods: {
     onSave() {
-      if (!this.temporaryUrl || this.urlError) {
+      const url = completeUrl(this.temporaryUrl)
+      if (!url) {
         return
       }
       if (!this.folderTree.findFolder(this.temporaryParent)) {
@@ -159,7 +156,7 @@ export default {
       }
       this.$emit('save', {
         title: this.temporaryTitle,
-        url: this.temporaryUrl,
+        url,
         parentId: this.temporaryParent,
         // Leave tags alone entirely if this account can't sync them, so we
         // don't clear tags that some other client set.
@@ -170,6 +167,13 @@ export default {
         }),
       })
       this.$emit('update:display', false)
+    },
+    onUrlBlur() {
+      // Show the user what we're going to store, e.g. `https://example.com` for `example.com`
+      const url = completeUrl(this.temporaryUrl)
+      if (url) {
+        this.temporaryUrl = url
+      }
     },
     onTriggerFolderChooser() {
       this.displayFolderChooser = true

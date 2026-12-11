@@ -62,3 +62,50 @@ export function extractSharedUrls(text) {
   }
   return [findUrl(text.trim())]
 }
+
+// Schemes that are written without `//` and would otherwise be mistaken for
+// a host, e.g. `mailto:me@example.com`
+const SCHEMES_WITHOUT_SLASHES = /^(javascript|data|mailto|about|tel|sms|(web|ext)\+[a-z]+):/i
+// Something with `://` already has its scheme
+const SCHEME_WITH_SLASHES = /^[a-z][a-z0-9+.-]*:\/\//i
+// `example.com`, `localhost`, `192.168.0.1` or `[::1]`, optionally with a port
+const HOST = /^(localhost|[^\s.:/?#@]+(\.[^\s.:/?#@]+)+|\[[0-9a-f:.]+\])(:\d+)?$/i
+
+function parses(url) {
+  try {
+    // eslint-disable-next-line no-new
+    new URL(url)
+    return true
+  } catch (e) {
+    return false
+  }
+}
+
+/**
+ * Complete a URL typed by the user: a bare host like `example.com/page` gets
+ * `https://` in front (#2450). Note that the URL parser alone can't tell
+ * these apart, because it reads `localhost:8080` or `example.com:8080/foo`
+ * as a URL with the scheme `localhost:` or `example.com:`.
+ *
+ * @param {string} input
+ * @return {string|null} the URL to store, or null if it isn't one
+ */
+export function completeUrl(input) {
+  if (typeof input !== 'string') {
+    return null
+  }
+  const url = input.trim()
+  if (!url) {
+    return null
+  }
+  // Bookmarklets may well contain spaces
+  if (SCHEME_WITH_SLASHES.test(url) || SCHEMES_WITHOUT_SLASHES.test(url)) {
+    return parses(url) ? url : null
+  }
+  const host = url.split(/[/?#]/)[0]
+  if (HOST.test(host) && !/\s/.test(url) && parses('https://' + url)) {
+    return 'https://' + url
+  }
+  // Any other scheme, e.g. `magnet:?xt=...`
+  return parses(url) ? url : null
+}

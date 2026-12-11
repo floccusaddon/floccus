@@ -775,6 +775,9 @@
   "ErrorFolderloopselected": {
     "message": "Cannot move a folder into itself"
   },
+  "ErrorInvalidurl": {
+    "message": "Invalid URL"
+  },
   "ErrorNofolderselected": {
     "message": "No folder selected"
   },
