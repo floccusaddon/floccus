@@ -1,6 +1,47 @@
 <template>
   <div>
-    <div>
+    <div v-if="!allowTabs">
+      <div
+        class="text-h6"
+        role="heading"
+        aria-level="3">
+        {{ t('LabelLocalfolder') }}
+      </div>
+      <v-text-field
+        v-model="path"
+        readonly
+        :disabled="bookmarksUnavailable"
+        :aria-label="t('LabelLocalfolder')"
+        @click="onTriggerFinder">
+        <template #append>
+          <v-icon
+            color="blue darken-1"
+            aria-hidden="true"
+            @click="onTriggerFinder">
+            mdi-folder
+          </v-icon>
+        </template>
+      </v-text-field>
+      <div
+        v-if="bookmarksUnavailable"
+        class="caption error--text mb-6">
+        {{ t('DescriptionBookmarksUnavailable') }}
+      </div>
+      <div
+        v-else
+        class="caption mb-6">
+        {{ t('DescriptionLocalfolder') }}
+      </div>
+      <v-alert
+        v-if="warnIfNotEmpty && folderNotEmpty"
+        type="warning"
+        dense
+        text
+        class="mb-6">
+        {{ t('DescriptionLocalfolderNotEmpty') }}
+      </v-alert>
+    </div>
+    <div v-else>
       <div
         class="text-h6"
         role="heading"
@@ -83,14 +124,60 @@
             </v-btn>
           </v-col>
         </v-row>
+        <div
+          v-if="folders.length"
+          class="px-4">
+          <v-btn
+            v-if="!creatingFolder"
+            text
+            small
+            color="primary"
+            :disabled="!selectedLocalRoot"
+            @click="creatingFolder = true">
+            <v-icon
+              left
+              aria-hidden="true">
+              mdi-folder-plus
+            </v-icon>
+            {{ t('LabelNewFolder') }}
+          </v-btn>
+          <div
+            v-else
+            class="d-flex align-center">
+            <v-text-field
+              v-model="newFolderName"
+              autofocus
+              dense
+              :label="t('LabelNewFolderName')"
+              :hint="t('DescriptionNewFolder')"
+              :persistent-hint="true"
+              :error-messages="createFolderError"
+              @keydown.enter.prevent="onCreateFolder" />
+            <v-btn
+              class="ms-2"
+              small
+              color="primary"
+              :disabled="!newFolderName"
+              @click="onCreateFolder">
+              {{ t('LabelCreate') }}
+            </v-btn>
+            <v-btn
+              class="ms-2"
+              small
+              text
+              @click="creatingFolder = false">
+              {{ t('LabelCancel') }}
+            </v-btn>
+          </div>
+        </div>
         <v-treeview
           v-if="folders.length"
           class="pa-4"
           activatable
           :item-text="'title'"
           :item-key="'id'"
-          :active="[value]"
-          :open="folders.length? [folders[0].id] : []"
+          :active="[selectedLocalRoot]"
+          :open.sync="openFolders"
           :items="folders"
           dense
           @update:active="onUpdateSelection">
@@ -121,6 +208,10 @@ export default {
   props: {
     value: { type: String, default: undefined },
     ignorePinnedTabs: { type: Boolean, default: false },
+    allowTabs: { type: Boolean, default: true },
+    // for profiles that replace the folder's contents (e.g. "Pull")
+    warnIfNotEmpty: { type: Boolean, default: false },
+    newFolderTitle: { type: String, default: '' },
   },
   data() {
     return {
@@ -130,6 +221,11 @@ export default {
       finder: false,
       folders: [],
       bookmarksUnavailable: false,
+      folderNotEmpty: false,
+      openFolders: [],
+      creatingFolder: false,
+      newFolderName: this.newFolderTitle,
+      createFolderError: '',
     }
   },
   watch: {
@@ -161,6 +257,9 @@ export default {
         this.path = decodeURIComponent(
           await BrowserTree.getPathFromLocalId(this.value)
         ) + '/'
+        if (this.warnIfNotEmpty) {
+          this.folderNotEmpty = await this.hasChildren(this.value)
+        }
       } else {
         this.path = this.t('LabelSelectfolder')
       }
@@ -202,7 +301,7 @@ export default {
       this.finder = false
       // A new profile can only sync tabs here. An existing one keeps its
       // setting, rather than being switched to tabs behind the user's back.
-      if (!this.value) {
+      if (!this.value && this.allowTabs) {
         this.mode = 'tabs'
       }
     },
@@ -211,9 +310,11 @@ export default {
         return
       }
       this.selectedLocalRoot = this.value
+      this.creatingFolder = false
       this.finder = true
       try {
         this.folders = await this.loadFolders()
+        this.openFolders = [this.folders[0].id]
       } catch (e) {
         console.warn(e)
         this.onBookmarksUnavailable()
@@ -229,6 +330,36 @@ export default {
     },
     onUpdateSelection(active) {
       this.selectedLocalRoot = active[0]
+    },
+    async hasChildren(id) {
+      const browser = (await import('../../lib/browser-api')).default
+      try {
+        const children = await browser.bookmarks.getChildren(id)
+        return children.length > 0
+      } catch (e) {
+        return false
+      }
+    },
+    async onCreateFolder() {
+      if (!this.newFolderName || !this.selectedLocalRoot) {
+        return
+      }
+      this.createFolderError = ''
+      const browser = (await import('../../lib/browser-api')).default
+      try {
+        const folder = await browser.bookmarks.create({
+          parentId: this.selectedLocalRoot,
+          title: this.newFolderName,
+        })
+        this.folders = await this.loadFolders()
+        this.openFolders = [...new Set([...this.openFolders, this.selectedLocalRoot])]
+        this.selectedLocalRoot = folder.id
+        this.creatingFolder = false
+      } catch (e) {
+        // e.g. the invisible root, which can't hold folders
+        console.warn(e)
+        this.createFolderError = this.t('DescriptionNewFolderError')
+      }
     },
     onSave() {
       this.finder = false

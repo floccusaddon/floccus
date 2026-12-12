@@ -57,6 +57,9 @@
           :hint="t('DescriptionBookmarksfilegit')"
           :persistent-hint="true"
           @input="$emit('update:bookmark_file', $event)" />
+        <OptionFileFolder
+          :value="bookmark_file_folder"
+          @input="$emit('update:bookmark_file_folder', $event)" />
         <OptionFileType
           :value="bookmark_file_type"
           @input="$emit('update:bookmark_file_type', $event)" />
@@ -185,6 +188,7 @@
 </template>
 
 <script>
+import OptionFileFolder from './OptionFileFolder.vue'
 import OptionSyncInterval from './OptionSyncInterval'
 import OptionResetCache from './OptionResetCache'
 import OptionSyncStrategy from './OptionSyncStrategy'
@@ -206,6 +210,7 @@ import OptionNotifyOnly from './OptionNotifyOnly.vue'
 export default {
   name: 'OptionsGit',
   components: {
+    OptionFileFolder,
     OptionSyncOnStartup,
     OptionNotifyOnly,
     OptionSyncIntervalEnabled,
@@ -236,6 +241,7 @@ export default {
     'syncInterval',
     'strategy',
     'bookmark_file',
+    'bookmark_file_folder',
     'nestedSync',
     'ignorePinnedTabs',
     'failsafe',

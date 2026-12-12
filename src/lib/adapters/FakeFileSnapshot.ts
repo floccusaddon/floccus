@@ -142,6 +142,10 @@ export default class FakeFileSnapshotAdapter extends CachingAdapter {
     return this.ownServer
   }
 
+  protected getFileFolderPath(): string {
+    return (this.config && this.config.bookmark_file_folder) || ''
+  }
+
   /** The id another adapter can be given to share this one's server */
   get snapshotId(): string {
     return this.snapshotServer.snapshotId
@@ -171,8 +175,8 @@ export default class FakeFileSnapshotAdapter extends CachingAdapter {
     this.committed = false
     const tree = this.snapshotServer.readTree()
     if (tree) {
-      this.bookmarksCache = tree
       this.highestId = highestIdIn(tree)
+      this.loadFileTree(tree)
     }
   }
 
@@ -188,7 +192,7 @@ export default class FakeFileSnapshotAdapter extends CachingAdapter {
       throw error
     }
     const newTreeHash = await this.bookmarksCache.hash(this.hashSettings)
-    if (newTreeHash === this.initialTreeHash) {
+    if (newTreeHash === this.initialTreeHash && !this.mustWriteFile()) {
       // A whole-file backend has nothing to upload if this run changed nothing
       this.committed = true
       return String(this.snapshotServer.revision)
@@ -197,7 +201,7 @@ export default class FakeFileSnapshotAdapter extends CachingAdapter {
     const treeBefore = this.bookmarksCache.clone(true)
     try {
       await this.snapshotServer.writeTree(
-        this.bookmarksCache,
+        this.getFileTree(),
         this.config.clientLabel || null
       )
     } catch (e) {
@@ -205,6 +209,7 @@ export default class FakeFileSnapshotAdapter extends CachingAdapter {
       this.bookmarksCache = treeBefore
       throw e
     }
+    this.onFileWritten()
     // A second commit of this run (the reorderings) compares against what it
     // just wrote
     this.initialTreeHash = newTreeHash

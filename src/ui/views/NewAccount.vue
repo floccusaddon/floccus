@@ -1,32 +1,115 @@
 <template>
   <v-container>
+    <div
+      v-if="setupMode === null"
+      class="options mt-3 mb-9">
+      <div
+        class="headline"
+        role="heading"
+        aria-level="2">
+        {{ t('LabelNewProfile') }}
+      </div>
+      <v-card
+        outlined
+        class="mb-4"
+        @click="startSetup('quick')">
+        <v-card-title>
+          <v-icon
+            left
+            color="primary"
+            aria-hidden="true">
+            mdi-flash
+          </v-icon>
+          {{ t('LabelQuickSetup') }}
+        </v-card-title>
+        <v-card-text>{{ t('DescriptionQuickSetup') }}</v-card-text>
+      </v-card>
+      <v-card
+        outlined
+        class="mb-4"
+        @click="startSetup('advanced')">
+        <v-card-title>
+          <v-icon
+            left
+            color="primary"
+            aria-hidden="true">
+            mdi-tune
+          </v-icon>
+          {{ t('LabelAdvancedSetup') }}
+        </v-card-title>
+        <v-card-text>{{ t('DescriptionAdvancedSetup') }}</v-card-text>
+      </v-card>
+      <v-card
+        outlined
+        class="mb-4"
+        :to="{ name: 'IMPORTEXPORT' }">
+        <v-card-title>
+          <v-icon
+            left
+            color="primary"
+            aria-hidden="true">
+            mdi-import
+          </v-icon>
+          {{ t('LabelSetupImport') }}
+        </v-card-title>
+        <v-card-text>{{ t('DescriptionSetupImport') }}</v-card-text>
+      </v-card>
+    </div>
     <v-stepper
+      v-else
       v-model="currentStep"
       class="options mt-3 mb-9">
       <v-stepper-header>
-        <v-stepper-step
-          :complete="currentStep > 0"
-          step="0" />
-        <v-divider />
-        <v-stepper-step
-          :complete="currentStep > 1"
-          step="1" />
-        <v-divider />
-        <v-stepper-step
-          :complete="currentStep > 2"
-          step="2" />
-        <v-divider />
-        <v-stepper-step
-          step="3"
-          :complete="currentStep > 3" />
-        <v-divider />
-        <v-stepper-step
-          step="4"
-          :complete="currentStep > 4" />
+        <template v-for="(key, index) in headerSteps">
+          <v-divider
+            v-if="index > 0"
+            :key="'divider-' + key" />
+          <v-stepper-step
+            :key="key"
+            :complete="currentStep > index"
+            :step="index" />
+        </template>
       </v-stepper-header>
 
       <v-stepper-items>
-        <v-stepper-content step="0">
+        <v-stepper-content
+          v-if="hasStep('useCase')"
+          :step="stepOf('useCase')">
+          <div
+            class="headline"
+            role="heading"
+            aria-level="2">
+            {{ t('LabelQuickUseCase') }}
+          </div>
+          <div class="px-6">
+            <v-card
+              v-for="u in quickUseCases"
+              :key="u.type"
+              outlined
+              class="mb-3"
+              @click="onChooseUseCase(u.type)">
+              <v-card-title class="text-subtitle-1">
+                <v-icon
+                  left
+                  color="primary"
+                  aria-hidden="true">
+                  {{ u.icon }}
+                </v-icon>
+                {{ u.label }}
+              </v-card-title>
+              <v-card-text>{{ u.description }}</v-card-text>
+            </v-card>
+          </div>
+          <div class="form-buttons">
+            <v-btn @click="onBack">
+              {{ t('LabelBack') }}
+            </v-btn>
+          </div>
+        </v-stepper-content>
+
+        <v-stepper-content
+          v-if="hasStep('adapter')"
+          :step="stepOf('adapter')">
           <div
             class="headline"
             role="heading"
@@ -36,7 +119,7 @@
           <v-form>
             <v-radio-group v-model="adapter">
               <div
-                v-for="a in adapters"
+                v-for="a in availableAdapters"
                 :key="a.type">
                 <v-radio
                   :value="a.type">
@@ -62,27 +145,21 @@
               </div>
             </v-radio-group>
           </v-form>
-          <div class="form-buttons flex-row-reverse justify-start">
+          <div class="form-buttons">
+            <v-btn @click="onBack">
+              {{ t('LabelBack') }}
+            </v-btn>
             <v-btn
               class="primary"
               @click="currentStep++">
               {{ t('LabelContinue') }}
             </v-btn>
-            <v-btn
-              :to="{ name: 'IMPORTEXPORT' }"
-              :aria-label="t('LabelImportExport')"
-              class="me-2">
-              <v-icon aria-hidden="true">
-                mdi-export
-              </v-icon>
-              <template v-if="isBrowser && true">
-                {{ t('LabelImportExport') }}
-              </template>
-            </v-btn>
           </div>
         </v-stepper-content>
 
-        <v-stepper-content step="1">
+        <v-stepper-content
+          v-if="hasStep('label')"
+          :step="stepOf('label')">
           <div
             class="headline"
             role="heading"
@@ -111,7 +188,9 @@
           </div>
         </v-stepper-content>
 
-        <v-stepper-content step="2">
+        <v-stepper-content
+          v-if="hasStep('login')"
+          :step="stepOf('login')">
           <template v-if="adapter === 'nextcloud-bookmarks'">
             <div
               class="headline"
@@ -308,32 +387,34 @@
                   </v-icon>
                 </template>
               </v-text-field>
-              <v-text-field
-                v-model="passphrase"
-                class="mt-2"
-                :label="t('LabelPassphrase')"
-                :hint="t('DescriptionPassphrase')"
-                :persistent-hint="true"
-                :type="showPassphrase ? 'text' : 'password'">
-                <template #append>
-                  <v-icon
-                    role="button"
-                    tabindex="0"
-                    :aria-label="
-                      showPassphrase
-                        ? t('LabelHidepassword')
-                        : t('LabelShowpassword')
-                    "
-                    @click="showPassphrase = !showPassphrase"
-                    @keydown.enter="showPassphrase = !showPassphrase"
-                    @keydown.space.prevent="showPassphrase = !showPassphrase">
-                    {{ showPassphrase ? 'mdi-eye' : 'mdi-eye-off' }}
-                  </v-icon>
-                </template>
-              </v-text-field>
-              <OptionClientCert
-                v-model="includeCredentials"
-                class="mt-2" />
+              <template v-if="setupMode === 'advanced'">
+                <v-text-field
+                  v-model="passphrase"
+                  class="mt-2"
+                  :label="t('LabelPassphrase')"
+                  :hint="t('DescriptionPassphrase')"
+                  :persistent-hint="true"
+                  :type="showPassphrase ? 'text' : 'password'">
+                  <template #append>
+                    <v-icon
+                      role="button"
+                      tabindex="0"
+                      :aria-label="
+                        showPassphrase
+                          ? t('LabelHidepassword')
+                          : t('LabelShowpassword')
+                      "
+                      @click="showPassphrase = !showPassphrase"
+                      @keydown.enter="showPassphrase = !showPassphrase"
+                      @keydown.space.prevent="showPassphrase = !showPassphrase">
+                      {{ showPassphrase ? 'mdi-eye' : 'mdi-eye-off' }}
+                    </v-icon>
+                  </template>
+                </v-text-field>
+                <OptionClientCert
+                  v-model="includeCredentials"
+                  class="mt-2" />
+              </template>
             </v-form>
             <div class="form-buttons">
               <v-btn @click="currentStep--">
@@ -549,7 +630,9 @@
           </template>
         </v-stepper-content>
 
-        <v-stepper-content step="3">
+        <v-stepper-content
+          v-if="hasStep('folders')"
+          :step="stepOf('folders')">
           <div
             class="headline"
             role="heading"
@@ -619,6 +702,7 @@
                 :label="t('LabelBookmarksfile')"
                 :hint="t('DescriptionBookmarksfile')"
                 :persistent-hint="true" />
+              <OptionFileFolder v-model="bookmark_file_folder" />
               <OptionFileType v-model="bookmark_file_type" />
             </template>
 
@@ -637,6 +721,7 @@
                 :label="t('LabelBookmarksfile')"
                 :hint="t('DescriptionBookmarksfiles3')"
                 :persistent-hint="true" />
+              <OptionFileFolder v-model="bookmark_file_folder" />
               <OptionFileType v-model="bookmark_file_type" />
             </template>
 
@@ -655,6 +740,7 @@
                 :label="t('LabelBookmarksfile')"
                 :hint="t('DescriptionBookmarksfilegit')"
                 :persistent-hint="true" />
+              <OptionFileFolder v-model="bookmark_file_folder" />
               <OptionFileType v-model="bookmark_file_type" />
               <v-text-field
                 v-model="branch"
@@ -676,6 +762,7 @@
                 :label="t('LabelBookmarksfile')"
                 :hint="t('DescriptionBookmarksfilegoogle')"
                 :persistent-hint="true" />
+              <OptionFileFolder v-model="bookmark_file_folder" />
               <v-text-field
                 v-model="passphrase"
                 :type="showPassphrase ? 'text' : 'password'"
@@ -715,6 +802,7 @@
                 :label="t('LabelBookmarksfile')"
                 :hint="t('DescriptionBookmarksfiledropbox')"
                 :persistent-hint="true" />
+              <OptionFileFolder v-model="bookmark_file_folder" />
               <v-text-field
                 v-model="passphrase"
                 :type="showPassphrase ? 'text' : 'password'"
@@ -758,7 +846,9 @@
           </div>
         </v-stepper-content>
 
-        <v-stepper-content step="4">
+        <v-stepper-content
+          v-if="hasStep('behavior')"
+          :step="stepOf('behavior')">
           <div
             class="headline"
             role="heading"
@@ -803,7 +893,133 @@
           </div>
         </v-stepper-content>
 
-        <v-stepper-content step="5">
+        <v-stepper-content
+          v-if="hasStep('target')"
+          :step="stepOf('target')">
+          <div
+            class="headline"
+            role="heading"
+            aria-level="2">
+            {{ targetHeadline }}
+          </div>
+          <v-form>
+            <v-text-field
+              v-if="useCase === 'tabsBackup'"
+              v-model="deviceName"
+              append-icon="mdi-devices"
+              class="mt-2 mb-4"
+              :rules="[validateDeviceName]"
+              :label="t('LabelDeviceName')"
+              :hint="t('DescriptionDeviceName')"
+              :persistent-hint="true" />
+            <OptionSyncFolder
+              v-if="needsLocalFolder"
+              v-model="localRoot"
+              :allow-tabs="false"
+              :warn-if-not-empty="useCase === 'tabsViewer'"
+              :new-folder-title="useCase === 'tabsViewer' ? t('LabelTabsViewerFolder') : ''" />
+            <template v-if="isFileService">
+              <v-switch
+                v-model="encrypt"
+                :aria-label="t('LabelEncrypt')"
+                :label="t('LabelEncrypt')"
+                :hint="t('DescriptionEncrypt')"
+                :persistent-hint="true"
+                dense
+                class="mt-2 mb-2" />
+              <v-text-field
+                v-if="encrypt"
+                v-model="passphrase"
+                class="mt-2"
+                :label="t('LabelPassphrase')"
+                :hint="t('DescriptionPassphrase')"
+                :persistent-hint="true"
+                :type="showPassphrase ? 'text' : 'password'">
+                <template #append>
+                  <v-icon
+                    role="button"
+                    tabindex="0"
+                    :aria-label="
+                      showPassphrase
+                        ? t('LabelHidepassword')
+                        : t('LabelShowpassword')
+                    "
+                    @click="showPassphrase = !showPassphrase"
+                    @keydown.enter="showPassphrase = !showPassphrase"
+                    @keydown.space.prevent="showPassphrase = !showPassphrase">
+                    {{ showPassphrase ? 'mdi-eye' : 'mdi-eye-off' }}
+                  </v-icon>
+                </template>
+              </v-text-field>
+            </template>
+          </v-form>
+          <div class="form-buttons pt-4">
+            <v-btn @click="currentStep--">
+              {{ t('LabelBack') }}
+            </v-btn>
+            <v-btn
+              :disabled="!isTargetComplete"
+              color="primary"
+              @click="currentStep++">
+              {{ t('LabelContinue') }}
+            </v-btn>
+          </div>
+        </v-stepper-content>
+
+        <v-stepper-content
+          v-if="hasStep('summary')"
+          :step="stepOf('summary')">
+          <div
+            class="headline"
+            role="heading"
+            aria-level="2">
+            {{ t('LabelQuickSummary') }}
+          </div>
+          <v-form>
+            <v-text-field
+              v-model="label"
+              append-icon="mdi-label"
+              class="mt-2"
+              :label="t('LabelAccountlabel')" />
+            <v-list
+              dense
+              class="pa-0">
+              <v-list-item
+                v-for="item in summary"
+                :key="item.label"
+                class="px-0">
+                <v-list-item-content>
+                  <v-list-item-subtitle>{{ item.label }}</v-list-item-subtitle>
+                  <v-list-item-title class="text-wrap">
+                    {{ item.value }}
+                  </v-list-item-title>
+                </v-list-item-content>
+              </v-list-item>
+            </v-list>
+            <div class="caption">
+              {{ t('DescriptionQuickSummary') }}
+            </div>
+          </v-form>
+          <div class="form-buttons">
+            <v-btn @click="currentStep--">
+              {{ t('LabelBack') }}
+            </v-btn>
+            <div>
+              <v-btn
+                class="me-2"
+                @click="onCustomize">
+                {{ t('LabelCustomize') }}
+              </v-btn>
+              <v-btn
+                color="primary"
+                @click="onCreate()">
+                {{ t('LabelCreate') }}
+              </v-btn>
+            </div>
+          </div>
+        </v-stepper-content>
+
+        <v-stepper-content :step="stepOf('done')">
           <div
             class="headline"
             role="heading"
@@ -837,10 +1053,32 @@ import OptionAutoSync from '../components/OptionAutoSync.vue'
 import OptionClientCert from '../components/OptionClientCert.vue'
 import OptionSyncOnStartup from '../components/OptionSyncOnStartup.vue'
 import OptionNotifyOnly from '../components/OptionNotifyOnly.vue'
+import OptionFileFolder from '../components/OptionFileFolder.vue'
+import {
+  FILE_SERVICES,
+  TAB_USE_CASES,
+  getQuickServerLocation,
+  getQuickServices,
+  getQuickSyncBehavior,
+  getQuickUseCases,
+  guessDeviceName,
+  sanitizeDeviceName,
+} from '../../lib/QuickSetup'
+
+const ADVANCED_STEPS = ['adapter', 'label', 'login', 'folders', 'behavior', 'done']
+
+const USE_CASE_ICONS = {
+  bookmarks: 'mdi-bookmark-multiple',
+  tabs: 'mdi-tab',
+  tabsBackup: 'mdi-backup-restore',
+  tabsByHand: 'mdi-hand-back-right',
+  tabsViewer: 'mdi-eye',
+}
 
 export default {
   name: 'NewAccount',
   components: {
+    OptionFileFolder,
     OptionSyncOnStartup,
     OptionNotifyOnly,
     OptionClientCert,
@@ -854,6 +1092,12 @@ export default {
   },
   data() {
     return {
+      // null: the choice between quick and advanced setup
+      setupMode: null,
+      useCase: 'bookmarks',
+      deviceName: typeof navigator !== 'undefined' ? guessDeviceName(navigator.userAgent) : '',
+      encrypt: false,
+      localFolderPath: '',
       currentStep: 0,
       isServerTestRunning: false,
       serverTestError: '',
@@ -870,6 +1114,7 @@ export default {
       refreshToken: '',
       bookmark_file: 'bookmarks.xbel',
       bookmark_file_type: 'xbel',
+      bookmark_file_folder: '',
       serverFolder: 'Floccus',
       serverRoot: '',
       localRoot: null,
@@ -952,6 +1197,116 @@ export default {
     }
   },
   computed: {
+    steps() {
+      if (this.setupMode !== 'quick') {
+        return ADVANCED_STEPS
+      }
+      return [
+        'useCase',
+        'adapter',
+        'login',
+        ...(this.hasTargetStep ? ['target'] : []),
+        'summary',
+        'done',
+      ]
+    },
+    headerSteps() {
+      return this.steps.filter(key => key !== 'done')
+    },
+    quickUseCases() {
+      return getQuickUseCases(this.isBrowser).map(type => ({
+        type,
+        icon: USE_CASE_ICONS[type],
+        label: this.t('LabelQuickUseCase' + type),
+        description: this.t('DescriptionQuickUseCase' + type),
+      }))
+    },
+    availableAdapters() {
+      if (this.setupMode !== 'quick') {
+        return this.adapters
+      }
+      const services = getQuickServices(this.useCase)
+      return this.adapters.filter(a => services.includes(a.type))
+    },
+    isFileService() {
+      return FILE_SERVICES.includes(this.adapter)
+    },
+    needsLocalFolder() {
+      return this.isBrowser && !TAB_USE_CASES.includes(this.useCase)
+    },
+    hasTargetStep() {
+      return this.useCase === 'tabsBackup' || this.needsLocalFolder || this.isFileService
+    },
+    targetHeadline() {
+      if (this.needsLocalFolder) {
+        return this.t('LabelQuickTargetFolder')
+      }
+      if (this.useCase === 'tabsBackup') {
+        return this.t('LabelQuickTargetDevice')
+      }
+      return this.t('LabelQuickTargetEncryption')
+    },
+    isTargetComplete() {
+      if (this.useCase === 'tabsBackup' && this.validateDeviceName(this.deviceName) !== true) {
+        return false
+      }
+      if (this.needsLocalFolder && !this.localRoot) {
+        return false
+      }
+      return !(this.isFileService && this.encrypt && !this.passphrase)
+    },
+    summary() {
+      const adapter = this.adapters.find(a => a.type === this.adapter)
+      const items = [
+        { label: this.t('LabelQuickSummaryService'), value: adapter ? adapter.label : this.adapter },
+      ]
+      const account = this.adapter === 'google-drive' || this.adapter === 'dropbox'
+        ? this.username
+        : [this.username, this.server].filter(Boolean).join(' @ ')
+      if (account) {
+        items.push({ label: this.t('LabelQuickSummaryAccount'), value: account })
+      }
+      if (this.adapter === 'nextcloud-bookmarks') {
+        items.push({ label: this.t('LabelServerfolder'), value: this.serverRoot || '/' })
+      } else if (this.adapter === 'linkwarden' || this.adapter === 'karakeep') {
+        items.push({ label: this.t('LabelServerfolder'), value: this.serverFolder })
+      } else {
+        items.push({ label: this.t('LabelBookmarksfile'), value: this.bookmark_file })
+        if (this.bookmark_file_folder) {
+          items.push({ label: this.t('LabelFileFolder'), value: this.bookmark_file_folder })
+        }
+      }
+      if (this.isBrowser) {
+        items.push({
+          label: this.t('LabelLocaltarget'),
+          value: this.localRoot === 'tabs' ? this.t('LabelSyncTabs') : this.localFolderPath,
+        })
+      }
+      items.push({
+        label: this.t('LabelStrategy'),
+        value: this.t({
+          default: 'LabelStrategydefault',
+          slave: 'LabelStrategyslave',
+          overwrite: 'LabelStrategyoverwrite',
+        }[this.strategy]),
+      })
+      const triggers = [
+        this.enabled && this.t('LabelAutosync'),
+        this.syncIntervalEnabled && this.isBrowser && this.t('LabelSyncintervalenabled'),
+        this.syncOnStartupEnabled && this.t('LabelSynconstartup'),
+      ].filter(Boolean)
+      items.push({
+        label: this.t('LabelQuickSummaryTriggers'),
+        value: triggers.length ? triggers.join(', ') : this.t('LabelQuickSummaryManual'),
+      })
+      if (this.isFileService) {
+        items.push({
+          label: this.t('LabelEncrypt'),
+          value: this.encrypt ? this.t('LabelYes') : this.t('LabelNo'),
+        })
+      }
+      return items
+    },
     isLoginFlowRunning() {
       return this.$store.state.loginFlow.isRunning
     },
@@ -962,6 +1317,31 @@ export default {
     },
   },
   watch: {
+    currentStep() {
+      if (this.setupMode !== 'quick') {
+        return
+      }
+      const key = this.steps[this.currentStep]
+      if (key === 'target') {
+        this.prepareTarget()
+      }
+      if (key === 'summary') {
+        this.applyQuickDefaults()
+      }
+    },
+    useCase() {
+      // A folder picked for one use case may be the wrong one for another
+      // (the viewer replaces its contents)
+      this.localRoot = null
+      if (!this.availableAdapters.some(a => a.type === this.adapter)) {
+        this.adapter = this.availableAdapters[0].type
+      }
+    },
+    encrypt() {
+      if (!this.encrypt) {
+        this.passphrase = ''
+      }
+    },
     clickCountEnabled() {
       if (this.clickCountEnabled) {
         this.requestHistoryPermissions()
@@ -979,20 +1359,98 @@ export default {
     if (!pendingLoginFlow) {
       return
     }
+    this.setupMode = 'advanced'
     this.adapter = 'nextcloud-bookmarks'
     this.server = pendingLoginFlow.server
     this.serverTestSuccessful = true
-    this.currentStep = 2
+    this.currentStep = this.stepOf('login')
     await this.runLoginFlow(actions.RESUME_LOGIN_FLOW)
   },
   backButton() {
-    if (this.currentStep > 0) {
-      this.currentStep--
+    if (this.setupMode !== null) {
+      this.onBack()
       return true
     }
     this.$router.push({ name: 'HOME' })
   },
   methods: {
+    hasStep(key) {
+      return this.steps.includes(key)
+    },
+    stepOf(key) {
+      return this.steps.indexOf(key)
+    },
+    startSetup(mode) {
+      // Coming back from the other setup must not carry its choices over
+      Object.assign(this.$data, this.$options.data.call(this))
+      this.setupMode = mode
+      this.currentStep = 0
+    },
+    onBack() {
+      if (this.currentStep > 0) {
+        this.currentStep--
+        return
+      }
+      this.setupMode = null
+    },
+    onChooseUseCase(useCase) {
+      this.useCase = useCase
+      this.currentStep++
+    },
+    async prepareTarget() {
+      if (!this.isBrowser || this.useCase !== 'bookmarks' || this.localRoot) {
+        return
+      }
+      // Most people want their bookmarks bar synced, unless another profile
+      // already syncs it
+      const BrowserTree = (await import('../../lib/browser/BrowserTree')).default
+      try {
+        const toolbarId = await BrowserTree.getToolbarFolderId()
+        const taken = Object.values(this.$store.state.accounts)
+          .some(account => account.data && String(account.data.localRoot) === String(toolbarId))
+        if (toolbarId && !taken && !this.localRoot) {
+          this.localRoot = toolbarId
+        }
+      } catch (e) {
+        console.warn(e)
+      }
+    },
+    async applyQuickDefaults() {
+      Object.assign(this, getQuickServerLocation(this.useCase, this.adapter, this.deviceName))
+      Object.assign(this, getQuickSyncBehavior(this.useCase, this.isBrowser))
+      this.bookmark_file_type = 'xbel'
+      this.syncInterval = 15
+      this.notifyOnly = false
+      this.notificationsEnabled = false
+      this.clickCountEnabled = false
+      this.includeCredentials = false
+      if (!this.encrypt) {
+        this.passphrase = ''
+      }
+      if (TAB_USE_CASES.includes(this.useCase)) {
+        this.localRoot = this.isBrowser ? 'tabs' : null
+        this.ignorePinnedTabs = true
+      }
+      this.label = this.useCase === 'tabsBackup'
+        ? this.t('LabelQuickProfiletabsBackup', [sanitizeDeviceName(this.deviceName)])
+        : this.t('LabelQuickProfile' + this.useCase)
+      this.localFolderPath = ''
+      if (this.isBrowser && this.localRoot && this.localRoot !== 'tabs') {
+        const BrowserTree = (await import('../../lib/browser/BrowserTree')).default
+        this.localFolderPath = decodeURIComponent(
+          await BrowserTree.getPathFromLocalId(this.localRoot)
+        ) + '/'
+      }
+    },
+    onCustomize() {
+      // Everything is filled in already; the advanced setup continues where
+      // its login step would have left off
+      this.setupMode = 'advanced'
+      this.currentStep = this.stepOf('folders')
+    },
+    validateDeviceName(name) {
+      return Boolean(sanitizeDeviceName(name || ''))
+    },
     async onCreate() {
       const accountId = await this.$store.dispatch('CREATE_ACCOUNT', {
         type: this.adapter,
@@ -1032,6 +1490,7 @@ export default {
           this.adapter === 'dropbox' ||
           this.adapter === 'git') && {
           bookmark_file_type: this.bookmark_file_type,
+          bookmark_file_folder: this.bookmark_file_folder,
         }),
         ...(this.adapter === 'google-drive' && {
           refreshToken: this.refreshToken,

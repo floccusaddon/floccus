@@ -9,7 +9,8 @@ import {
   DUMP_LOGS,
   expect, expectTreeEqual, getAllBookmarks, getEnv, randomlyManipulateTree,
   randomlyManipulateTreeWithDeletions, seedTestRandom, stringifyAccountData,
-  syncAccountWithInterrupts, testRandom, withSyncConnection
+  syncAccountWithInterrupts, testRandom, withSyncConnection,
+  isSubfolderAccount,
 } from './utils'
 
 describe('Floccus', function() {
@@ -28,7 +29,7 @@ describe('Floccus', function() {
   })
 
   ACCOUNTS.forEach(ACCOUNT_DATA => {
-    describe(`${stringifyAccountData(ACCOUNT_DATA)} benchmark ${ACCOUNT_DATA.serverRoot ? 'subfolder' : 'root'}`, function() {
+    describe(`${stringifyAccountData(ACCOUNT_DATA)} benchmark ${isSubfolderAccount(ACCOUNT_DATA) ? 'subfolder' : 'root'}`, function() {
       let _expectTreeEqual = expectTreeEqual
       context('with two clients', function() {
         this.timeout(120 * 60000) // timeout after 2h
@@ -164,9 +165,7 @@ describe('Floccus', function() {
           if (ACCOUNT_DATA.type === 'git') {
             await account1.server.clearServer()
           } else if (ACCOUNT_DATA.type !== 'fake') {
-            await account1.setData({
-              serverRoot: null,
-            })
+            await account1.setData({ serverRoot: null, bookmark_file_folder: '' })
             account1.lockTimeout = 0
             const tree = await getAllBookmarks(account1)
             await withSyncConnection(account1, async() => {

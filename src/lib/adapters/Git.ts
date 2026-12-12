@@ -87,6 +87,8 @@ export default class GitAdapter extends CachingAdapter {
       password: 's3cret',
       branch: 'main',
       bookmark_file: 'bookmarks.xbel',
+      // a top-level folder of the file to sync instead of all of it
+      bookmark_file_folder: '',
       bookmark_file_type: 'xbel',
       includeCredentials: false,
       allowRedirects: false,
@@ -257,9 +259,10 @@ export default class GitAdapter extends CachingAdapter {
     try {
       this.bookmarksCache = this.bookmarksCache.clone(false)
       const newTreeHash = await this.bookmarksCache.hash(this.hashSettings)
-      if (newTreeHash !== this.initialTreeHash || this.alwaysUpload) {
+      if (newTreeHash !== this.initialTreeHash || this.alwaysUpload || this.mustWriteFile()) {
         this.alwaysUpload = false
-        const fileContents = this.server.bookmark_file_type === 'xbel' ? createXBEL(this.bookmarksCache, this.highestId) : createHTML(this.bookmarksCache, this.highestId)
+        const fileTree = this.getFileTree()
+        const fileContents = this.server.bookmark_file_type === 'xbel' ? createXBEL(fileTree, this.highestId) : createHTML(fileTree, this.highestId)
         Logger.log('(git) writeFile ' + this.dir + '/' + this.server.bookmark_file)
         await this.fs.promises.writeFile(this.dir + '/' + this.server.bookmark_file, fileContents, {mode: 0o777, encoding: 'utf8'})
         Logger.log('(git) add .')
@@ -279,6 +282,7 @@ export default class GitAdapter extends CachingAdapter {
           ref: 'refs/heads/' + this.server.branch,
         })
         await this.pushBranch(commitOid)
+        this.onFileWritten()
       } else {
         Logger.log('No changes to the server version necessary')
       }
@@ -904,7 +908,7 @@ export default class GitAdapter extends CachingAdapter {
       default:
         throw new Error('Invalid bookmark file type')
     }
-    this.bookmarksCache = file.tree
+    this.loadFileTree(file.tree)
     this.alwaysUpload = file.persistIds
 
     // Found file, we can keep the cache from the previous run
