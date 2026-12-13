@@ -1,8 +1,8 @@
 <template>
   <v-container>
-    <div
+    <v-card
       v-if="setupMode === null"
-      class="options mt-3 mb-9">
+      class="options mt-3 mb-9 pa-6">
       <div
         class="headline"
         role="heading"
@@ -41,7 +41,7 @@
       </v-card>
       <v-card
         outlined
-        class="mb-4"
+        class="mb-0"
         :to="{ name: 'IMPORTEXPORT' }">
         <v-card-title>
           <v-icon
@@ -54,7 +54,7 @@
         </v-card-title>
         <v-card-text>{{ t('DescriptionSetupImport') }}</v-card-text>
       </v-card>
-    </div>
+    </v-card>
     <v-stepper
       v-else
       v-model="currentStep"
