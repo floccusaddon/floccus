@@ -485,29 +485,31 @@
                   </v-icon>
                 </template>
               </v-text-field>
-              <v-text-field
-                v-model="passphrase"
-                class="mt-2"
-                :label="t('LabelPassphrase')"
-                :hint="t('DescriptionPassphrase')"
-                :persistent-hint="true"
-                :type="showPassphrase ? 'text' : 'password'">
-                <template #append>
-                  <v-icon
-                    role="button"
-                    tabindex="0"
-                    :aria-label="
-                      showPassphrase
-                        ? t('LabelHidepassword')
-                        : t('LabelShowpassword')
-                    "
-                    @click="showPassphrase = !showPassphrase"
-                    @keydown.enter="showPassphrase = !showPassphrase"
-                    @keydown.space.prevent="showPassphrase = !showPassphrase">
-                    {{ showPassphrase ? 'mdi-eye' : 'mdi-eye-off' }}
-                  </v-icon>
-                </template>
-              </v-text-field>
+              <template v-if="setupMode === 'advanced'">
+                <v-text-field
+                  v-model="passphrase"
+                  class="mt-2"
+                  :label="t('LabelPassphrase')"
+                  :hint="t('DescriptionPassphrase')"
+                  :persistent-hint="true"
+                  :type="showPassphrase ? 'text' : 'password'">
+                  <template #append>
+                    <v-icon
+                      role="button"
+                      tabindex="0"
+                      :aria-label="
+                        showPassphrase
+                          ? t('LabelHidepassword')
+                          : t('LabelShowpassword')
+                      "
+                      @click="showPassphrase = !showPassphrase"
+                      @keydown.enter="showPassphrase = !showPassphrase"
+                      @keydown.space.prevent="showPassphrase = !showPassphrase">
+                      {{ showPassphrase ? 'mdi-eye' : 'mdi-eye-off' }}
+                    </v-icon>
+                  </template>
+                </v-text-field>
+              </template>
             </v-form>
             <div class="form-buttons">
               <v-btn @click="currentStep--">
@@ -918,7 +920,7 @@
               :allow-tabs="false"
               :warn-if-not-empty="useCase === 'tabsViewer'"
               :new-folder-title="useCase === 'tabsViewer' ? t('LabelTabsViewerFolder') : ''" />
-            <template v-if="isFileService">
+            <template v-if="canEncrypt">
               <v-switch
                 v-model="encrypt"
                 :aria-label="t('LabelEncrypt')"
@@ -1055,7 +1057,7 @@ import OptionSyncOnStartup from '../components/OptionSyncOnStartup.vue'
 import OptionNotifyOnly from '../components/OptionNotifyOnly.vue'
 import OptionFileFolder from '../components/OptionFileFolder.vue'
 import {
-  FILE_SERVICES,
+  ENCRYPTABLE_SERVICES,
   TAB_USE_CASES,
   getQuickServerLocation,
   getQuickServices,
@@ -1228,14 +1230,14 @@ export default {
       const services = getQuickServices(this.useCase)
       return this.adapters.filter(a => services.includes(a.type))
     },
-    isFileService() {
-      return FILE_SERVICES.includes(this.adapter)
+    canEncrypt() {
+      return ENCRYPTABLE_SERVICES.includes(this.adapter)
     },
     needsLocalFolder() {
       return this.isBrowser && !TAB_USE_CASES.includes(this.useCase)
     },
     hasTargetStep() {
-      return this.useCase === 'tabsBackup' || this.needsLocalFolder || this.isFileService
+      return this.useCase === 'tabsBackup' || this.needsLocalFolder || this.canEncrypt
     },
     targetHeadline() {
       if (this.needsLocalFolder) {
@@ -1253,7 +1255,7 @@ export default {
       if (this.needsLocalFolder && !this.localRoot) {
         return false
       }
-      return !(this.isFileService && this.encrypt && !this.passphrase)
+      return !(this.canEncrypt && this.encrypt && !this.passphrase)
     },
     summary() {
       const adapter = this.adapters.find(a => a.type === this.adapter)
@@ -1265,6 +1267,12 @@ export default {
         : [this.username, this.server].filter(Boolean).join(' @ ')
       if (account) {
         items.push({ label: this.t('LabelQuickSummaryAccount'), value: account })
+      }
+      if (this.adapter === 's3') {
+        items.push({ label: this.t('LabelS3bucket'), value: this.bucket })
+      }
+      if (this.adapter === 'git') {
+        items.push({ label: this.t('LabelGitbranch'), value: this.branch })
       }
       if (this.adapter === 'nextcloud-bookmarks') {
         items.push({ label: this.t('LabelServerfolder'), value: this.serverRoot || '/' })
@@ -1299,7 +1307,7 @@ export default {
         label: this.t('LabelQuickSummaryTriggers'),
         value: triggers.length ? triggers.join(', ') : this.t('LabelQuickSummaryManual'),
       })
-      if (this.isFileService) {
+      if (this.canEncrypt) {
         items.push({
           label: this.t('LabelEncrypt'),
           value: this.encrypt ? this.t('LabelYes') : this.t('LabelNo'),

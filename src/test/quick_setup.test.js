@@ -17,8 +17,18 @@ describe('QuickSetup', function() {
     expect(getQuickServices('bookmarks')).to.include('karakeep')
     for (const useCase of ['tabs', 'tabsBackup', 'tabsByHand', 'tabsViewer']) {
       expect(getQuickServices(useCase)).not.to.include('karakeep')
-      expect(getQuickServices(useCase)).to.include.members(['nextcloud-bookmarks', 'linkwarden', 'webdav', 'google-drive', 'dropbox'])
+      expect(getQuickServices(useCase)).to.include.members(['nextcloud-bookmarks', 'linkwarden', 'webdav', 's3', 'google-drive', 'dropbox'])
     }
+  })
+
+  it('offers git for bookmarks only', function() {
+    expect(getQuickServices('bookmarks')).to.include.members(['s3', 'git'])
+    for (const useCase of ['tabs', 'tabsBackup', 'tabsByHand', 'tabsViewer']) {
+      expect(getQuickServices(useCase)).not.to.include('git')
+    }
+    expect(getQuickServerLocation('bookmarks', 'git')).to.deep.equal({ bookmark_file: 'bookmarks.xbel', bookmark_file_folder: '' })
+    expect(getQuickServerLocation('tabsBackup', 's3', 'Work laptop'))
+      .to.deep.equal({ bookmark_file: 'device-tabs.xbel', bookmark_file_folder: '/Work laptop' })
   })
 
   it('points the tab viewer at the device backups, apart from the shared tabs', function() {

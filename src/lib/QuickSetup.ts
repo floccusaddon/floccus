@@ -20,9 +20,10 @@ export const QUICK_USE_CASES: TQuickUseCase[] = ['bookmarks', 'tabs', 'tabsBacku
 /** The use cases that sync this browser's tabs (and so exist in the browser only) */
 export const TAB_USE_CASES: TQuickUseCase[] = ['tabs', 'tabsBackup', 'tabsByHand']
 
-const ALL_SERVICES = ['nextcloud-bookmarks', 'linkwarden', 'karakeep', 'webdav', 'google-drive', 'dropbox']
+const ALL_SERVICES = ['nextcloud-bookmarks', 'linkwarden', 'karakeep', 'webdav', 's3', 'git', 'google-drive', 'dropbox']
 
-export const FILE_SERVICES = ['webdav', 'google-drive', 'dropbox']
+/** The file services that can encrypt their file with a passphrase (git can't) */
+export const ENCRYPTABLE_SERVICES = ['webdav', 's3', 'google-drive', 'dropbox']
 
 /**
  * The tabs that all devices share ("tabs", "tabsByHand"): every top-level
@@ -47,13 +48,14 @@ export function getQuickUseCases(isBrowser: boolean): TQuickUseCase[] {
 
 /**
  * The services a use case can be set up with. Karakeep keeps neither the
- * order nor non-http(s) links, both of which matter for tabs.
+ * order nor non-http(s) links, both of which matter for tabs. Git records a
+ * commit for every sync that changes something, and tabs change all the time.
  */
 export function getQuickServices(useCase: TQuickUseCase): string[] {
   if (useCase === 'bookmarks') {
     return ALL_SERVICES
   }
-  return ALL_SERVICES.filter(s => s !== 'karakeep')
+  return ALL_SERVICES.filter(s => s !== 'karakeep' && s !== 'git')
 }
 
 /**
