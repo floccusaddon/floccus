@@ -89,7 +89,7 @@ export default class S3Adapter extends CachingAdapter {
       username: '',
       password: '',
       bookmark_file: 'bookmarks.xbel',
-      // a top-level folder of the file to sync instead of all of it
+      // the folder of the file to sync instead of all of it: a path like '/a/b'
       bookmark_file_folder: '',
       bookmark_file_type: 'xbel',
       passphrase: '',

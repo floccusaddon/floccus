@@ -49,7 +49,7 @@ export default class WebDavAdapter extends CachingAdapter {
       username: 'bob',
       password: 's3cret',
       bookmark_file: 'bookmarks.xbel',
-      // a top-level folder of the file to sync instead of all of it
+      // the folder of the file to sync instead of all of it: a path like '/a/b'
       bookmark_file_folder: '',
       bookmark_file_type: 'xbel',
       includeCredentials: false,

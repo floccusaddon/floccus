@@ -276,7 +276,7 @@ export default class DropboxAdapter extends CachingAdapter {
       password: '',
       refreshToken: null,
       bookmark_file: 'bookmarks.xbel',
-      // a top-level folder of the file to sync instead of all of it
+      // the folder of the file to sync instead of all of it: a path like '/a/b'
       bookmark_file_folder: '',
       allowNetwork: false,
     }
