@@ -425,7 +425,10 @@ export const actionsDefinition = {
     }
     return true
   },
-  async [actions.START_LOGIN_FLOW]({commit, dispatch, state}, rootUrl) {
+  async [actions.START_LOGIN_FLOW]({commit, dispatch, state}, payload) {
+    // Either the server url, or { server, context }: the context is handed
+    // back by GET_PENDING_LOGIN_FLOW, for the caller to restore itself with
+    const { server: rootUrl, context = null } = typeof payload === 'string' ? { server: payload } : payload
     commit(mutations.SET_LOGIN_FLOW_STATE, true)
     let res = await Http.request({
       url: `${rootUrl}/index.php/login/v2`,
@@ -441,6 +444,7 @@ export const actionsDefinition = {
       endpoint: res.data.poll.endpoint,
       token: res.data.poll.token,
       startedAt: Date.now(),
+      context,
     }
     await Preferences.set({ key: PENDING_LOGIN_FLOW_KEY, value: JSON.stringify(flow) })
     try {
@@ -454,7 +458,7 @@ export const actionsDefinition = {
   },
   async [actions.GET_PENDING_LOGIN_FLOW]() {
     const flow = await getPendingLoginFlow()
-    return flow ? { server: flow.server } : null
+    return flow ? { server: flow.server, context: flow.context || null } : null
   },
   async [actions.RESUME_LOGIN_FLOW]({commit, state}) {
     if (runningLoginFlow) {

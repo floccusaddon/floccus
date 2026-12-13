@@ -179,7 +179,10 @@ export const actionsDefinition = {
     }
     return true
   },
-  async [actions.START_LOGIN_FLOW]({commit, dispatch, state}, rootUrl) {
+  async [actions.START_LOGIN_FLOW]({commit, dispatch, state}, payload) {
+    // Either the server url or { server, context }, as on native (where the
+    // context survives the app being killed)
+    const rootUrl = typeof payload === 'string' ? payload : payload.server
     commit(mutations.SET_LOGIN_FLOW_STATE, true)
     let res = await fetch(`${rootUrl}/index.php/login/v2`, {method: 'POST', headers: {'User-Agent': 'Floccus bookmarks sync'}})
     if (res.status !== 200 || !state.loginFlow.isRunning) {

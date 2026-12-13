@@ -1359,7 +1359,15 @@ export default {
     if (!pendingLoginFlow) {
       return
     }
-    this.setupMode = 'advanced'
+    // Back into the setup the login was started from; a flow from before the
+    // quick setup existed has no context
+    const context = pendingLoginFlow.context || {}
+    const isQuick = context.setupMode === 'quick' &&
+      getQuickUseCases(this.isBrowser).includes(context.useCase)
+    this.setupMode = isQuick ? 'quick' : 'advanced'
+    if (isQuick) {
+      this.useCase = context.useCase
+    }
     this.adapter = 'nextcloud-bookmarks'
     this.server = pendingLoginFlow.server
     this.serverTestSuccessful = true
@@ -1642,7 +1650,10 @@ export default {
     async runLoginFlow(action) {
       this.loginFlowError = null
       try {
-        const credentials = await this.$store.dispatch(action, this.server)
+        const credentials = await this.$store.dispatch(action, {
+          server: this.server,
+          context: { setupMode: this.setupMode, useCase: this.useCase },
+        })
         this.username = credentials.username
         this.password = credentials.password
         this.currentStep++
