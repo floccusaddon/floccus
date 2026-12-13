@@ -83,6 +83,11 @@ export const actionsDefinition = {
     if (oldData.bookmark_file_type !== data.bookmark_file_type) {
       await account.init()
     }
+    // '' and '/' both mean the whole file; profiles from before the option have none
+    const fileFolder = (d) => (d.bookmark_file_folder || '').split('/').filter(Boolean).join('/')
+    if (fileFolder(oldData) !== fileFolder(data)) {
+      await account.init()
+    }
     commit(mutations.STORE_ACCOUNT_DATA, {id, data})
   },
   async [actions.TRIGGER_SYNC]({ commit, dispatch, state }, accountId) {
@@ -174,7 +179,10 @@ export const actionsDefinition = {
     }
     return true
   },
-  async [actions.START_LOGIN_FLOW]({commit, dispatch, state}, rootUrl) {
+  async [actions.START_LOGIN_FLOW]({commit, dispatch, state}, payload) {
+    // Either the server url or { server, context }, as on native (where the
+    // context survives the app being killed)
+    const rootUrl = typeof payload === 'string' ? payload : payload.server
     commit(mutations.SET_LOGIN_FLOW_STATE, true)
     let res = await fetch(`${rootUrl}/index.php/login/v2`, {method: 'POST', headers: {'User-Agent': 'Floccus bookmarks sync'}})
     if (res.status !== 200 || !state.loginFlow.isRunning) {

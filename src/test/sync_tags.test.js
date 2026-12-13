@@ -12,7 +12,8 @@ import {
   getEnv,
   seedTestRandom,
   stringifyAccountData,
-  withSyncConnection
+  withSyncConnection,
+  isSubfolderAccount,
 } from './utils'
 
 describe('Floccus', function() {
@@ -37,7 +38,7 @@ describe('Floccus', function() {
     // The ' test ' in the title is load-bearing: CI greps for '<adapter> test'
     // (see .github/workflows/android-appium.yml), so a suite without it is
     // silently filtered out of the Android and Selenium runs.
-    describe(`${stringifyAccountData(ACCOUNT_DATA)} test ${ACCOUNT_DATA.serverRoot ? 'subfolder' : 'root'} Tag Sync`, function() {
+    describe(`${stringifyAccountData(ACCOUNT_DATA)} test ${isSubfolderAccount(ACCOUNT_DATA) ? 'subfolder' : 'root'} Tag Sync`, function() {
       let account
       let tagsSupported
       let bookmarkUrl
@@ -50,7 +51,7 @@ describe('Floccus', function() {
         // update replaces), so a shared URL would carry tags from one test into
         // the next. Both Nextcloud profiles stringify the same, hence the
         // root/subfolder part.
-        const scope = `${stringifyAccountData(ACCOUNT_DATA)}-${ACCOUNT_DATA.serverRoot ? 'subfolder' : 'root'}`
+        const scope = `${stringifyAccountData(ACCOUNT_DATA)}-${isSubfolderAccount(ACCOUNT_DATA) ? 'subfolder' : 'root'}`
         const slug = `${scope}-${this.currentTest.title}`.replace(/[^a-z0-9]+/gi, '-').toLowerCase()
         bookmarkUrl = `http://ur.l/${slug}/`
 
@@ -81,7 +82,7 @@ describe('Floccus', function() {
         // A skipped suite never got as far as touching the server, so don't
         // spend a round trip per skipped test tearing down nothing
         if (tagsSupported && ACCOUNT_DATA.type !== 'fake') {
-          await account.setData({ serverRoot: null })
+          await account.setData({ serverRoot: null, bookmark_file_folder: '' })
           account.lockTimeout = 0
           const tree = await getAllBookmarks(account)
           await withSyncConnection(account, async() => {
@@ -385,14 +386,14 @@ describe('Floccus', function() {
     // with syncTags off -- against a server (or a file shared with the app)
     // that may well carry tags. Nothing the browser does may cost the server
     // its tags.
-    describe(`${stringifyAccountData(ACCOUNT_DATA)} test ${ACCOUNT_DATA.serverRoot ? 'subfolder' : 'root'} Tag Sync from a client without tag support`, function() {
+    describe(`${stringifyAccountData(ACCOUNT_DATA)} test ${isSubfolderAccount(ACCOUNT_DATA) ? 'subfolder' : 'root'} Tag Sync from a client without tag support`, function() {
       let account
       let serverSupportsTags
       let bookmarkUrl
 
       beforeEach('set up account', async function() {
         // One URL per test, see the suite above
-        const scope = `${stringifyAccountData(ACCOUNT_DATA)}-${ACCOUNT_DATA.serverRoot ? 'subfolder' : 'root'}-untagged`
+        const scope = `${stringifyAccountData(ACCOUNT_DATA)}-${isSubfolderAccount(ACCOUNT_DATA) ? 'subfolder' : 'root'}-untagged`
         const slug = `${scope}-${this.currentTest.title}`.replace(/[^a-z0-9]+/gi, '-').toLowerCase()
         bookmarkUrl = `http://ur.l/${slug}/`
 
@@ -437,7 +438,7 @@ describe('Floccus', function() {
         if (!account) return
         await clearLocalResource(account)
         if (serverSupportsTags && ACCOUNT_DATA.type !== 'fake') {
-          await account.setData({ serverRoot: null })
+          await account.setData({ serverRoot: null, bookmark_file_folder: '' })
           account.lockTimeout = 0
           const tree = await getAllBookmarks(account)
           await withSyncConnection(account, async() => {

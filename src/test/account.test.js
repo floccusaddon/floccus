@@ -1,4 +1,4 @@
-import { expect, getEnv, seedTestRandom, stringifyAccountData } from './utils'
+import { expect, getEnv, isSubfolderAccount, seedTestRandom, stringifyAccountData } from './utils'
 import Controller from '../lib/Controller'
 import Account from '../lib/Account'
 
@@ -22,7 +22,7 @@ describe('Floccus', function() {
   })
 
   ACCOUNTS.forEach(ACCOUNT_DATA => {
-    describe(`${stringifyAccountData(ACCOUNT_DATA)} test ${ACCOUNT_DATA.serverRoot ? 'subfolder' : 'root'} Account`, function() {
+    describe(`${stringifyAccountData(ACCOUNT_DATA)} test ${isSubfolderAccount(ACCOUNT_DATA) ? 'subfolder' : 'root'} Account`, function() {
       let account
       beforeEach('set up account', async function() {
         account = await Account.create(ACCOUNT_DATA)

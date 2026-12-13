@@ -13,7 +13,9 @@ import {
   getEnv,
   seedTestRandom,
   stringifyAccountData,
-  withSyncConnection
+  withSyncConnection,
+  isSubfolderAccount,
+  FILE_BACKENDS,
 } from './utils'
 
 describe('Floccus', function() {
@@ -36,7 +38,7 @@ describe('Floccus', function() {
   })
 
   ACCOUNTS.forEach(ACCOUNT_DATA => {
-    describe(`${stringifyAccountData(ACCOUNT_DATA)} test ${ACCOUNT_DATA.serverRoot ? 'subfolder' : 'root'} Sync`,
+    describe(`${stringifyAccountData(ACCOUNT_DATA)} test ${isSubfolderAccount(ACCOUNT_DATA) ? 'subfolder' : 'root'} Sync`,
       function() {
         context('with two clients', function() {
           this.timeout(40 * 60000) // timeout after 20mins
@@ -111,9 +113,7 @@ describe('Floccus', function() {
             if (ACCOUNT_DATA.type === 'git') {
               await account1.server.clearServer()
             } else if (ACCOUNT_DATA.type !== 'fake') {
-              await account1.setData({
-                serverRoot: null,
-              })
+              await account1.setData({ serverRoot: null, bookmark_file_folder: '' })
               account1.lockTimeout = 0
               await withSyncConnection(account1, async() => {
                 const tree = await account1.server.getBookmarksTree(true)
@@ -495,11 +495,17 @@ describe('Floccus', function() {
             )
           })
           it('should handle duplicate bookmarks in different serverRoot folders', async function() {
-            if (ACCOUNT_DATA.type !== 'nextcloud-bookmarks') {
+            // Two profiles syncing two folders of the same server, e.g. the
+            // per-device tab backups of the quick setup
+            if (ACCOUNT_DATA.type === 'nextcloud-bookmarks') {
+              await account1.setData({ serverRoot: '/folder1' })
+              await account2.setData({ serverRoot: '/folder2' })
+            } else if (FILE_BACKENDS.includes(ACCOUNT_DATA.type)) {
+              await account1.setData({ bookmark_file_folder: '/folder1' })
+              await account2.setData({ bookmark_file_folder: '/folder2' })
+            } else {
               return this.skip()
             }
-            await account1.setData({ serverRoot: '/folder1' })
-            await account2.setData({ serverRoot: '/folder2' })
 
             const localResource1 = await account1.getResource()
             const localRoot1 = (await localResource1.getBookmarksTree()).id
@@ -546,18 +552,45 @@ describe('Floccus', function() {
               true
             )
 
-            // Note that we compare two different trees from two different server roots
-            // here, which just happen to look the same by virtue of this test
-
             serverTree1.title = tree1AfterSync.title
             expectTreeEqual(
               serverTree1,
               tree1AfterSync,
               false
             )
+
+            if (ACCOUNT_DATA.type === 'nextcloud-bookmarks') {
+              // Note that we compare two different trees from two different server roots
+              // here, which just happen to look the same by virtue of this test:
+              // nextcloud-bookmarks keeps one bookmark per URL, so account2's
+              // bookmark became account1's
+              expectTreeEqual(
+                tree2AfterSync,
+                tree1AfterSync,
+                false
+              )
+              return
+            }
+            // In a file, the two folders are independent of each other
+            const serverTree2 = await getAllBookmarks(account2)
+            serverTree2.title = tree2AfterSync.title
+            expectTreeEqual(serverTree2, tree2AfterSync, false)
             expectTreeEqual(
               tree2AfterSync,
-              tree1AfterSync,
+              new Folder({
+                title: tree2AfterSync.title,
+                children: [
+                  new Folder({
+                    title: 'foo',
+                    children: [
+                      new Folder({
+                        title: 'bar',
+                        children: [new Bookmark({ title: 'foo', url: 'http://ur.l/' })]
+                      })
+                    ]
+                  })
+                ]
+              }),
               false
             )
           })

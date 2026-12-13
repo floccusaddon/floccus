@@ -12,7 +12,8 @@ import {
   getEnv,
   seedTestRandom,
   stringifyAccountData,
-  withSyncConnection
+  withSyncConnection,
+  isSubfolderAccount,
 } from './utils'
 
 describe('Floccus', function() {
@@ -38,7 +39,7 @@ describe('Floccus', function() {
   })
 
   ACCOUNTS.forEach(ACCOUNT_DATA => {
-    describe(`${stringifyAccountData(ACCOUNT_DATA)} test ${ACCOUNT_DATA.serverRoot ? 'subfolder' : 'root'} Sync`,
+    describe(`${stringifyAccountData(ACCOUNT_DATA)} test ${isSubfolderAccount(ACCOUNT_DATA) ? 'subfolder' : 'root'} Sync`,
       function() {
         context('with tabs', function() {
           if (!IS_BROWSER) {
@@ -107,7 +108,7 @@ describe('Floccus', function() {
             if (ACCOUNT_DATA.type === 'git') {
               await account.server.clearServer()
             } else if (ACCOUNT_DATA.type !== 'fake') {
-              await account.setData({ serverRoot: null })
+              await account.setData({ serverRoot: null, bookmark_file_folder: '' })
               account.lockTimeout = 0
               const tree = await getAllBookmarks(account)
               await withSyncConnection(account, async() => {

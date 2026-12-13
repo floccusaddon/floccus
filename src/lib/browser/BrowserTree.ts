@@ -453,6 +453,23 @@ export default class BrowserTree implements IResource<typeof ItemLocation.LOCAL>
     return absoluteRoot
   }
 
+  /**
+   * The id of the bookmarks bar / toolbar, if this browser has one
+   */
+  static async getToolbarFolderId(): Promise<string|undefined> {
+    if (await isVivaldi()) {
+      return '1'
+    }
+    const [root] = await browser.bookmarks.getTree()
+    const toolbar = (root.children || []).find(node =>
+      node.id === 'toolbar_____' || // Firefox
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore Chromium since 138.0.7196.0
+      node.folderType === 'bookmarks-bar'
+    ) || (root.children || []).find(node => node.id === '1') // older Chromium
+    return toolbar?.id
+  }
+
   isAvailable(): Promise<boolean> {
     return Promise.resolve(true)
   }

@@ -26,9 +26,133 @@ export default class CachingAdapter implements Adapter, BulkImportResource<TItem
     this.resetCache()
   }
 
+  /**
+   * The whole bookmarks file, when this profile only syncs one folder of it
+   * (`bookmark_file_folder`, a path like `/Device tabs/Laptop`); null
+   * otherwise. `bookmarksCache` is then that folder only, so the sync never
+   * sees -- and can't change -- the rest of the file, and `getFileTree()` puts
+   * the folder back into the file for writing.
+   */
+  protected fileTree: Folder<TItemLocation> | null = null
+
+  /**
+   * The ids of the folders along `bookmark_file_folder`, from the top of the
+   * file down to the profile's folder
+   */
+  protected fileFolderPathIds: (string|number)[] = []
+
+  /**
+   * The profile's folder, or one above it, wasn't in the file yet: the file
+   * has to be written even if the folder stays empty, or its id would be
+   * allocated anew by every sync.
+   */
+  protected fileFolderCreated = false
+
   resetCache() {
     this.highestId = 0
-    this.bookmarksCache = new Folder({ id: 0, title: 'root', location: this.location })
+    this.loadFileTree(new Folder({ id: 0, title: 'root', location: this.location }))
+  }
+
+  /**
+   * The folder of the file this profile syncs, as in Nextcloud's server
+   * folder: `/a/b`, or '' (or '/') for the whole file
+   */
+  protected getFileFolderPath(): string {
+    return (this.server && this.server.bookmark_file_folder) || ''
+  }
+
+  private getFileFolderSegments(): string[] {
+    return this.getFileFolderPath().split('/').filter((segment) => segment.length > 0)
+  }
+
+  /**
+   * Take the tree just read from the file (and `highestId` read from it, which
+   * has to be set already) as the server tree.
+   */
+  protected loadFileTree(tree: Folder<TItemLocation>): void {
+    const segments = this.getFileFolderSegments()
+    this.fileFolderCreated = false
+    this.fileFolderPathIds = []
+    if (!segments.length) {
+      this.fileTree = null
+      this.bookmarksCache = tree
+      return
+    }
+    let folder = tree
+    for (const title of segments) {
+      let child = folder.children.find(
+        (item) => item instanceof Folder && item.title === title
+      ) as Folder<TItemLocation> | undefined
+      if (!child) {
+        child = new Folder({ id: ++this.highestId, parentId: folder.id, title, location: this.location })
+        folder.children.push(child)
+        this.fileFolderCreated = true
+      }
+      this.fileFolderPathIds.push(child.id)
+      folder = child
+    }
+    if (this.fileFolderCreated) {
+      tree.createIndex()
+    }
+    this.fileTree = tree
+    // Detached from the file's tree: the root of what is synced has no parent
+    this.bookmarksCache = new Folder({
+      id: folder.id,
+      title: folder.title,
+      children: folder.children,
+      location: this.location,
+    })
+    this.bookmarksCache.createIndex()
+  }
+
+  /**
+   * The tree to write to the file: the whole file with the profile's folder as
+   * it is now, in the place it had. Only the folders along the path are
+   * copied; everything beside them is the file's as it was read.
+   */
+  protected getFileTree(): Folder<TItemLocation> {
+    if (!this.fileTree) {
+      return this.bookmarksCache
+    }
+    const pathIds = this.fileFolderPathIds
+    const rebuild = (original: Folder<TItemLocation>, depth: number): Folder<TItemLocation> => {
+      if (depth === pathIds.length) {
+        return new Folder({
+          id: original.id,
+          parentId: original.parentId,
+          title: original.title,
+          children: this.bookmarksCache.children,
+          location: this.location,
+        })
+      }
+      return new Folder({
+        id: original.id,
+        parentId: original.parentId,
+        title: original.title,
+        location: this.location,
+        children: original.children.map((child) =>
+          child instanceof Folder && String(child.id) === String(pathIds[depth])
+            ? rebuild(child, depth + 1)
+            : child
+        ),
+      })
+    }
+    return rebuild(this.fileTree, 0)
+  }
+
+  /**
+   * Whether the file has to be written although the synced tree's hash didn't
+   * change
+   */
+  protected mustWriteFile(): boolean {
+    return this.fileFolderCreated
+  }
+
+  /**
+   * The file was written
+   */
+  protected onFileWritten(): void {
+    this.fileFolderCreated = false
   }
 
   /**
