@@ -83,6 +83,11 @@ export const actionsDefinition = {
     if (oldData.bookmark_file_type !== data.bookmark_file_type) {
       await account.init()
     }
+    // '' and '/' both mean the whole file; profiles from before the option have none
+    const fileFolder = (d) => (d.bookmark_file_folder || '').split('/').filter(Boolean).join('/')
+    if (fileFolder(oldData) !== fileFolder(data)) {
+      await account.init()
+    }
     commit(mutations.STORE_ACCOUNT_DATA, {id, data})
   },
   async [actions.TRIGGER_SYNC]({ commit, dispatch, state }, accountId) {
