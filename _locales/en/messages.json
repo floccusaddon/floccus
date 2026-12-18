@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: The bookmarks file on the server was changed by another device during this sync. Floccus will sync again to include those changes."
   },
+  "Error062": {
+    "message": "E062: The bookmarks file on the server is not encrypted anymore, although this profile has synced it encrypted before. Somebody without your passphrase may have replaced it. If you removed the encryption on purpose, remove the passphrase from this profile too."
+  },
   "Error061": {
     "message": "E061: The S3 bucket `{0}` does not exist. Please check the bucket name, the endpoint URL and the region."
   },

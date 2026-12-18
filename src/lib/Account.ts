@@ -236,10 +236,28 @@ export default class Account {
 
   async setData(data:Partial<IAccountData>):Promise<void> {
     await dataLock.acquire(this.id, async() => {
-      const d = {...this.server.getData(), ...data}
+      const current = this.server.getData()
+      const d = {...current, ...data}
+      // A new passphrase (Dropbox and Google Drive keep it in `password`)
+      // may migrate the file to E2EE again; see CachingAdapter#decryptFile
+      if ((d.passphrase || '') !== (current.passphrase || '') || (d.password || '') !== (current.password || '')) {
+        d.e2eeFile = null
+      }
       await this.storage.setAccountData(d, null)
       this.server.setData(d)
     })
+  }
+
+  /**
+   * Remember that this profile has seen its bookmarks file encrypted, so that
+   * the adapter refuses it in plaintext from now on (CachingAdapter#decryptFile)
+   */
+  private async persistEncryptedFile():Promise<void> {
+    if (!('getConfirmedEncryptedFile' in this.server)) return
+    const file = (this.server as any).getConfirmedEncryptedFile()
+    if (file && file !== this.getData().e2eeFile) {
+      await this.setData({ e2eeFile: file })
+    }
   }
 
   async updateFromStorage():Promise<void> {
@@ -343,6 +361,7 @@ export default class Account {
             throw e
           }
         }
+        await this.persistEncryptedFile()
         if (status === false) {
           // The server lost what it had. A continuation from the old server
           // state may be younger than the file reset and must not be resumed
@@ -462,6 +481,7 @@ export default class Account {
         Logger.log('Calling onSyncComplete')
         await this.server.onSyncComplete(!this.syncProcess.hasCommittedServer())
       }
+      await this.persistEncryptedFile()
 
       // update cache
       Logger.log('Storing cache')

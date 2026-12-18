@@ -5,7 +5,7 @@ import Crypto from '../Crypto'
 import Credentials from '../../../dropbox-api.credentials.json'
 import {
   AuthenticationError,
-  DecryptionError, FileUnreadableError,
+  FileUnreadableError,
   DropboxAuthenticationError, HttpError, CancelledSyncError, MissingPermissionsError,
   NetworkError,
   DropboxOAuthTokenError, ResourceLockedError, RequestTimeoutError,
@@ -89,6 +89,11 @@ export default class DropboxAdapter extends CachingAdapter {
   private cancelCallback: () => void = null
   private canceled = false
   private alwaysUpload = false
+
+  // The E2EE passphrase is kept in `password` for this adapter
+  protected getPassphrase(): string | undefined {
+    return this.server.password
+  }
   private lockingInterval: any
   private locked = false
   private lockingPromise: Promise<CustomResponse>
@@ -364,21 +369,7 @@ export default class DropboxAdapter extends CachingAdapter {
       let xmlDocText = await this.downloadFile(this.fileId)
 
       if (this.server.password) {
-        try {
-          try {
-            const json = JSON.parse(xmlDocText)
-            xmlDocText = await Crypto.decryptAES(this.server.password, json.ciphertext, json.salt)
-          } catch (e) {
-            xmlDocText = await Crypto.decryptAES(this.server.password, xmlDocText, this.server.bookmark_file)
-          }
-        } catch (e) {
-          if (xmlDocText && xmlDocText.includes('<?xml version="1.0" encoding="UTF-8"?>')) {
-            // not encrypted, yet => noop
-            this.alwaysUpload = true
-          } else {
-            throw new DecryptionError()
-          }
-        }
+        xmlDocText = await this.decryptFile(xmlDocText, this.server.bookmark_file, (text) => text.includes('<?xml version="1.0" encoding="UTF-8"?>'))
       }
       if (!xmlDocText || !xmlDocText.includes('<?xml version="1.0" encoding="UTF-8"?>')) {
         throw new FileUnreadableError()

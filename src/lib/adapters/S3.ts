@@ -6,7 +6,6 @@ import Crypto from '../Crypto'
 import {
   AuthenticationError,
   CancelledSyncError,
-  DecryptionError,
   FileUnreadableError,
   HttpError,
   InvalidUrlError,
@@ -440,16 +439,7 @@ export default class S3Adapter extends CachingAdapter {
     let xmlDocText = res.data
 
     if (this.server.passphrase) {
-      try {
-        const json = JSON.parse(xmlDocText)
-        xmlDocText = await Crypto.decryptAES(this.server.passphrase, json.ciphertext, json.salt)
-      } catch (e) {
-        if (xmlDocText && (xmlDocText.includes('<?xml version="1.0" encoding="UTF-8"?>') || xmlDocText.includes('<!DOCTYPE NETSCAPE-Bookmark-file-1>'))) {
-          // not encrypted, yet => noop
-        } else {
-          throw new DecryptionError()
-        }
-      }
+      xmlDocText = await this.decryptFile(xmlDocText, null, (text) => text.includes('<?xml version="1.0" encoding="UTF-8"?>') || text.includes('<!DOCTYPE NETSCAPE-Bookmark-file-1>'))
     }
     if (!xmlDocText || (!xmlDocText.includes('<?xml version="1.0" encoding="UTF-8"?>') && !xmlDocText.includes('<!DOCTYPE NETSCAPE-Bookmark-file-1>'))) {
       throw new FileUnreadableError()

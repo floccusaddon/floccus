@@ -548,6 +548,14 @@ export class DropboxAmbiguousFileError extends FloccusError {
   }
 }
 
+export class UnexpectedPlaintextFileError extends FloccusError {
+  public readonly code = 62
+  constructor() {
+    super('E062: The bookmarks file on the server is not encrypted anymore, although this profile has synced it encrypted before. Somebody without your passphrase may have replaced it. If you removed the encryption on purpose, remove the passphrase from this profile too.')
+    Object.setPrototypeOf(this, UnexpectedPlaintextFileError.prototype)
+  }
+}
+
 export class RemoteFileChangedError extends TransientError {
   public readonly code = 60
   constructor() {

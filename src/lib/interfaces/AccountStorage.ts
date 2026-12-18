@@ -49,6 +49,11 @@ export interface IAccountData {
   lastCheck?: number
   /** A check is due as soon as no other profile is syncing */
   checkScheduled?: boolean
+  /**
+   * The bookmarks file this profile has read or written encrypted with its
+   * current passphrase; from then on a plaintext file is refused (E062)
+   */
+  e2eeFile?: string | null
   [p: string]: any
 }
 

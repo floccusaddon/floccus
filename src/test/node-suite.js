@@ -1,6 +1,7 @@
 export async function registerNodeSuite() {
   await import('./account.test.js')
   await import('./crypto.test.js')
+  await import('./e2ee_plaintext.test.js')
   await import('./native_storage.test.js')
   await import('./browser_continuation_store.test.js')
   await import('./caching_tree_wrapper.test.js')

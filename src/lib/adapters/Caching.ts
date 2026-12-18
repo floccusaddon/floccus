@@ -5,6 +5,8 @@ import Adapter from '../interfaces/Adapter'
 
 import Ordering from '../interfaces/Ordering'
 import {
+  DecryptionError,
+  UnexpectedPlaintextFileError,
   UnknownBookmarkUpdateError,
   UnknownCreateTargetError, UnknownFolderOrderError, UnknownFolderUpdateError,
   UnknownMoveOriginError,
@@ -13,6 +15,7 @@ import {
 import { BulkImportResource, ICapabilities, IHashSettings } from '../interfaces/Resource'
 import { isTest } from '../isTest'
 import { applyOrdering, sameOrdering } from '../Ordering'
+import Crypto from '../Crypto'
 
 export default class CachingAdapter implements Adapter, BulkImportResource<TItemLocation> {
   protected highestId: number
@@ -145,7 +148,7 @@ export default class CachingAdapter implements Adapter, BulkImportResource<TItem
    * change
    */
   protected mustWriteFile(): boolean {
-    return this.fileFolderCreated
+    return this.fileFolderCreated || this.plaintextFileRead
   }
 
   /**
@@ -153,6 +156,79 @@ export default class CachingAdapter implements Adapter, BulkImportResource<TItem
    */
   protected onFileWritten(): void {
     this.fileFolderCreated = false
+    if (this.getPassphrase()) {
+      this.plaintextFileRead = false
+      this.encryptedFileConfirmed = true
+    }
+  }
+
+  /** The file was read in plaintext although a passphrase is set: the next write encrypts it */
+  private plaintextFileRead = false
+  /** The file was read or written encrypted with the current passphrase */
+  private encryptedFileConfirmed = false
+
+  /**
+   * The E2EE passphrase of the bookmarks file, if the profile has one. Dropbox
+   * and Google Drive keep it in `password`.
+   */
+  protected getPassphrase(): string | undefined {
+    return this.server?.passphrase
+  }
+
+  /**
+   * What identifies the bookmarks file for `e2eeFile` (see decryptFile)
+   */
+  protected getFileIdentity(): string {
+    return JSON.stringify([this.server.type, this.server.url || null, this.server.bookmark_file || null])
+  }
+
+  /**
+   * The file identity to remember in the account's `e2eeFile`, once this run
+   * has read or written the file encrypted; null otherwise
+   */
+  getConfirmedEncryptedFile(): string | null {
+    return this.encryptedFileConfirmed && this.getPassphrase() ? this.getFileIdentity() : null
+  }
+
+  /**
+   * Decrypt a downloaded bookmarks file with the profile's passphrase.
+   *
+   * A file that isn't encrypted yet is accepted in plaintext -- that is how a
+   * profile migrates an existing file to E2EE, and the next write encrypts it
+   * (mustWriteFile) -- but only as long as this profile has never seen the
+   * file encrypted (`e2eeFile`). Afterwards a plaintext file means somebody
+   * without the passphrase (the storage server, a MITM) replaced it, and
+   * accepting it would import their bookmarks.
+   *
+   * @param legacySalt the salt of the old format (the bare ciphertext,
+   *   salted with the file name); null where that format never existed
+   * @param isPlaintextFile whether the text is a readable unencrypted file
+   */
+  protected async decryptFile(text: string, legacySalt: string | null, isPlaintextFile: (text: string) => boolean): Promise<string> {
+    const passphrase = this.getPassphrase()
+    let plaintext: string
+    try {
+      try {
+        const json = JSON.parse(text)
+        plaintext = await Crypto.decryptAES(passphrase, json.ciphertext, json.salt)
+      } catch (e) {
+        if (legacySalt === null) throw e
+        plaintext = await Crypto.decryptAES(passphrase, text, legacySalt)
+      }
+    } catch (e) {
+      if (!text || !isPlaintextFile(text)) {
+        throw new DecryptionError()
+      }
+      if (this.server.e2eeFile && this.server.e2eeFile === this.getFileIdentity()) {
+        Logger.log('The bookmarks file is not encrypted, although this profile has seen it encrypted before. Refusing to read it.')
+        throw new UnexpectedPlaintextFileError()
+      }
+      Logger.log('The bookmarks file is not encrypted yet. It will be encrypted when it is written.')
+      this.plaintextFileRead = true
+      return text
+    }
+    this.encryptedFileConfirmed = true
+    return plaintext
   }
 
   /**
