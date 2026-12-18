@@ -403,6 +403,7 @@ import { routes } from '../../NativeRouter'
 import { Bookmark, Folder } from '../../../lib/Tree'
 import { actions } from '../../store/definitions'
 import { App } from '@capacitor/app'
+import { Browser } from '@capacitor/browser'
 import sortBy from 'lodash/sortBy'
 import DialogImportBookmarks from '../../components/native/DialogImportBookmarks'
 import Breadcrumbs from '../../components/native/Breadcrumbs.vue'
@@ -737,13 +738,24 @@ export default {
       }
       return folders.reverse()
     },
-    clickItem(item) {
+    async clickItem(item) {
       if (item.url) {
+        // Only open web links: a synced bookmark could carry javascript:, data:,
+        // file: or an app scheme, which must never run in (or navigate) the app's WebView
+        let url
+        try {
+          url = new URL(item.url)
+        } catch (e) {
+          return
+        }
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+          return
+        }
         this.$store.dispatch(actions.COUNT_BOOKMARK_CLICK, {
           accountId: this.$route.params.accountId,
           bookmark: item,
         })
-        window.location = item.url
+        await Browser.open({ url: url.href })
       } else {
         this.searchQuery = ''
         this.currentFolderId = item.id
