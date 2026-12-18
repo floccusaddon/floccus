@@ -1,4 +1,5 @@
-import { expect } from './utils'
+import { createTestLocalRoot, expect } from './utils'
+import Account from '../lib/Account'
 import CachingAdapter from '../lib/adapters/Caching'
 import Crypto from '../lib/Crypto'
 
@@ -86,6 +87,44 @@ describe('E2EE plaintext downgrade', function() {
     expect(error && error.code).to.equal(30)
   })
 
+  // The adapter outlives a sync, so what an earlier run found out about the
+  // file must not carry over to the next read
+  it('forgets an earlier confirmation when the file is read in plaintext again', async function() {
+    const adapter = new FileAdapter()
+    await adapter.read(await encrypt(XML))
+    expect(adapter.getConfirmedEncryptedFile()).to.equal(adapter.getFileIdentity())
+    // The user removed the passphrase, the file was written in plaintext, and
+    // the passphrase was set again (which clears e2eeFile)
+    expect(await adapter.read(XML)).to.equal(XML)
+    expect(adapter.getConfirmedEncryptedFile()).to.equal(null)
+    expect(adapter.needsWrite()).to.equal(true)
+  })
+
+  it('forgets an earlier confirmation when there is no file', async function() {
+    const adapter = new FileAdapter()
+    await adapter.read(await encrypt(XML))
+    adapter.resetCache()
+    expect(adapter.getConfirmedEncryptedFile()).to.equal(null)
+  })
+
+  it('forgets a pending migration when the file is read encrypted', async function() {
+    const adapter = new FileAdapter()
+    await adapter.read(XML)
+    expect(adapter.needsWrite()).to.equal(true)
+    // The write failed, and another device encrypted the file meanwhile
+    await adapter.read(await encrypt(XML))
+    expect(adapter.needsWrite()).to.equal(false)
+  })
+
+  it('stops forcing a write once the file is written without a passphrase', async function() {
+    const adapter = new FileAdapter()
+    await adapter.read(XML)
+    adapter.setData({ ...adapter.getData(), passphrase: '' })
+    adapter.written()
+    expect(adapter.needsWrite()).to.equal(false)
+    expect(adapter.getConfirmedEncryptedFile()).to.equal(null)
+  })
+
   it('rejects garbage', async function() {
     const adapter = new FileAdapter()
     let error
@@ -95,5 +134,44 @@ describe('E2EE plaintext downgrade', function() {
       error = e
     }
     expect(error && error.code).to.equal(30)
+  })
+})
+
+describe('E2EE plaintext downgrade: account data', function() {
+  this.timeout(20000)
+
+  const cases = [
+    // WebDAV and S3 keep the login in `password`, the passphrase in `passphrase`
+    { type: 'webdav', data: { url: 'https://example.org/dav', bookmark_file: 'b.xbel', username: 'u', password: 'login', passphrase: 'secret' }, passphraseKey: 'passphrase', otherKey: 'password' },
+    // Dropbox and Google Drive keep the passphrase in `password`
+    { type: 'dropbox', data: { bookmark_file: 'b.xbel', password: 'secret' }, passphraseKey: 'password', otherKey: 'username' },
+  ]
+
+  cases.forEach(({ type, data, passphraseKey, otherKey }) => {
+    describe(type, function() {
+      let account
+      beforeEach(async function() {
+        account = await Account.create({ type, ...data, ...(await createTestLocalRoot()) })
+        await account.setData({ e2eeFile: 'the file' })
+      })
+      afterEach(async function() {
+        if (account) await account.delete()
+      })
+
+      it('keeps e2eeFile when something other than the passphrase changes', async function() {
+        await account.setData({ [otherKey]: 'changed', lastSync: 1 })
+        expect(account.getData().e2eeFile).to.equal('the file')
+      })
+
+      it('clears e2eeFile when the passphrase changes', async function() {
+        await account.setData({ [passphraseKey]: 'another secret' })
+        expect(account.getData().e2eeFile).to.equal(null)
+      })
+
+      it('clears e2eeFile when the passphrase is removed', async function() {
+        await account.setData({ [passphraseKey]: '' })
+        expect(account.getData().e2eeFile).to.equal(null)
+      })
+    })
   })
 })

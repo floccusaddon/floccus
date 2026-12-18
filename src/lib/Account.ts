@@ -238,10 +238,15 @@ export default class Account {
     await dataLock.acquire(this.id, async() => {
       const current = this.server.getData()
       const d = {...current, ...data}
-      // A new passphrase (Dropbox and Google Drive keep it in `password`)
-      // may migrate the file to E2EE again; see CachingAdapter#decryptFile
-      if ((d.passphrase || '') !== (current.passphrase || '') || (d.password || '') !== (current.password || '')) {
-        d.e2eeFile = null
+      // A new passphrase may migrate the file to E2EE again; see
+      // CachingAdapter#decryptFile. Ask the adapter where it keeps the
+      // passphrase: `password` is the E2EE passphrase on Dropbox and Google
+      // Drive, but the login on WebDAV and S3, whose change must not disarm this
+      if ('passphraseOf' in this.server) {
+        const passphraseOf = (data:Partial<IAccountData>) => (this.server as any).passphraseOf(data) || ''
+        if (passphraseOf(d) !== passphraseOf(current)) {
+          d.e2eeFile = null
+        }
       }
       await this.storage.setAccountData(d, null)
       this.server.setData(d)

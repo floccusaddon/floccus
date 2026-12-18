@@ -53,6 +53,8 @@ export default class CachingAdapter implements Adapter, BulkImportResource<TItem
 
   resetCache() {
     this.highestId = 0
+    // The file adapters reset the cache when there is no file to read
+    this.forgetFileEncryption()
     this.loadFileTree(new Folder({ id: 0, title: 'root', location: this.location }))
   }
 
@@ -156,23 +158,38 @@ export default class CachingAdapter implements Adapter, BulkImportResource<TItem
    */
   protected onFileWritten(): void {
     this.fileFolderCreated = false
+    this.plaintextFileRead = false
     if (this.getPassphrase()) {
-      this.plaintextFileRead = false
       this.encryptedFileConfirmed = true
     }
   }
 
+  // The two describe the file as this run found it. The adapter outlives a
+  // sync (Account.get caches the account), so every read starts them afresh
+  // (decryptFile, or resetCache when there is no file): a confirmation left
+  // over from an earlier run, under an earlier passphrase, would otherwise
+  // claim a file that is still in plaintext as encrypted.
   /** The file was read in plaintext although a passphrase is set: the next write encrypts it */
   private plaintextFileRead = false
   /** The file was read or written encrypted with the current passphrase */
   private encryptedFileConfirmed = false
 
+  private forgetFileEncryption(): void {
+    this.plaintextFileRead = false
+    this.encryptedFileConfirmed = false
+  }
+
   /**
-   * The E2EE passphrase of the bookmarks file, if the profile has one. Dropbox
-   * and Google Drive keep it in `password`.
+   * The E2EE passphrase in the given account data, if the profile has one.
+   * Dropbox and Google Drive keep it in `password`, which the other file
+   * adapters use for the login.
    */
+  passphraseOf(data: any): string | undefined {
+    return data?.passphrase
+  }
+
   protected getPassphrase(): string | undefined {
-    return this.server?.passphrase
+    return this.passphraseOf(this.server)
   }
 
   /**
@@ -205,6 +222,7 @@ export default class CachingAdapter implements Adapter, BulkImportResource<TItem
    * @param isPlaintextFile whether the text is a readable unencrypted file
    */
   protected async decryptFile(text: string, legacySalt: string | null, isPlaintextFile: (text: string) => boolean): Promise<string> {
+    this.forgetFileEncryption()
     const passphrase = this.getPassphrase()
     let plaintext: string
     try {

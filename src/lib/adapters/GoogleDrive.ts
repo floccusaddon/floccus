@@ -57,8 +57,8 @@ export default class GoogleDriveAdapter extends CachingAdapter {
   private alwaysUpload = false
 
   // The E2EE passphrase is kept in `password` for this adapter
-  protected getPassphrase(): string | undefined {
-    return this.server.password
+  passphraseOf(data: any): string | undefined {
+    return data?.password
   }
   private lockingInterval: any
   private locked = false
