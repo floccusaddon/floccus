@@ -29,6 +29,7 @@
 		"KeepAwakePlugin",
 		"CapacitorSQLitePlugin",
 		"AppPlugin",
+		"AppLauncherPlugin",
 		"CAPBrowserPlugin",
 		"DevicePlugin",
 		"FilesystemPlugin",

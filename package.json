@@ -95,6 +95,7 @@
     "@capacitor-community/sqlite": "8.x",
     "@capacitor/android": "8.x",
     "@capacitor/app": "8.x",
+    "@capacitor/app-launcher": "8.x",
     "@capacitor/browser": "8.x",
     "@capacitor/core": "8.x",
     "@capacitor/device": "8.x",

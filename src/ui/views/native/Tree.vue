@@ -403,7 +403,7 @@ import { routes } from '../../NativeRouter'
 import { Bookmark, Folder } from '../../../lib/Tree'
 import { actions } from '../../store/definitions'
 import { App } from '@capacitor/app'
-import { Browser } from '@capacitor/browser'
+import { AppLauncher } from '@capacitor/app-launcher'
 import sortBy from 'lodash/sortBy'
 import DialogImportBookmarks from '../../components/native/DialogImportBookmarks'
 import Breadcrumbs from '../../components/native/Breadcrumbs.vue'
@@ -755,7 +755,9 @@ export default {
           accountId: this.$route.params.accountId,
           bookmark: item,
         })
-        await Browser.open({ url: url.href })
+        // Hand the link to the OS (default browser or the app handling it) rather than
+        // navigating the WebView, which would load the app's own host in place
+        await AppLauncher.openUrl({ url: url.href })
       } else {
         this.searchQuery = ''
         this.currentFolderId = item.id
