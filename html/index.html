@@ -2,10 +2,10 @@
 <html>
   <head>
     <meta charset="utf-8" />
-      <meta
-              http-equiv="Content-Security-Policy"
-              content="default-src * 'unsafe-eval' 'unsafe-inline'"
-      />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; font-src 'self' data:; connect-src * data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'"
+    />
     <meta
       name="viewport"
       content="user-scalable=no, width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
