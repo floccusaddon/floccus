@@ -1,6 +1,6 @@
 # Changelog
 
-## [] - 2026-12-11
+## [5.15.0] - 2026-12-11
 
 ### New
 * [native] feat: Add support for syncing tags for GoogleDrive, Dropbox, WebDAV and Git adapters
@@ -8,7 +8,6 @@
 * feat(git): Conditional writes, conflict retry, best-effort lease (thanks to @gujunxiang)
 * feat(tabs): Add option to ignore pinned tabs
 * feat(BrowserController): Improve UX by opening the extension overview in a tab upon installation
-* enh: Add Wero and Bank wire options to donation options
 
 ### Fixed
 * [native] fix: "Cannot call includes on non-string" Error
@@ -30,6 +29,12 @@
 * fix(messages): Improve wording for ignored bookmarks warning
 * Translation updates
 * Dependency updates
+* fix(NextcloudBookmarks#updateBookmark): Fix folder filter
+* fix: Harden OAuth logging
+* fix(Xbel): Harden parser config
+* fix: Prevent encryption downgrade for file-based adapters
+* [native] fix(Tree): Use app-launcher to open URLs
+* [native] fix: Harden CSP
 
 ## [5.14.0] - 2026-11-20
 
