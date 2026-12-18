@@ -194,7 +194,11 @@ export default class DropboxAdapter extends CachingAdapter {
       }
 
       if (!json.access_token || !json.refresh_token) {
-        Logger.log('Failed to retrieve refresh token from Dropbox API: ' + JSON.stringify(json))
+        // Not the response itself: it carries whichever token we did get
+        Logger.log('Failed to retrieve refresh token from Dropbox API: response has ' +
+          (json.access_token ? 'an' : 'no') + ' access token and ' +
+          (json.refresh_token ? 'a' : 'no') + ' refresh token' +
+          (json.error ? ', error: ' + json.error : ''))
         throw new DropboxOAuthTokenError()
       }
 
