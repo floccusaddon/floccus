@@ -881,7 +881,13 @@ export default class NextcloudBookmarksAdapter implements Adapter, BulkImportRes
             (parentId) =>
               parentId && String(parentId) !== String(oldParentId) &&
               // make sure this is not an outdated oldParentId (can happen due to canMergeWith in Scanner)
-              (!this.tree.findFolder(parentId) || this.tree.findFolder(parentId).findItemFilter('bookmark', i => i.canMergeWith(newBm)) || !this.tree.findFolder(parentId).loaded)
+              // Look the bookmark up by its upstream id, not by url: the url may
+              // be what this update changes, and a folder left out of this list
+              // loses the bookmark for good (the server deletes it from there
+              // without putting it in the trash)
+              (!this.tree.findFolder(parentId) ||
+                this.tree.findFolder(parentId).findItemFilter('bookmark', i => String(i.id).split(';')[0] === String(upstreamId)) ||
+                !this.tree.findFolder(parentId).loaded)
           )
           .concat([newBm.parentId]),
         // When we don't sync tags we still have to send the ones the server

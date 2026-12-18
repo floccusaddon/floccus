@@ -422,6 +422,70 @@ describe('Floccus', function() {
               false
             )
           })
+          it('should update the server on local url changes of duplicates', async function() {
+            if (ACCOUNT_DATA.noCache || ACCOUNT_DATA.type === 'karakeep') {
+              return this.skip()
+            }
+
+            const localResource = await account.getResource()
+            const localRoot = (await localResource.getBookmarksTree(true)).id
+            const fooFolder = await localResource.createFolder(new Folder({ title: 'foo', parentId: localRoot }))
+            const barFolder = await localResource.createFolder(new Folder({ title: 'bar', parentId: fooFolder }))
+            await localResource.createBookmark(new Bookmark({
+              title: 'url',
+              url: 'http://ur.l/',
+              parentId: fooFolder,
+            }))
+            const bookmark2 = new Bookmark({
+              title: 'url',
+              url: 'http://ur.l/',
+              parentId: barFolder,
+            })
+            const bookmark2Id = await localResource.createBookmark(bookmark2)
+            await account.sync() // propagate to server
+            expect(account.getData().error).to.not.be.ok
+
+            const newData = { url: 'http://ur2.l/' }
+            await localResource.updateBookmark(new Bookmark({ ...bookmark2.toJSON(), id: bookmark2Id, ...newData }))
+            await account.sync() // update on server
+            expect(account.getData().error).to.not.be.ok
+
+            const tree = await getAllBookmarks(account)
+            expectTreeEqual(
+              tree,
+              new Folder({
+                title: tree.title,
+                children: [
+                  new Folder({
+                    title: 'foo',
+                    children: [
+                      new Folder({
+                        title: 'bar',
+                        children: [
+                          new Bookmark({ title: 'url', url: newData.url })
+                        ]
+                      }),
+                      // nextcloud-bookmarks keeps one bookmark per url, which
+                      // sits in both folders: changing its url must not take
+                      // it out of the other one
+                      new Bookmark({
+                        title: 'url',
+                        url: ACCOUNT_DATA.type === 'nextcloud-bookmarks' ? newData.url : 'http://ur.l/'
+                      }),
+                    ]
+                  })
+                ]
+              }),
+              false
+            )
+
+            await account.sync() // bring the server's view of the duplicate home
+            expect(account.getData().error).to.not.be.ok
+            const localTree = await account.localTree.getBookmarksTree(true)
+            const serverTree = await getAllBookmarks(account)
+            serverTree.title = localTree.title
+            expectTreeEqual(localTree, serverTree, false)
+          })
           it('should update the server on local changes of url collisions', async function() {
             if (ACCOUNT_DATA.noCache) {
               return this.skip()
