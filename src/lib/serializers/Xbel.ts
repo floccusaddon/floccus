@@ -1,6 +1,7 @@
 import Serializer, { IDeserializedFile } from '../interfaces/Serializer'
 import { Bookmark, Folder, ItemLocation } from '../Tree'
 import { XMLParser, XMLBuilder } from 'fast-xml-parser'
+import type { ProcessEntitiesOptions } from 'fast-xml-parser'
 import Logger from '../Logger'
 import { XbelParseError } from '../../errors/Error'
 import { assignDerivedIds, mustPersistDerivedIds } from './DerivedIds'
@@ -33,10 +34,20 @@ class XbelSerializer implements Serializer {
       ignorePiTags: true,
       ignoreAttributes: false,
       parseTagValue: false,
+      // The limits only count entities declared in the file's DOCTYPE (the
+      // 'external' tier), which is where entity-expansion attacks live and
+      // which no XBEL writer uses. The predefined XML entities (&amp; ...) and
+      // numeric references are unlimited: a large file legitimately contains
+      // hundreds of thousands of them (every '&' in a url), and they expand to
+      // a single character. (`appliesTo` is read by the parser but
+      // missing from its type definitions.)
       processEntities: {
-        maxTotalExpansions: Infinity,
-        maxEntityCount: Infinity,
-      },
+        appliesTo: 'external',
+        maxEntityCount: 100,
+        maxEntitySize: 10000,
+        maxTotalExpansions: 10000,
+        maxExpandedLength: 100000,
+      } as ProcessEntitiesOptions,
     })
     let xmlObj
     try {

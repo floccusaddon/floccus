@@ -2,6 +2,7 @@ import { expect } from './utils'
 import Html from '../lib/serializers/Html'
 import XbelSerializer from '../lib/serializers/Xbel'
 import { Bookmark, Folder, ItemLocation } from '../lib/Tree'
+import { XbelParseError } from '../errors/Error'
 
 const html = (body) => `<!DOCTYPE NETSCAPE-Bookmark-file-1>
 <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
@@ -239,6 +240,45 @@ describe('Bookmark file serializers', function() {
         </info>
       </bookmark>`))
       expect(parsed.children[0].tags).to.deep.equal(['ours'])
+    })
+  })
+
+  describe('xbel: entities', function() {
+    it('reads a large file full of predefined entities', function() {
+      const count = 50000
+      const items = []
+      for (let i = 0; i < count; i++) {
+        items.push(`<bookmark href="https://a.example/?a=${i}&amp;b=1&amp;c=2" id="${i + 1}"><title>A &amp; B &lt;${i}&gt; &quot;&apos;</title></bookmark>`)
+      }
+      const parsed = XbelSerializer.deserialize(xbel(items.join('\n')))
+      expect(parsed.children).to.have.lengthOf(count)
+      expect(parsed.children[count - 1].url).to.equal(`https://a.example/?a=${count - 1}&b=1&c=2`)
+      expect(parsed.children[count - 1].title).to.equal(`A & B <${count - 1}> "'`)
+    })
+
+    const withDoctype = (declarations, title) => `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xbel [
+${declarations}
+]>
+<xbel version="1.0"><bookmark href="https://a.example/" id="1"><title>${title}</title></bookmark></xbel>`
+
+    it('refuses a file that declares a flood of entities', function() {
+      let declarations = ''
+      for (let i = 0; i < 1000; i++) declarations += `<!ENTITY e${i} "x">\n`
+      expect(() => XbelSerializer.deserialize(withDoctype(declarations, '&e1;'))).to.throw(XbelParseError)
+    })
+
+    it('refuses a file that expands a declared entity too often', function() {
+      expect(() => XbelSerializer.deserialize(withDoctype('<!ENTITY e "x">', '&e;'.repeat(20000)))).to.throw(XbelParseError)
+    })
+
+    it('refuses a file whose declared entities expand to too much text', function() {
+      expect(() => XbelSerializer.deserialize(withDoctype(`<!ENTITY e "${'lol'.repeat(3000)}">`, '&e;'.repeat(100)))).to.throw(XbelParseError)
+    })
+
+    it('still expands a few entities declared in the DOCTYPE', function() {
+      const parsed = XbelSerializer.deserialize(withDoctype('<!ENTITY site "Example">', '&site; &amp; more'))
+      expect(parsed.children[0].title).to.equal('Example & more')
     })
   })
 })
