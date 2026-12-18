@@ -22,6 +22,7 @@ import {
   stringifyAccountData,
   withSyncConnection,
   isSubfolderAccount,
+  ONE_BOOKMARK_PER_URL,
 } from './utils'
 
 describe('Floccus', function() {
@@ -412,7 +413,7 @@ describe('Floccus', function() {
                         ]
                       }),
                       new Bookmark({
-                        title: ACCOUNT_DATA.type === 'nextcloud-bookmarks' || ACCOUNT_DATA.type === 'karakeep' ? newData.title : bookmark2.title,
+                        title: ONE_BOOKMARK_PER_URL.includes(ACCOUNT_DATA.type) || ACCOUNT_DATA.type === 'karakeep' ? newData.title : bookmark2.title,
                         url: bookmark1.url
                       }),
                     ]
@@ -465,13 +466,11 @@ describe('Floccus', function() {
                           new Bookmark({ title: 'url', url: newData.url })
                         ]
                       }),
-                      // nextcloud-bookmarks keeps one bookmark per url, which
-                      // sits in both folders: changing its url must not take
-                      // it out of the other one
-                      new Bookmark({
-                        title: 'url',
-                        url: ACCOUNT_DATA.type === 'nextcloud-bookmarks' ? newData.url : 'http://ur.l/'
-                      }),
+                      // The sync turns a url change into REMOVE + CREATE
+                      // (Default#getDiffs), so on nextcloud-bookmarks, where
+                      // both items are one bookmark, only the edited folder
+                      // loses it: the other one keeps the old url
+                      new Bookmark({ title: 'url', url: 'http://ur.l/' }),
                     ]
                   })
                 ]
@@ -526,7 +525,7 @@ describe('Floccus', function() {
                         ]
                       }),
                       new Bookmark({
-                        title: (ACCOUNT_DATA.type === 'nextcloud-bookmarks') ? bookmark2.title : bookmark1.title,
+                        title: ONE_BOOKMARK_PER_URL.includes(ACCOUNT_DATA.type) ? bookmark2.title : bookmark1.title,
                         url: newData.url
                       }),
                     ]
@@ -1434,7 +1433,7 @@ describe('Floccus', function() {
             expectTreeEqual(localTree, serverTree)
           })
           it('should ignore duplicates in the same folder', async function() {
-            if (ACCOUNT_DATA.type !== 'nextcloud-bookmarks') {
+            if (!ONE_BOOKMARK_PER_URL.includes(ACCOUNT_DATA.type)) {
               return this.skip()
             }
             const localResource = await account.getResource()

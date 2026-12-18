@@ -736,6 +736,10 @@ export const FILE_BACKENDS = ['webdav', 's3', 'git', 'google-drive', 'dropbox', 
 // The matrix runs some backends a second time with only a folder of the
 // server synced: `serverRoot` for nextcloud-bookmarks, `bookmark_file_folder`
 // for the file backends. The suites call them "subfolder" in their names.
+// Backends that keep one bookmark per url, which can sit in several folders
+// (nextcloud-bookmarks, and the fake standing in for it)
+export const ONE_BOOKMARK_PER_URL = ['nextcloud-bookmarks', 'fake-nc-bookmarks']
+
 export const SUBFOLDER = '/my folder/some subfolder'
 
 export function isSubfolderAccount(ACCOUNT_DATA) {
