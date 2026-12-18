@@ -1,13 +1,15 @@
 # Changelog
 
-## [5.15.0] - 2026-12-11
+## [5.15.0] - 2026-12-18
 
 ### New
-* [native] feat: Add support for syncing tags for GoogleDrive, Dropbox, WebDAV and Git adapters
+* [native] feat: Add support for syncing tags for GoogleDrive, Dropbox, WebDAV and Git adapters (*Wait a bit before you try this, as not all floccus clients will update at the same time and old clients do not support this yet and will wipe the tags again.*)
 * feat(sync): Commit the server plan before applying the local plan (thanks to @gujunxiang)
 * feat(git): Conditional writes, conflict retry, best-effort lease (thanks to @gujunxiang)
 * feat(tabs): Add option to ignore pinned tabs
 * feat(BrowserController): Improve UX by opening the extension overview in a tab upon installation
+* feat(NewAccount): Offer quick setup options to choose from that ease configuration of new profiles
+* feat: Allow syncing to sub-bookmarks-folders (within a file) in file-based backends
 
 ### Fixed
 * [native] fix: "Cannot call includes on non-string" Error
