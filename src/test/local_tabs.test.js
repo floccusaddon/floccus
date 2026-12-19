@@ -1,6 +1,7 @@
 /* global globalThis */
 import { expect } from 'chai'
 import { Bookmark, Folder, ItemLocation } from '../lib/Tree'
+import { UnsupportedItemError } from '../errors/Error'
 
 describe('LocalTabs URL filtering', function() {
   const supportedUrl = 'https://example.com/'
@@ -422,5 +423,176 @@ describe('LocalTabs pinned tabs', function() {
   it('closes a removed window entirely when not ignoring pinned tabs', async function() {
     await ignoring(false).removeFolder(new Folder({ id: 'window-7', title: 'Window 0', parentId: 'tabs', location: ItemLocation.LOCAL }))
     expect(windowOrder(7)).to.deep.equal([])
+  })
+})
+
+describe('LocalTabs windows', function() {
+  let LocalTabs, browser, originalApi, tabs, nextTabId, nextWindowId, focusedWindowId
+
+  before(async function() {
+    if (globalThis.browser === undefined) {
+      globalThis.browser = {}
+    }
+    browser = (await import('../lib/browser-api')).default
+    originalApi = { ...browser }
+    LocalTabs = (await import('../lib/LocalTabs')).default
+  })
+
+  beforeEach(function() {
+    // One window the user works in, which keeps the focus: new windows don't
+    // take it (#2463)
+    focusedWindowId = 1
+    nextTabId = 100
+    nextWindowId = 2
+    tabs = [{ id: 1, windowId: 1, index: 0, title: 'Mine', url: 'https://example.com/mine', incognito: false }]
+    const reindex = () => {
+      const counts = {}
+      tabs.forEach((tab) => {
+        tab.index = counts[tab.windowId] = (counts[tab.windowId] ?? -1) + 1
+      })
+    }
+    const createTab = (windowId, url) => {
+      const tab = { id: nextTabId++, windowId, index: 0, title: url, url, incognito: false }
+      tabs.push(tab)
+      reindex()
+      return { ...tab }
+    }
+    for (const key of Object.keys(browser)) {
+      delete browser[key]
+    }
+    Object.assign(browser, {
+      tabs: {
+        query: async({ windowId } = {}) => tabs
+          .filter((tab) => windowId === undefined || tab.windowId === windowId)
+          .map((tab) => ({ ...tab })),
+        get: async(id) => ({ ...tabs.find((tab) => tab.id === id) }),
+        create: async({ windowId, url }) => {
+          windowId = windowId ?? focusedWindowId
+          if (!tabs.some((tab) => tab.windowId === windowId)) {
+            throw new Error(`No window with id: ${windowId}.`)
+          }
+          return createTab(windowId, url)
+        },
+        remove: async(ids) => {
+          ids = [].concat(ids)
+          tabs = tabs.filter((tab) => !ids.includes(tab.id))
+          reindex()
+        },
+        onUpdated: {
+          addListener: () => undefined,
+          removeListener: () => undefined,
+        },
+      },
+      windows: {
+        create: async({ url } = {}) => {
+          const windowId = nextWindowId++
+          return { id: windowId, tabs: [createTab(windowId, url ?? 'chrome://newtab/')] }
+        },
+        remove: async(windowId) => {
+          tabs = tabs.filter((tab) => tab.windowId !== windowId)
+          reindex()
+        },
+      },
+    })
+  })
+
+  after(function() {
+    for (const key of Object.keys(browser)) {
+      delete browser[key]
+    }
+    Object.assign(browser, originalApi)
+  })
+
+  async function createWindow(localTabs) {
+    return localTabs.createFolder(new Folder({ title: 'Window', parentId: 'tabs', location: ItemLocation.LOCAL }))
+  }
+
+  async function createTab(localTabs, url, parentId) {
+    return localTabs.createBookmark(new Bookmark({ title: url, url, parentId, location: ItemLocation.LOCAL }))
+  }
+
+  it('opens each tab in its own window, not the focused one', async function() {
+    const localTabs = new LocalTabs()
+    const windowA = await createWindow(localTabs)
+    const windowB = await createWindow(localTabs)
+    await createTab(localTabs, 'https://example.org/a1', windowA)
+    await createTab(localTabs, 'https://example.org/b1', windowB)
+    await createTab(localTabs, 'https://example.org/a2', windowA)
+
+    const tree = await localTabs.getBookmarksTree()
+    expect(tree.children.map((window) => [window.id, window.children.map((tab) => tab.url)]))
+      .to.deep.equal([
+        ['window-1', ['https://example.com/mine']],
+        [windowA, ['https://example.org/a1', 'https://example.org/a2']],
+        [windowB, ['https://example.org/b1']],
+      ])
+  })
+
+  it('closes the new tab page of a window it opened once a tab arrives', async function() {
+    const localTabs = new LocalTabs()
+    const windowA = await createWindow(localTabs)
+    expect(tabs.map((tab) => tab.url)).to.include('about:blank')
+
+    // Not part of the tree meanwhile, but the window is
+    let tree = await localTabs.getBookmarksTree()
+    expect(tree.children.map((window) => [window.id, window.children.length]))
+      .to.deep.equal([['window-1', 1], [windowA, 0]])
+
+    await createTab(localTabs, 'https://example.org/a1', windowA)
+    expect(tabs.map((tab) => tab.url)).to.not.include('about:blank')
+    tree = await localTabs.getBookmarksTree()
+    expect(tree.children[1].children.map((tab) => tab.url)).to.deep.equal(['https://example.org/a1'])
+  })
+
+  it('syncs and keeps the blank tab of a window it opened once the user navigates it', async function() {
+    const localTabs = new LocalTabs()
+    const windowA = await createWindow(localTabs)
+    let tree = await localTabs.getBookmarksTree()
+    expect(tree.children[1].children).to.have.length(0)
+
+    // The user starts using the window before any tab of the sync arrives
+    const placeholder = tabs.find((tab) => tab.windowId === 2)
+    placeholder.url = 'https://example.com/own'
+    tree = await localTabs.getBookmarksTree()
+    expect(tree.children.map((window) => [window.id, window.children.map((tab) => tab.url)]))
+      .to.deep.equal([
+        ['window-1', ['https://example.com/mine']],
+        [windowA, ['https://example.com/own']],
+      ])
+
+    await createTab(localTabs, 'https://example.org/a1', windowA)
+    expect(tabs.filter((tab) => tab.windowId === 2).map((tab) => tab.url))
+      .to.deep.equal(['https://example.com/own', 'https://example.org/a1'])
+  })
+
+  it('keeps the blank tab of a window it opened when navigated between two tree reads', async function() {
+    const localTabs = new LocalTabs()
+    const windowA = await createWindow(localTabs)
+    await localTabs.getBookmarksTree()
+
+    // Navigation still in progress: Chromium reports the target as pendingUrl
+    const placeholder = tabs.find((tab) => tab.windowId === 2)
+    placeholder.pendingUrl = 'https://example.com/own'
+    await createTab(localTabs, 'https://example.org/a1', windowA)
+    expect(tabs.filter((tab) => tab.windowId === 2).map((tab) => tab.id))
+      .to.include(placeholder.id)
+
+    placeholder.url = placeholder.pendingUrl
+    delete placeholder.pendingUrl
+    const tree = await localTabs.getBookmarksTree()
+    expect(tree.children[1].children.map((tab) => tab.url))
+      .to.deep.equal(['https://example.com/own', 'https://example.org/a1'])
+  })
+
+  it('skips a tab whose window is gone', async function() {
+    const localTabs = new LocalTabs()
+    let error
+    try {
+      await createTab(localTabs, 'https://example.org/a1', 'window-99')
+    } catch (e) {
+      error = e
+    }
+    expect(error).to.be.instanceOf(UnsupportedItemError)
+    expect(tabs.map((tab) => tab.id)).to.deep.equal([1])
   })
 })

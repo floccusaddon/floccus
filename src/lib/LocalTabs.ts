@@ -7,6 +7,8 @@ import Ordering from './interfaces/Ordering'
 import uniq from 'lodash/uniq'
 import { UnsupportedItemError } from '../errors/Error'
 
+const WINDOW_PLACEHOLDER_URL = 'about:blank'
+
 export default class LocalTabs implements OrderFolderResource<typeof ItemLocation.LOCAL> {
   private queue: PQueue<{ concurrency: 10 }>
   private storage: unknown
@@ -18,6 +20,13 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
   // Opera dissolves a group with fewer than two tabs, so there createFolder()
   // needs two placeholders and they may only go while the group keeps two tabs
   private minGroupSize = 1
+  // A window can't be opened without a tab, so createFolder() opens it on
+  // about:blank. That tab stays until the window's first real tab arrives (a
+  // window closes with its last tab) and is left out of the tree meanwhile,
+  // or the next sync would send it to the other devices as a real tab (#2463).
+  // Once the user navigates it, it is theirs: synced, and never closed by us.
+  // windowId -> placeholder tabId
+  private windowPlaceholderTabs: Map<number, number> = new Map()
   private flattenedFolderCount = 0
   // Pinned tabs are usually the same fixed set on every device (mail,
   // calendar, ...) whose urls keep changing, so they never match across
@@ -108,9 +117,23 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
     let tabs = await browser.tabs.query({
       windowType: 'normal', // no devtools or panels or popups
     })
-    const placeholderTabIds = new Set(
-      [...this.placeholderTabs.values()].flat()
-    )
+    for (const tab of tabs) {
+      if (this.windowPlaceholderTabs.get(tab.windowId) === tab.id &&
+        !LocalTabs.isUntouchedWindowPlaceholder(tab)) {
+        Logger.log('Placeholder tab of window was navigated, syncing it', tab.id)
+        this.windowPlaceholderTabs.delete(tab.windowId)
+      }
+    }
+    const placeholderTabIds = new Set([
+      ...[...this.placeholderTabs.values()].flat(),
+      ...this.windowPlaceholderTabs.values(),
+    ])
+    // A window we created that has nothing but its placeholder yet is still
+    // there, just empty
+    const placeholderWindowIds = tabs
+      .filter((tab) => !tab.incognito &&
+        this.windowPlaceholderTabs.get(tab.windowId) === tab.id)
+      .map((tab) => tab.windowId)
     tabs = tabs.filter(
       (tab) => !tab.incognito && !placeholderTabIds.has(tab.id) &&
         !this.isUnsupportedFirefoxUrl(tab.url) &&
@@ -130,7 +153,10 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
       id: 'tabs',
       location: ItemLocation.LOCAL,
       children: await Promise.all(
-        uniq(tabs.map((t) => t.windowId)).map(async (windowId, i) => {
+        uniq([
+          ...tabs.map((t) => t.windowId),
+          ...placeholderWindowIds,
+        ]).map(async (windowId, i) => {
           const windowTabs = tabs.filter((t) => t.windowId === windowId)
 
           // Get tab groups for this window
@@ -268,9 +294,14 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
           }
         }
       } else {
-        // If we get an error, it's not a tab group
         Logger.log('Parent is not a tab group')
         isTabGroup = false
+        if (LocalTabs.windowsSupported() &&
+          String(bookmark.parentId).startsWith('window-')) {
+          // Without a windowId the tab opens in the focused window, which
+          // needn't be the one createFolder() just opened (#2463)
+          windowId = this.getWindowIdFromFolderId(bookmark.parentId)
+        }
       }
 
       // Create the tab in the appropriate window
@@ -285,6 +316,8 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
           active: false,
         })
       )
+
+      await this.removeWindowPlaceholderTab(node.windowId)
 
       // If it's a tab group, move the tab to the group
       if (isTabGroup) {
@@ -304,6 +337,9 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
       return node.id
     } catch (e) {
       Logger.log('Failed to create tab', e)
+      if (e.message && LocalTabs.isMissingWindowError(e.message)) {
+        throw new UnsupportedItemError('The window to open this tab in is gone')
+      }
       // Don't throw error if the tab group doesn't exist anymore
       if (
         e.message &&
@@ -457,7 +493,15 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
 
     // If parentId is 'tabs', create a window
     if (folder.parentId === 'tabs') {
-      const node = await this.queue.add(() => browser.windows.create())
+      // A known url: a new window would otherwise open the user's home page,
+      // which can't be told apart from a page they opened themselves
+      const node = await this.queue.add(() =>
+        browser.windows.create({ url: WINDOW_PLACEHOLDER_URL })
+      )
+      const placeholderTabId = node.tabs && node.tabs[0] && node.tabs[0].id
+      if (typeof placeholderTabId === 'number') {
+        this.windowPlaceholderTabs.set(node.id, placeholderTabId)
+      }
       return this.getFolderIdFromWindowId(node.id)
     } else {
       // Otherwise, create a tab group
@@ -734,6 +778,11 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
       return
     }
 
+    if (folder.parentId === 'tabs') {
+      // Closed along with the window
+      this.windowPlaceholderTabs.delete(this.getWindowIdFromFolderId(id))
+    }
+
     if (folder.parentId === 'tabs' && !LocalTabs.windowsSupported()) {
       // Without browser.windows there is no closing the window, so close its tabs
       const tabs = await this.queue.add(() =>
@@ -801,6 +850,41 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
           throw e
         }
       }
+    }
+  }
+
+  private static isMissingWindowError(message: string): boolean {
+    // Chromium: 'No window with id: 5.', Firefox: 'Invalid window ID: 5'
+    return message.includes('No window with id') ||
+      message.includes('Invalid window ID')
+  }
+
+  private static isUntouchedWindowPlaceholder(tab: { url?: string, pendingUrl?: string }): boolean {
+    // Chromium reports a tab that hasn't committed its first page yet with an
+    // empty url, and a navigation in progress as pendingUrl
+    return [tab.url, tab.pendingUrl]
+      .filter(Boolean)
+      .every((url) => url === WINDOW_PLACEHOLDER_URL)
+  }
+
+  private async removeWindowPlaceholderTab(windowId: number): Promise<void> {
+    const tabId = this.windowPlaceholderTabs.get(windowId)
+    if (typeof tabId === 'undefined') {
+      return
+    }
+    // Taken synchronously, so concurrent creations remove it only once
+    this.windowPlaceholderTabs.delete(windowId)
+    try {
+      await this.queue.add(async() => {
+        const tab = await browser.tabs.get(tabId)
+        if (!LocalTabs.isUntouchedWindowPlaceholder(tab)) {
+          Logger.log('Placeholder tab of window was navigated, keeping it', tabId)
+          return
+        }
+        await browser.tabs.remove(tabId)
+      })
+    } catch (e) {
+      Logger.log('Failed to remove placeholder tab of window', e)
     }
   }
 
