@@ -342,7 +342,7 @@ export default class CachingAdapter implements Adapter, BulkImportResource<TItem
         'edge:',
       ]
 
-      if (!isTest) {
+      if (!isTest()) {
         schemes = schemes.concat([
           'chrome-extension:',
           'moz-extension:',

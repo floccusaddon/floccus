@@ -52,7 +52,7 @@ export default class Logger {
     this.messages.push(truncateLogLine(line))
     // Diagnostic: skip timer-driven trim/persist under test so they don't race
     // with in-flight sync mutations.
-    if (isTest) return
+    if (isTest()) return
     throttledTrimLogs()
     throttledPersist()
   }

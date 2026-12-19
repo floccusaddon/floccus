@@ -1,4 +1,4 @@
-import DefaultStrategy, { ISerializedSyncProcess , ACTION_CONCURRENCY } from './Default'
+import DefaultStrategy, { ISerializedSyncProcess , actionConcurrency } from './Default'
 import Diff, { Action, ActionType, PlanRevert, PlanStage1, PlanStage3, ReorderAction } from '../Diff'
 import * as Parallel from 'async-parallel'
 import Mappings, { MappingSnapshot } from '../Mappings'
@@ -435,7 +435,7 @@ export default class UnidirectionalSyncProcess extends DefaultStrategy {
           oldItem,
         })
       },
-      ACTION_CONCURRENCY
+      actionConcurrency()
     )
 
     await Parallel.each(
@@ -443,7 +443,7 @@ export default class UnidirectionalSyncProcess extends DefaultStrategy {
       async(action) => {
         slavePlan.REMOVE.commit({ ...action, type: ActionType.REMOVE })
       },
-      ACTION_CONCURRENCY
+      actionConcurrency()
     )
 
     await Parallel.each(
@@ -464,7 +464,7 @@ export default class UnidirectionalSyncProcess extends DefaultStrategy {
         oldItem.parentId = action.payload.parentId
         slavePlan.UPDATE.commit({ type: ActionType.UPDATE, payload, oldItem })
       },
-      ACTION_CONCURRENCY
+      actionConcurrency()
     )
 
     await Parallel.each(
@@ -473,7 +473,7 @@ export default class UnidirectionalSyncProcess extends DefaultStrategy {
         const payload = action.payload.clone(false)
         slavePlan.MOVE.commit({ type: ActionType.MOVE, payload }) // no oldItem, because we want to map the id after having executed the CREATEs
       },
-      ACTION_CONCURRENCY
+      actionConcurrency()
     )
 
     return slavePlan
@@ -539,7 +539,7 @@ export default class UnidirectionalSyncProcess extends DefaultStrategy {
             reorders,
             donePlan
           ),
-        ACTION_CONCURRENCY
+        actionConcurrency()
       )
       createActions = planRevert.CREATE.getActions()
 
@@ -560,7 +560,7 @@ export default class UnidirectionalSyncProcess extends DefaultStrategy {
           planRevert.UPDATE,
           donePlan
         ),
-      ACTION_CONCURRENCY
+      actionConcurrency()
     )
 
     if (this.canceled) {
@@ -599,7 +599,7 @@ export default class UnidirectionalSyncProcess extends DefaultStrategy {
               donePlan
             )
           },
-          ACTION_CONCURRENCY
+          actionConcurrency()
         ),
       1
     )
@@ -620,7 +620,7 @@ export default class UnidirectionalSyncProcess extends DefaultStrategy {
           donePlan
         )
       },
-      ACTION_CONCURRENCY
+      actionConcurrency()
     )
   }
 

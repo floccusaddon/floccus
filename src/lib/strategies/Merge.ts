@@ -4,7 +4,7 @@ import Scanner, { ScanResult } from '../Scanner'
 import * as Parallel from 'async-parallel'
 import DefaultSyncProcess, {
   ISerializedSyncProcess,
-  ACTION_CONCURRENCY,
+  actionConcurrency,
 } from './Default'
 import Mappings from '../Mappings'
 import Logger from '../Logger'
@@ -168,7 +168,7 @@ export default class MergeSyncProcess extends DefaultSyncProcess {
 
         targetPlan.CREATE.commit(action)
       },
-      ACTION_CONCURRENCY
+      actionConcurrency()
     )
 
     await Parallel.each(
@@ -329,7 +329,7 @@ export default class MergeSyncProcess extends DefaultSyncProcess {
 
         targetPlan.UPDATE.commit(action)
       },
-      ACTION_CONCURRENCY
+      actionConcurrency()
     )
 
     await Parallel.each(
@@ -353,7 +353,7 @@ export default class MergeSyncProcess extends DefaultSyncProcess {
 
         targetPlan.REORDER.commit(action)
       },
-      ACTION_CONCURRENCY
+      actionConcurrency()
     )
 
     return targetPlan

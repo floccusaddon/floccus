@@ -517,7 +517,7 @@ export class Folder<L extends TItemLocation> {
           await item.traverse(fn)
         }
       },
-      isTest ? 1 : 10
+      isTest() ? 1 : 10
     )
   }
 

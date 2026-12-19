@@ -39,7 +39,9 @@ import { isTest } from '../isTest'
 import type { IContinuationDiffUpdate, IContinuationUpdate, TContinuationMember } from '../Continuation'
 
 // Tests have to be reproducible
-export const ACTION_CONCURRENCY = isTest ? 1 : 5
+export function actionConcurrency(): number {
+  return isTest() ? 1 : 5
+}
 
 /**
  * How often the sync may persist its progress, in milliseconds.
@@ -580,7 +582,7 @@ export default class SyncProcess {
   protected queueProgressUpdate(progress: number, actionsDone?: number): void {
     // Diagnostic: skip throttled progress callback under test so timer-driven
     // cache/mappings persistence doesn't race with in-flight sync mutations.
-    if (isTest) return
+    if (isTest()) return
     void this.throttledProgressCb(progress, actionsDone).catch((er) => {
       if (er instanceof CanceledError) {
         return
@@ -1552,7 +1554,7 @@ export default class SyncProcess {
       }
 
       targetPlan.REMOVE.commit(action)
-    }, ACTION_CONCURRENCY)
+    }, actionConcurrency())
 
     const findChainCacheForCreations = {}
     await Parallel.each(sourceScanResult.CREATE.getActions(), async(action) => {
@@ -1609,7 +1611,7 @@ export default class SyncProcess {
       }
 
       targetPlan.CREATE.commit(action)
-    }, ACTION_CONCURRENCY)
+    }, actionConcurrency())
 
     await Parallel.each(sourceScanResult.MOVE.getActions(), async(action) => {
       if (targetLocation === this.masterLocation) {
@@ -1806,7 +1808,7 @@ export default class SyncProcess {
       }
 
       targetPlan.UPDATE.commit(action)
-    }, ACTION_CONCURRENCY)
+    }, actionConcurrency())
 
     const findChainCacheForReorders = {}
     await Parallel.each(sourceScanResult.REORDER.getActions(), async(action) => {
@@ -1825,7 +1827,7 @@ export default class SyncProcess {
       }
 
       targetPlan.REORDER.commit(action)
-    }, ACTION_CONCURRENCY)
+    }, actionConcurrency())
 
     return targetPlan
   }
@@ -1844,7 +1846,7 @@ export default class SyncProcess {
       await Parallel.each(
         createActions,
         (action) => this.executeCreate(resource, action, targetLocation, planStage2.CREATE, reorders, donePlan),
-        ACTION_CONCURRENCY
+        actionConcurrency()
       )
       createActions = planStage2.CREATE.getActions()
 
@@ -1858,7 +1860,7 @@ export default class SyncProcess {
     await Parallel.each(
       planStage2.UPDATE.getActions(),
       (action) => this.executeUpdate(resource, action, targetLocation, planStage2.UPDATE, donePlan),
-      ACTION_CONCURRENCY
+      actionConcurrency()
     )
   }
 
@@ -1880,7 +1882,7 @@ export default class SyncProcess {
         Logger.log('Starting new batch of concurrent MOVEs with size ' + batch.length)
         return Parallel.each(batch, (action) => {
           return this.executeUpdate(resource, action, targetLocation, planStage3.MOVE, donePlan)
-        }, ACTION_CONCURRENCY)
+        }, actionConcurrency())
       },
       1
     )
@@ -1892,7 +1894,7 @@ export default class SyncProcess {
     Logger.log(targetLocation + ': executing REMOVEs')
     await Parallel.each(planStage3.REMOVE.getActions(), (action) => {
       return this.executeRemove(resource, action, targetLocation, planStage3.REMOVE, donePlan)
-    }, ACTION_CONCURRENCY)
+    }, actionConcurrency())
   }
 
   /**
@@ -2579,7 +2581,7 @@ export default class SyncProcess {
       }
       reorderings.retract(action)
       await this.updateProgress()
-    }, isUsingTabs ? 1 : ACTION_CONCURRENCY)
+    }, isUsingTabs ? 1 : actionConcurrency())
     return applied
   }
 

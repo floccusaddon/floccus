@@ -598,7 +598,7 @@ export default class Account {
         new XbelParseError().code,
         new ResourceLockedError().code,
         new RemoteFileChangedError().code,
-      ].includes(e.code) && (!isTest || e.code !== 26))
+      ].includes(e.code) && (!isTest() || e.code !== 26))
 
       if (keepsContinuation) {
         await this.persistFinalProgress()
