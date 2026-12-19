@@ -2478,6 +2478,52 @@ describe('Floccus', function() {
               false
             )
           })
+          it('should not create unaccepted server bookmarks locally over and over', async function() {
+            // #2465: a bookmark the server wouldn't accept from us can still be
+            // on it (an older server version, an import). The local tree and
+            // the cache are stripped of such bookmarks, so if the server tree
+            // weren't, every sync would create it locally once more.
+            if (!ACCOUNT_DATA.type.startsWith('fake')) {
+              // real servers refuse the url outright
+              return this.skip()
+            }
+            const unacceptedUrl = 'about:blank' // not accepted by CachingAdapter under isTest
+            const localResource = await account.getResource()
+            const localRoot = (await localResource.getBookmarksTree(true)).id
+            await localResource.createFolder(new Folder({title: 'bar', parentId: localRoot}))
+            await account.sync()
+            expect(account.getData().error).to.not.be.ok
+
+            await withSyncConnection(account, async() => {
+              const serverTree = await account.server.getBookmarksTree(true)
+              const serverBar = serverTree.children.find(child => child.title === 'bar')
+              await account.server.createBookmark(new Bookmark({
+                title: 'unaccepted',
+                url: unacceptedUrl,
+                parentId: serverBar.id,
+                location: ItemLocation.SERVER,
+              }))
+            })
+            expect(account.server.acceptsBookmark(new Bookmark({title: 'unaccepted', url: unacceptedUrl, parentId: null, location: ItemLocation.SERVER}))).to.equal(false)
+
+            for (let i = 0; i < 3; i++) {
+              await account.sync()
+              expect(account.getData().error).to.not.be.ok
+            }
+
+            const localTree = await account.localTree.getBookmarksTree(true)
+            expectTreeEqual(
+              localTree,
+              new Folder({
+                title: localTree.title,
+                children: [
+                  new Folder({ title: 'bar', children: [] })
+                ]
+              }),
+              false,
+              false
+            )
+          })
           it('should convert vertical and horizontal separators', async function() {
             if (!IS_BROWSER) {
               this.skip()

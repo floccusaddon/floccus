@@ -1188,8 +1188,6 @@ export default class SyncProcess {
     if (!this.serverTreeRoot) {
       Logger.log('Retrieving server tree')
       const serverTreeRoot = await this.server.getBookmarksTree()
-      Logger.log('Filtering out invalid server bookmarks')
-      this.filterOutInvalidBookmarks(serverTreeRoot)
 
       if (this.canceled) {
         throw new CancelledSyncError()
@@ -1202,6 +1200,31 @@ export default class SyncProcess {
         Logger.log('Loading sparse tree as necessary')
         // Load sparse tree
         await this.loadChildren(serverTreeRoot, mappingsSnapshot, true)
+      }
+
+      // Filter only now that the sparse tree is loaded: filtering earlier
+      // would miss everything loadChildren pulls in.
+      Logger.log('Filtering out invalid server bookmarks')
+      this.filterOutInvalidBookmarks(serverTreeRoot)
+      // The local tree and the cache are stripped of what the server doesn't
+      // accept (see above), so a bookmark of that kind that is on the server
+      // anyway (put there by an older server version or an import) would look
+      // like a server creation on every sync and be created locally again and
+      // again (#2465). Leave it out on this side as well.
+      Logger.log('Filtering out server bookmarks the server does not accept')
+      const ignoredServer: Bookmark<typeof ItemLocation.SERVER>[] = []
+      filterUnacceptedBookmarks(serverTreeRoot, (bm) => {
+        const accepted = this.server.acceptsBookmark(bm)
+        if (!accepted) {
+          ignoredServer.push(bm as Bookmark<typeof ItemLocation.SERVER>)
+        }
+        return accepted
+      })
+      if (ignoredServer.length) {
+        Logger.log(
+          `Ignoring ${ignoredServer.length} server bookmarks the server does not accept:`,
+          ignoredServer.map((bm) => ({ id: bm.id, title: bm.title, url: bm.url }))
+        )
       }
       this.serverTreeRoot = serverTreeRoot
     }
