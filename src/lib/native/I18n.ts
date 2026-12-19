@@ -45,25 +45,23 @@ export default class I18n {
 
   async load():Promise<void> {
     for (const locale of this.locales) {
-      try {
-        const fileName = './' + locale.replace('-', '_') + '/messages.json'
-        const imported = await context(fileName)
-        console.log(imported)
-        this.messages = imported
-        this.locale = locale
-        break
-      } catch (error) {
-        console.warn(error)
+      const candidates = [locale]
+      const isTraditionalChinese = /^zh[-_](?:hant|tw|hk|mo)(?:[-_]|$)/i.test(locale)
+      const fallbackLocale = isTraditionalChinese ? 'zh-TW' : locale.split('-')[0]
+      if (fallbackLocale !== locale) {
+        candidates.push(fallbackLocale)
       }
-      try {
-        const fileName = './' + locale.split('-')[0] + '/messages.json'
-        const imported = await context(fileName)
-        console.log(imported)
-        this.messages = imported
-        this.locale = locale.split('-')[0]
-        break
-      } catch (error) {
-        console.warn(error)
+      for (const candidate of candidates) {
+        try {
+          const fileName = './' + candidate.replace('-', '_') + '/messages.json'
+          const imported = await context(fileName)
+          console.log(imported)
+          this.messages = imported
+          this.locale = candidate
+          return
+        } catch (error) {
+          console.warn(error)
+        }
       }
     }
   }
