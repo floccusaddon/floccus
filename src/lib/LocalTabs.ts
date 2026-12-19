@@ -15,6 +15,10 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
   // arrives: Chromium deletes a group the moment its last tab is closed.
   // groupId -> placeholder tabIds
   private placeholderTabs: Map<number, number[]> = new Map()
+  // Likewise, windows.create() opens each new window with the browser's new
+  // tab page, which stays until the window's first real tab arrives: closing
+  // a window's last tab closes the window. windowId -> placeholder tabIds
+  private windowPlaceholderTabs: Map<number, number[]> = new Map()
   // Opera dissolves a group with fewer than two tabs, so there createFolder()
   // needs two placeholders and they may only go while the group keeps two tabs
   private minGroupSize = 1
@@ -108,9 +112,10 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
     let tabs = await browser.tabs.query({
       windowType: 'normal', // no devtools or panels or popups
     })
-    const placeholderTabIds = new Set(
-      [...this.placeholderTabs.values()].flat()
-    )
+    const placeholderTabIds = new Set([
+      ...[...this.placeholderTabs.values()].flat(),
+      ...[...this.windowPlaceholderTabs.values()].flat(),
+    ])
     tabs = tabs.filter(
       (tab) => !tab.incognito && !placeholderTabIds.has(tab.id) &&
         !this.isUnsupportedFirefoxUrl(tab.url) &&
@@ -305,6 +310,7 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
           this.getTabGroupIdFromFolderId(bookmark.parentId)
         )
       }
+      await this.removeWindowPlaceholderTabs(node.windowId)
 
       await awaitTabsUpdated()
       return node.id
@@ -415,6 +421,10 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
           )
         }
       }
+      if (this.windowPlaceholderTabs.size) {
+        const tab = await this.queue.add(() => browser.tabs.get(bookmark.id))
+        await this.removeWindowPlaceholderTabs(tab.windowId)
+      }
     } catch (e) {
       Logger.log('Failed to move tab', e)
       // Don't throw error if the tab group doesn't exist anymore
@@ -464,6 +474,7 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
     // If parentId is 'tabs', create a window
     if (folder.parentId === 'tabs') {
       const node = await this.queue.add(() => browser.windows.create())
+      this.windowPlaceholderTabs.set(node.id, (node.tabs || []).map((tab) => tab.id))
       return this.getFolderIdFromWindowId(node.id)
     } else {
       // Otherwise, create a tab group
@@ -767,6 +778,7 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
       }
     } else if (folder.parentId === 'tabs') {
       // If parentId is 'tabs', it's a window
+      this.windowPlaceholderTabs.delete(this.getWindowIdFromFolderId(id))
       try {
         await this.queue.add(() =>
           browser.windows.remove(this.getWindowIdFromFolderId(id))
@@ -807,6 +819,24 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
           throw e
         }
       }
+    }
+  }
+
+  private async removeWindowPlaceholderTabs(windowId: number): Promise<void> {
+    const tabIds = this.windowPlaceholderTabs.get(windowId)
+    if (typeof tabIds === 'undefined') {
+      return
+    }
+    // Taken before awaiting anything, so concurrent calls remove them only once
+    this.windowPlaceholderTabs.delete(windowId)
+    if (!tabIds.length) {
+      return
+    }
+    try {
+      await this.queue.add(() => browser.tabs.remove(tabIds))
+    } catch (e) {
+      // e.g. the user has closed it already; the window has a tab of its own now
+      Logger.log('Failed to remove placeholder tabs', e)
     }
   }
 

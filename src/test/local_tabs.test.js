@@ -277,6 +277,11 @@ describe('LocalTabs opening windows', function() {
           }
           return openTab(windowId ?? 7, url)
         },
+        move: async(id, { windowId }) => {
+          const tab = tabs.find((tab) => tab.id === id)
+          tabs = [...tabs.filter((other) => other !== tab), { ...tab, windowId }]
+        },
+        ungroup: async() => undefined,
         remove: async(ids) => {
           ids = [].concat(ids)
           tabs = tabs.filter((tab) => !ids.includes(tab.id))
@@ -304,12 +309,31 @@ describe('LocalTabs opening windows', function() {
     return tabs.filter((tab) => tab.windowId === windowId).map((tab) => tab.url)
   }
 
+  async function openWindow(localTabs) {
+    return localTabs.createFolder(new Folder({ title: 'Window 1', parentId: 'tabs', location: ItemLocation.LOCAL }))
+  }
+
   it('opens a tab in the window it belongs to, not the current one', async function() {
     const localTabs = new LocalTabs()
-    const windowId = await localTabs.createFolder(new Folder({ title: 'Window 1', parentId: 'tabs', location: ItemLocation.LOCAL }))
+    const windowId = await openWindow(localTabs)
     await localTabs.createBookmark(new Bookmark({ title: 'A', url: 'https://example.org/a', parentId: windowId, location: ItemLocation.LOCAL }))
     expect(windowUrls(7)).to.deep.equal(['https://example.com/1', 'https://example.com/2'])
-    expect(windowUrls(20)).to.include('https://example.org/a')
+    expect(windowUrls(20)).to.deep.equal(['https://example.org/a'])
+  })
+
+  it('closes the new tab page of a window it opened once a tab is moved there', async function() {
+    const localTabs = new LocalTabs()
+    const windowId = await openWindow(localTabs)
+    await localTabs.updateBookmark(new Bookmark({ id: 2, title: 'Tab 2', url: 'https://example.com/2', parentId: windowId, location: ItemLocation.LOCAL }))
+    expect(windowUrls(20)).to.deep.equal(['https://example.com/2'])
+  })
+
+  it('leaves the new tab page of a window it opened out of the tree', async function() {
+    // otherwise the sync would take it for a tab and send it to the other devices
+    const localTabs = new LocalTabs()
+    await openWindow(localTabs)
+    const tree = await localTabs.getBookmarksTree()
+    expect(tree.children.map((window) => window.id)).to.deep.equal(['window-7'])
   })
 })
 
