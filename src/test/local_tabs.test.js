@@ -221,6 +221,98 @@ describe('LocalTabs without windows and tab groups API', function() {
   })
 })
 
+describe('LocalTabs opening windows', function() {
+  let LocalTabs, browser, originalApi, tabs, nextTabId, nextWindowId
+
+  before(async function() {
+    if (globalThis.browser === undefined) {
+      globalThis.browser = {}
+    }
+    browser = (await import('../lib/browser-api')).default
+    originalApi = { ...browser }
+    LocalTabs = (await import('../lib/LocalTabs')).default
+  })
+
+  beforeEach(function() {
+    tabs = [1, 2].map((id) => ({
+      id,
+      windowId: 7,
+      title: 'Tab ' + id,
+      url: `https://example.com/${id}`,
+      incognito: false,
+      groupId: -1,
+    }))
+    nextTabId = 100
+    nextWindowId = 20
+    const openTab = (windowId, url, title = url) => {
+      const tab = { id: nextTabId++, windowId, title, url, incognito: false, groupId: -1 }
+      tabs.push(tab)
+      return { ...tab }
+    }
+    for (const key of Object.keys(browser)) {
+      delete browser[key]
+    }
+    Object.assign(browser, {
+      windows: {
+        // Like Chromium: a new window comes with the new tab page. Window 7
+        // stays the current window, as when the window manager keeps the new
+        // window from taking the focus.
+        create: async() => {
+          const windowId = nextWindowId++
+          return { id: windowId, tabs: [openTab(windowId, 'chrome://newtab/', 'New Tab')] }
+        },
+        remove: async(windowId) => {
+          tabs = tabs.filter((tab) => tab.windowId !== windowId)
+        },
+      },
+      tabs: {
+        query: async(query) => tabs
+          .filter((tab) => query.windowId === undefined || tab.windowId === query.windowId)
+          .map((tab) => ({ ...tab })),
+        get: async(id) => ({ ...tabs.find((tab) => tab.id === id) }),
+        create: async({ windowId, url }) => {
+          if (windowId !== undefined && windowId !== null &&
+            !tabs.some((tab) => tab.windowId === windowId)) {
+            throw new Error(`No window with id: ${windowId}.`)
+          }
+          return openTab(windowId ?? 7, url)
+        },
+        remove: async(ids) => {
+          ids = [].concat(ids)
+          tabs = tabs.filter((tab) => !ids.includes(tab.id))
+        },
+        onUpdated: {
+          addListener: () => undefined,
+          removeListener: () => undefined,
+        },
+      },
+      tabGroups: {
+        query: async() => [],
+        get: async() => undefined,
+      },
+    })
+  })
+
+  after(function() {
+    for (const key of Object.keys(browser)) {
+      delete browser[key]
+    }
+    Object.assign(browser, originalApi)
+  })
+
+  function windowUrls(windowId) {
+    return tabs.filter((tab) => tab.windowId === windowId).map((tab) => tab.url)
+  }
+
+  it('opens a tab in the window it belongs to, not the current one', async function() {
+    const localTabs = new LocalTabs()
+    const windowId = await localTabs.createFolder(new Folder({ title: 'Window 1', parentId: 'tabs', location: ItemLocation.LOCAL }))
+    await localTabs.createBookmark(new Bookmark({ title: 'A', url: 'https://example.org/a', parentId: windowId, location: ItemLocation.LOCAL }))
+    expect(windowUrls(7)).to.deep.equal(['https://example.com/1', 'https://example.com/2'])
+    expect(windowUrls(20)).to.include('https://example.org/a')
+  })
+})
+
 describe('LocalTabs unsupported tabs', function() {
   let LocalTabs, UnsupportedItemError, originalLocation
 

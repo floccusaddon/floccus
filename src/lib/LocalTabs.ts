@@ -268,9 +268,15 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
           }
         }
       } else {
-        // If we get an error, it's not a tab group
         Logger.log('Parent is not a tab group')
         isTabGroup = false
+        // Without a windowId the tab would open in whichever window has the
+        // focus, which isn't the window just created for it when the window
+        // manager keeps new windows from taking the focus. A flattened parent
+        // has no window of its own, so its tabs go wherever the browser puts them.
+        if (LocalTabs.windowsSupported() && String(bookmark.parentId).startsWith('window-')) {
+          windowId = this.getWindowIdFromFolderId(bookmark.parentId)
+        }
       }
 
       // Create the tab in the appropriate window
