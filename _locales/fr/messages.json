@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060 : Le fichier des signets sur le serveur a été modifié par un autre appareil au cours de cette synchronisation. Floccus va effectuer une nouvelle synchronisation pour intégrer ces modifications."
   },
+  "Error062": {
+    "message": "E062: Le fichier de signets sur le serveur n'est plus chiffré, bien que ce profil l'ait déjà synchronisé chiffré. Il peut avoir été remplacé par quelqu'un ne disposant pas de votre mot de passe. Si vous avez désactivé le chiffrement intentionnellement, désactivez également le mot de passe de ce profil."
+  },
   "Error061": {
     "message": "E061 : Le compartiment S3 «{0} » n'existe pas. Veuillez vérifier le nom du compartiment, l'URL du point de terminaison et la région."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Les signets dans ce dossiers seront stockés en tant que liens sur le serveurs. Les liens sur le serveur seront stockés comme des signets dans ce dossier sur ce navigateur. "
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Ce navigateur ne permet pas à ses extensions d'accéder à ses signets. Floccus ne peut donc pas synchroniser de dossier de signets ici. Vous pouvez alternativement synchroniser les onglets de votre navigateur, ou utiliser l'application floccus pour Android ou iOS pour synchroniser vos signets sur cet appareil."
   },
   "LabelRootfolder": {
     "message": "Répertoire racine"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Supprimer ce profil (cela ne supprimera pas vos signets)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Efface ce profil ainsi que tous ses signets. Les signets sont effacés de cet appareil, et seule une copie demeurera sur votre serveur. Utilisez \"Exporter les signets\" d'abord, si vous voulez les conserver."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Voulez-vous vraiment effacer ce profil ? Vos signets ne seront pas effacés."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Voulez-vous vraiment effacer ce profil ? Tous les signets de ce profil seront effacés de cet appareil. Il ne restera que la copie sur votre serveur, si elle est présente."
   },
   "LabelSyncfromscratch": {
     "message": "Réinitialiser la synchronisation"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Faire un don récurrent ou ponctuel via Ko-fi pour soutenir le projet"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Faire une don unique via Wero pour aider le projet"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Vous pouvez scanner de QR code avec votre application Wero pour faire un don."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Alternativement, rechercher {0} sur l'appli Wero pour trouver mon profil et faire un don.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Virement bancaire"
+  },
+  "DescriptionBankwire": {
+    "message": "Faire un don unique ou récurrent via virement bancaire pour soutenir le projet"
+  },
+  "LabelAccountholder": {
+    "message": "Titulaire du compte"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Cet ancien type de profil n'est plus supporté et sera bientôt supprimé. Merci de le remplacer par la nouvelle méthode de synchronisation Nextcloud. Elle vous apportera des performances accrues."
   },
@@ -520,7 +557,7 @@
     "message": "Profils emboîtés"
   },
   "DescriptionNestedSync": {
-    "message": "Vous pouvez emboîter des profils de telle manière qu'un dossier appartienne à un profil A et un de ses sous-dossier aux profils A et B. Voulez-vous autoriser d'autres profils à se synchroniser avec les dossiers du profil actuel ?"
+    "message": "Il est possible que le dossier de ce profil soit dans un dossier synchronisé par un autre profil. Cet autre profil ignore ce dossier, son contenu est donc uniquement synchronisé par le profil initial. Si vous l'autorisez, le dossier sera synchronisé par les deux profils."
   },
   "LabelNestedSyncNo": {
     "message": "Non, ignorer le dossier de ce profil pour d'autres profils"
@@ -538,7 +575,7 @@
     "message": "Importer des profils"
   },
   "DescriptionExport": {
-    "message": "Choisissez les profils ci-dessous que vous souhaitez exporter dans un fichier. Ainsi vous pourrez facilement recréer les mêmes profils dans un autre appareil ou navigateur."
+    "message": "Choisissez les profils ci-dessous que vous souhaitez exporter dans un fichier. Ainsi vous pourrez facilement recréer les mêmes profils sur un autre appareil ou navigateur. Le fichier ne contient que les paramètres du profil, et pas les signets."
   },
   "DescriptionImport": {
     "message": "Importez ici un fichier exporté depuis un autre appareil ou navigateur, qui contient les données de votre profil. Assurez-vous de configurer le bon dossier à synchroniser une fois l'importation réalisée."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "Les liens qui sont stockés sur le serveur seront ouverts en tant qu'onglets dans votre navigateur. Les onglets ouverts sur votre navigateur seront stockés sur votre serveur. Étant donné que les liens sur le serveur seront tous ouverts comme des onglets sur votre navigateur lors de la prochaine synchronisation, votre navigateur pourrait être submergé."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Ignorer les onglets épinglés"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Les onglets épinglés ne sont ni téléversés sur le serveur, ni fermés ou déplacés par une synchronisation. Activer cette option pour un profil qui a déjà synchronisé des onglets épinglés les efface du serveur, ce qui les fermera sur vos autres appareils."
   },
   "LabelTabs": {
     "message": "Onglets"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Impossible de déplacer un dossier dans ce même dossier"
   },
+  "ErrorInvalidurl": {
+    "message": "URL invalide"
+  },
   "ErrorNofolderselected": {
     "message": "Aucun dossier sélectionné"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Ces personnes ont aidé à réaliser floccus :"
+  },
+  "LabelTranslators": {
+    "message": "Traducteurs"
+  },
+  "DescriptionTranslators": {
+    "message": "Ces personnes ont traduit floccus dans leur langue sur Transiflex"
   },
   "LabelSortcustom": {
     "message": "Personnalisé"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "Clé d'API"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "La clé d'API a besoin de ces permissions: Signets: Lecture/écriture, Listes: Lecture/écriture. Toutes les autres peuvent être refusées."
+  },
   "LabelKarakeepurl":  {
     "message": "L'URL de votre serveur Karakeep"
   },
@@ -1070,5 +1125,152 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} nécessite une synchronisation"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} signets ont été ignorés lors de la dernière synchronisation, parce que leur URL ne sont pas supportés par cette méthode de synchronisation. Le journal de débogage les liste comme '... signets locaux que le serveur n'accepte pas sont ignorés'. Téléchargez le journal complet pour voir leurs URL."
+  },
+  "LabelNewProfile": {
+    "message": "Configurer un nouveau profil"
+  },
+  "LabelQuickSetup": {
+    "message": "Configuration rapide"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Expliquez à floccus ce que vous voulez faire et où stocker vos signets. Floccus choisira des valeurs raisonnables pour tous les autres paramètres; vous pourrez les examiner avant la création du profil."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Configuration avancée"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Choisissez la méthode de synchronisation et configurez vous-même tous les paramètres."
+  },
+  "LabelSetupImport": {
+    "message": "J'utilise déjà floccus sur un autre appareil"
+  },
+  "DescriptionSetupImport": {
+    "message": "Exportez vos profils depuis votre autre appareil, et importez-les sur celui-ci, afin qu'ils utilisent les mêmes paramètres. Vous devrez uniquement choisir de nouveau un dossier local, et si vous utilisez Google Drive ou Dropbox, vous reconnecter."
+  },
+  "LabelQuickUseCase": {
+    "message": "Que voulez-vous faire ?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Synchroniser mes signets"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Conserver un dossier de signets identique sur tous vos navigateurs et vos appareils."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Synchroniser mes onglets entre mes appareils"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Tous vos appareils partagent un ensemble d'onglets: ouvrir ou fermer un onglet sur un appareil l'ouvre ou le ferme sur tous les autres. Adapté si vous utilisez un appareil à la fois."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Sauvegarder les onglets de ce navigateurs"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Téléverser régulièrement les onglets ouverts de ce navigateur sur un dossier dédié sur le serveur. Chaque appareil configuré de cette manière maintient son propre dossier, et vous pouvez tous les voir via \"Afficher les onglets des autre appareils\"."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Déplacer mes onglets à la main"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus ne synchronise pas vos onglets de lui-même. Quand vous changez d'appareil, choisissez \"Téléverser\" sur l'appareil que vous quittez, et \"Télécharger\" sur l'appareil que vous utilisez."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Afficher les onglets des autres appareils"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Téléchargez les onglets sauvegardés sur vos autres appareils via \"Sauvegarder les onglets de ce navigateur\" dans un dossier de signets, en utilisant un dossier par appareil, sans les modifier."
+  },
+  "LabelDeviceName": {
+    "message": "Nom de l'appareil"
+  },
+  "DescriptionDeviceName": {
+    "message": "Le nom du dossier sur le serveur qui contient les onglets de ce navigateur."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Onglets des autres appareils"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Ce dossier n'est pas vide. Son contenu sera remplacé par celui du serveur."
+  },
+  "LabelNewFolder": {
+    "message": "Nouveau dossier"
+  },
+  "LabelNewFolderName": {
+    "message": "Nom du dossier"
+  },
+  "DescriptionNewFolder": {
+    "message": "Le nouveau dossier est créé à l'intérieur du dossier sélectionné."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Impossible de créer un dossier ici. Sélectionnez un dossier différent."
+  },
+  "LabelEncrypt": {
+    "message": "Chiffrer mes signets"
+  },
+  "DescriptionEncrypt": {
+    "message": "Chiffrer vos signets par un mot de passe avant de les téléverser, afin que seuls vos appareils puissent les lire."
+  },
+  "LabelQuickSummary": {
+    "message": "Prêt à créer votre profil"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Vous pouvez changer tous ces paramètres dans les paramètres du profil, ou dès maintenant via \"Personnaliser\"."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Méthode de synchronisation"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Compte"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Synchronisation"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Uniquement quand vous la démarrez"
+  },
+  "LabelCustomize": {
+    "message": "Personnaliser"
+  },
+  "LabelCreate": {
+    "message": "Créer"
+  },
+  "LabelYes": {
+    "message": "Oui"
+  },
+  "LabelNo": {
+    "message": "Non"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Signets"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Onglets"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Sauvegarde d'onglets ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Onglets"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Onglets des autres appareils"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Quel dossier de signets voulez-vous synchroniser ?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Quel est le nom de cet appareil ?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Voulez-vous chiffrer vos signets ?"
+  },
+  "LabelFileFolder": {
+    "message": "Dossier dans le fichier de signets"
+  },
+  "DescriptionFileFolder": {
+    "message": "Synchroniser uniquement ce dossier du fichier de signets, par exemple /Onglets/Laptop, et ignorer le reste du fichier. Les dossiers qui n'existent pas encore sont créés. Laissez ce champ vide pour synchroniser le fichier entier."
   }
 }
