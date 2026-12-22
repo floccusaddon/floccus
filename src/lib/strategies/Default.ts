@@ -1426,7 +1426,11 @@ export default class SyncProcess {
   async getDiffs():Promise<{localScanResult:ScanResult<typeof ItemLocation.LOCAL, TItemLocation>, serverScanResult:ScanResult<typeof ItemLocation.SERVER, TItemLocation>}> {
     const mappingsSnapshot = this.mappings.getSnapshot()
 
-    const isUsingTabs = await this.localTree.isUsingBrowserTabs?.()
+    // Tab windows and groups are not matched by title here: a window's title is
+    // its position, which shifts as soon as another window closes, so a stale
+    // cache entry would take the place of a window that is still there. Their
+    // ids only change across a browser restart, and the cache and mappings are
+    // carried over to the new ones before the next sync (see TabRematch).
 
     // Since we have the cache available, Diff cache and both trees..
     const localScanner = new Scanner(
@@ -1448,10 +1452,6 @@ export default class SyncProcess {
           return true
         }
 
-        // We also allow canMergeWith for folders here, if we're dealing with tabs, because Window IDs are not stable
-        if (isUsingTabs && oldItem.type === 'folder' && oldItem.canMergeWith(newItem)) {
-          return true
-        }
         return false
       },
       this.hashSettings,
@@ -1478,11 +1478,6 @@ export default class SyncProcess {
 
         //  We also allow canMergeWith here for bookmarks, because e.g. for NextcloudFolders the id of moved bookmarks changes (because their id is "<bookmarkID>;<folderId>")
         if (oldItem.type === 'bookmark' && newItem.type === 'bookmark' && oldItem.canMergeWith(newItem)) {
-          return true
-        }
-
-        // We also allow canMergeWith here for folders, if we're dealing with tabs, because Window IDs are not stable
-        if (isUsingTabs && oldItem.type === 'folder' && newItem.type === 'folder' && oldItem.canMergeWith(newItem)) {
           return true
         }
 

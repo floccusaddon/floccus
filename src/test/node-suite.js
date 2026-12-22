@@ -13,6 +13,7 @@ export async function registerNodeSuite() {
   await import('./sync_schedule.test.js')
   await import('./quick_setup.test.js')
   await import('./local_tabs.test.js')
+  await import('./tab_sync_restart.test.js')
   await import('./unsupported_items.test.js')
   await import('./diff.test.js')
   await import('./logger.test.js')
