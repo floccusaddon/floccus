@@ -14,6 +14,7 @@ import {
   stringifyAccountData,
   withSyncConnection,
   isSubfolderAccount,
+  ONE_BOOKMARK_PER_URL,
 } from './utils'
 
 describe('Floccus', function() {
@@ -311,6 +312,45 @@ describe('Floccus', function() {
           false,
           true
         )
+      })
+
+      it('should merge the tags of a new bookmark into an existing one with the same url', async function() {
+        if (!ONE_BOOKMARK_PER_URL.includes(ACCOUNT_DATA.type)) {
+          return this.skip()
+        }
+        const { localResource, localRoot } = await setUpTaggedBookmark(['foo'])
+
+        // Same url in a folder the server knows already, so this goes through
+        // createBookmark and not a bulk import
+        await localResource.createBookmark(new Bookmark({
+          title: 'url',
+          url: bookmarkUrl,
+          tags: ['bar'],
+          parentId: localRoot,
+          location: ItemLocation.LOCAL,
+        }))
+        await account.sync()
+        expect(account.getData().error).to.not.be.ok
+        // The first sync only uploads; this one brings the merged tags down
+        await account.sync()
+        expect(account.getData().error).to.not.be.ok
+
+        const expected = (title) => new Folder({
+          title,
+          children: [
+            new Folder({
+              title: 'foo',
+              children: [
+                new Bookmark({ title: 'url', url: bookmarkUrl, tags: ['bar', 'foo'] })
+              ]
+            }),
+            new Bookmark({ title: 'url', url: bookmarkUrl, tags: ['bar', 'foo'] }),
+          ]
+        })
+        const tree = await getAllBookmarks(account)
+        expectTreeEqual(tree, expected(tree.title), true, false, true)
+        const localTree = await localResource.getBookmarksTree(true)
+        expectTreeEqual(localTree, expected(localTree.title), true, false, true)
       })
 
       it('should converge after a second sync without further changes', async function() {

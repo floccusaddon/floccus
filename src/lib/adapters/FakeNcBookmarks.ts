@@ -1,5 +1,5 @@
 import CachingAdapter from './Caching'
-import { Bookmark, Folder, TItemLocation } from '../Tree'
+import { Bookmark, Folder, normalizeTags, TItemLocation } from '../Tree'
 import { UnknownBookmarkUpdateError, UnknownCreateTargetError } from '../../errors/Error'
 
 /**
@@ -8,7 +8,8 @@ import { UnknownBookmarkUpdateError, UnknownCreateTargetError } from '../../erro
  * - One bookmark per url. The same bookmark may sit in several folders, and
  *   floccus sees one item per folder, `<upstreamId>;<folderId>`.
  * - Creating a bookmark whose url exists already puts the existing bookmark
- *   into the folder as well, keeping its title.
+ *   into the folder as well, keeping its title and adding the new item's tags
+ *   to its own.
  * - The url, title and tags belong to the bookmark, so changing them on one
  *   item changes them in every folder the bookmark is in. A move takes the
  *   bookmark out of the one folder only.
@@ -142,9 +143,12 @@ export default class FakeNcBookmarksAdapter extends CachingAdapter {
       return placement.id
     }
     // The url exists already: the server puts the existing bookmark into this
-    // folder too and keeps its title (NextcloudBookmarks#createBookmark)
+    // folder too, keeps its title and adds the new item's tags to its own
+    // (NextcloudBookmarks#createBookmark)
     const upstreamId = FakeNcBookmarksAdapter.upstreamIdOf(existing.id)
-    this.applyToPlacements(this.placementsOf(upstreamId), { tags: bm.tags })
+    this.applyToPlacements(this.placementsOf(upstreamId), {
+      tags: typeof bm.tags === 'undefined' ? undefined : normalizeTags([...(existing.tags || []), ...bm.tags]),
+    })
     const placement = this.addPlacement(folder, upstreamId, existing)
     this.endMutation('createBookmark')
     return placement.id
