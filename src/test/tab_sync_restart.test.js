@@ -376,8 +376,33 @@ describe('Tab sync across browser restarts', function() {
     await sync('A')
     expect(A.sim.groups).to.have.lengthOf(1)
     expect(B.sim.groups).to.have.lengthOf(1)
+    // ...and it stays unnamed everywhere, instead of being labelled with its id
+    expect(A.sim.groups[0].title).to.equal('')
+    expect(B.sim.groups[0].title).to.equal('')
     expect(A.sim.urls()).to.deep.equal(unique(A.sim.urls()))
     expect(B.sim.urls()).to.deep.equal(A.sim.urls())
+  })
+
+  it('unnames a tab group on the other browsers once it has no name any more', async function() {
+    const { A, B } = browsers
+    A.sim.openWindow(['https://a.example/1'])
+    // Also how a group synced by an older version arrives: under the
+    // "Group <id>" title it was given, which its browser now reads as unnamed
+    const groupId = A.sim.openGroup(A.sim.windows[0], 'Group 1002', ['https://g.example/1'])
+    B.sim.openWindow(['https://b.example/1'])
+    await sync('A')
+    await sync('B')
+    expect(B.sim.groups.map((g) => g.title)).to.deep.equal(['Group 1002'])
+    A.sim.groupOrThrow(groupId).title = ''
+    await sync('A')
+    await sync('B')
+    expect(A.sim.groups.map((g) => g.title)).to.deep.equal([''])
+    expect(B.sim.groups.map((g) => g.title)).to.deep.equal([''])
+    // ...and naming it again reaches the others as well
+    A.sim.groupOrThrow(groupId).title = 'Work'
+    await sync('A')
+    await sync('B')
+    expect(B.sim.groups.map((g) => g.title)).to.deep.equal(['Work'])
   })
 
   it('updates a tab navigated just before the restart instead of duplicating it', async function() {

@@ -9,6 +9,15 @@ import { UnsupportedItemError } from '../errors/Error'
 
 const WINDOW_PLACEHOLDER_URL = 'about:blank'
 
+/**
+ * The title an unnamed tab group syncs under. Every device has to read the
+ * same title for it, so it isn't translated, and it must not depend on the
+ * group's id: that used to be its title ("Group 1234"), which changed with
+ * every browser restart and ended up on the other devices' groups as a label
+ * of their own. Creating or renaming a group to this title leaves it unnamed.
+ */
+export const UNNAMED_GROUP_TITLE = 'Tab group'
+
 export default class LocalTabs implements OrderFolderResource<typeof ItemLocation.LOCAL> {
   private queue: PQueue<{ concurrency: 10 }>
   private storage: unknown
@@ -217,7 +226,7 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
 
               return {
                 folder: new Folder({
-                  title: group.title || `Group ${group.id}`,
+                  title: group.title || UNNAMED_GROUP_TITLE,
                   id: this.getFolderIdFromTabGroupId(group.id),
                   parentId: this.getFolderIdFromWindowId(windowId),
                   location: ItemLocation.LOCAL,
@@ -528,7 +537,7 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
           }
 
           // Update the tab group title
-          if (folder.title) {
+          if (folder.title && folder.title !== UNNAMED_GROUP_TITLE) {
             await browser.tabGroups.update(groupId, {
               title: folder.title,
             })
@@ -751,7 +760,7 @@ export default class LocalTabs implements OrderFolderResource<typeof ItemLocatio
         // Update the tab group title
         await this.queue.add(() =>
           browser.tabGroups.update(this.getTabGroupIdFromFolderId(folder.id), {
-            title: folder.title,
+            title: folder.title === UNNAMED_GROUP_TITLE ? '' : folder.title,
           })
         )
       } catch (e) {
