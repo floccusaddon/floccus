@@ -16,6 +16,7 @@ import {
   OrderFolderResource, THashFunction
 } from '../interfaces/Resource'
 import Ordering from '../interfaces/Ordering'
+import { applyOrdering } from '../Ordering'
 import {
   AuthenticationError, CreateBookmarkError,
   HttpError, CancelledSyncError,
@@ -687,9 +688,37 @@ export default class NextcloudBookmarksAdapter implements Adapter, BulkImportRes
 
   async orderFolder(id:string|number, order:Ordering<typeof ItemLocation.SERVER>):Promise<void> {
     Logger.log('(nextcloud-folders)ORDERFOLDER', { id, order })
+    type TOrderItem = { type: string, id: string, child?: TItem<typeof ItemLocation.SERVER> }
+    const toKey = (item: { type: string, id: string }) => item.type + ':' + item.id
+    let fullOrder: TOrderItem[] = order.map((item) => ({
+      type: item.type,
+      id: String(item.id).split(';')[0],
+    }))
+    // The server only takes a complete list of the folder's children: one
+    // that leaves a child out is refused (400), and the order the sync
+    // recorded as done is undone by the next one. The order comes from the
+    // other side, though, which lacks what the strategy filters out of the
+    // server tree (e.g. sftp: and file: links, see acceptsBookmark), so the
+    // children it doesn't name stay where they are now
+    const folder = this.tree && this.tree.findFolder(id)
+    if (folder && folder.loaded) {
+      const children: TOrderItem[] = folder.children.map((child) => ({
+        type: child.type,
+        id: String(child.id).split(';')[0],
+        child,
+      }))
+      const known = new Set(children.map(toKey))
+      // What the order names and our tree doesn't know is still sent along:
+      // dropping it would only make the list incomplete again
+      const unknown = new Map<string, TOrderItem>()
+      fullOrder
+        .filter((item) => !known.has(toKey(item)))
+        .forEach((item) => unknown.set(toKey(item), item))
+      fullOrder = applyOrdering([...children, ...unknown.values()], fullOrder)
+    }
     const body = {
-      data: order.map((item) => ({
-        id: String(item.id).split(';')[0],
+      data: fullOrder.map((item) => ({
+        id: item.id,
         type: item.type,
       })),
     }
@@ -699,6 +728,12 @@ export default class NextcloudBookmarksAdapter implements Adapter, BulkImportRes
       'application/json',
       body
     )
+    if (folder && folder.loaded) {
+      // Later reorders of this folder in the same sync start from here
+      folder.children = fullOrder
+        .filter((item) => item.child)
+        .map((item) => item.child)
+    }
   }
 
   async removeFolder(folder:Folder<typeof ItemLocation.SERVER>):Promise<void> {
