@@ -3,7 +3,7 @@ import { CapacitorHttp as Http } from '@capacitor/core'
 import Adapter from '../interfaces/Adapter'
 import HtmlSerializer from '../serializers/Html'
 import Logger from '../Logger'
-import { Bookmark, Folder, ItemLocation, TItem, TItemLocation } from '../Tree'
+import { Bookmark, Folder, ItemLocation, normalizeTags, TItem, TItemLocation } from '../Tree'
 import { Base64 } from 'js-base64'
 import AsyncLock from 'async-lock'
 import * as Parallel from 'async-parallel'
@@ -851,6 +851,10 @@ export default class NextcloudBookmarksAdapter implements Adapter, BulkImportRes
         bm.id = existingBookmark.id + ';' + bm.parentId // We already use the new parentId here, to avoid moving it away from the old location
         const updatedBookmark = bm.copy()
         updatedBookmark.title = existingBookmark.title
+        // The bookmark's tags belong to it in every folder it sits in, and the
+        // endpoint replaces the whole list: add the new item's tags to them
+        // rather than drop what the other folders' items carry
+        updatedBookmark.tags = normalizeTags([...(existingBookmark.tags || []), ...(bm.tags || [])])
         await this.updateBookmark(updatedBookmark)
       } else {
         const body = {
