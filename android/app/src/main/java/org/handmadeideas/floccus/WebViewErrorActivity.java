@@ -29,13 +29,15 @@ public class WebViewErrorActivity extends AppCompatActivity {
 
         PackageInfo webViewPackage = getCurrentWebViewPackage();
 
+        // The package's versionName need not be the Chromium version (see
+        // MainActivity#engineIsRecentEnough), so name the engine version too.
+        String version = webViewPackage != null ? webViewPackage.versionName : getString(R.string.webview_error_version_unknown);
+        int engineVersion = MainActivity.getChromiumMajorVersion(this);
+        if (engineVersion > 0) {
+            version += " (Chromium " + engineVersion + ")";
+        }
         TextView details = findViewById(R.id.webview_error_details);
-        details.setText(
-            getString(
-                R.string.webview_error_details,
-                webViewPackage != null ? webViewPackage.versionName : getString(R.string.webview_error_version_unknown)
-            )
-        );
+        details.setText(getString(R.string.webview_error_details, version));
 
         Button update = findViewById(R.id.webview_error_update);
         if (webViewPackage == null) {
