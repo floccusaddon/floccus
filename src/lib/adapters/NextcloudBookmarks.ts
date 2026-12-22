@@ -282,9 +282,18 @@ export default class NextcloudBookmarksAdapter implements Adapter, BulkImportRes
       let data = []
       let json
       do {
+        // Sorted by id, not by the server's default, lastmodified: the server
+        // bumps that on every update -- the web UI's, other apps', its own
+        // crawler's, none of which respect our lock -- and a bookmark moving to
+        // the front while we page shifts the rest by one, so one is skipped.
+        // A skipped bookmark has no tags here, which getTagsByBookmarkId
+        // passes on as "all tags removed on the server". Ids never change, and
+        // a bookmark created meanwhile lands in front (the server sorts by id
+        // descending), which only shows us one twice; just a bookmark deleted
+        // meanwhile can still make us skip one
         json = await this.sendRequest(
           'GET',
-          `index.php/apps/bookmarks/public/rest/v2/bookmark?page=${i}&limit=${PAGE_SIZE}`
+          `index.php/apps/bookmarks/public/rest/v2/bookmark?page=${i}&limit=${PAGE_SIZE}&sortby=id`
         )
         if (!Array.isArray(json.data)) {
           throw new UnexpectedServerResponseError()
