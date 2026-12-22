@@ -50,6 +50,11 @@ export interface IAccountData {
   /** A check is due as soon as no other profile is syncing */
   checkScheduled?: boolean
   /**
+   * The browser was restarted since the last sync, so the cache and mappings of
+   * this tab profile still name the old session's ids (see TabRematch)
+   */
+  rematchTabs?: boolean
+  /**
    * The bookmarks file this profile has read or written encrypted with its
    * current passphrase; from then on a plaintext file is refused (E062)
    */

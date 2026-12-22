@@ -695,11 +695,18 @@ export default class BrowserController {
             checkScheduled: notifyOnly && Boolean(acc.getData().enabled),
           })
         }
-        if (acc.getData().localRoot === 'tabs') {
-          await acc.init()
+        const isTabs = acc.getData().localRoot === 'tabs'
+        if (isTabs) {
+          // The tabs were restored under new ids. Wiping the cache and the
+          // mappings left the next sync to merge, which brought back every tab
+          // that was closed on another device meanwhile; the next sync carries
+          // them over to the new ids instead (see Account#rematchRestoredTabs).
+          await acc.setData({ rematchTabs: true })
         }
         if (acc.getData().syncOnStartupEnabled) {
-          this.scheduleSyncOrCheck(acc)
+          // Tab profiles wait until the session restore has calmed down: every
+          // tab it opens fires an event that postpones this again
+          this.scheduleSyncOrCheck(acc, isTabs)
         }
       })
     )
