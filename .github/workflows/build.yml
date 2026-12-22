@@ -164,7 +164,7 @@ jobs:
     name: ios
     steps:
       - name: Restore context
-        uses: buildjet/cache/restore@v3
+        uses: actions/cache/restore@v4
         with:
           fail-on-cache-miss: true
           key: build-context-${{ github.run_id }}
