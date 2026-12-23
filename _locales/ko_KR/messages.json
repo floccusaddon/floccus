@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: 이번 동기화 과정에서 다른 기기가 서버의 북마크 파일을 변경했습니다. Floccus는 해당 변경 사항을 반영하기 위해 다시 동기화를 진행할 것입니다."
   },
+  "Error062": {
+    "message": "E062: 이 프로필은 이전에 암호화된 상태로 동기화되었음에도 불구하고, 서버에 있는 북마크 파일이 더 이상 암호화되어 있지 않습니다. 비밀번호를 모르는 누군가가 파일을 교체했을 가능성이 있습니다. 의도적으로 암호화를 해제한 경우, 이 프로필에서도 비밀번호를 제거하십시오."
+  },
   "Error061": {
     "message": "E061: S3 버킷 `{0}`이(가) 존재하지 않습니다. 버킷 이름, 엔드포인트 URL 및 리전을 확인해 주십시오."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "이 북마크 폴더의 북마크는 서버에 링크로 저장되고 서버의 링크는 이 브라우저의 이 북마크 폴더에 북마크로 저장됩니다."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "이 브라우저는 확장 프로그램에 북마크에 대한 접근 권한을 허용하지 않으므로, floccus는 이 기기에서 북마크 폴더를 동기화할 수 없습니다. 대신 브라우저 탭을 동기화하거나, Android 또는 iOS용 floccus 앱을 사용하여 이 기기의 북마크를 동기화할 수 있습니다."
   },
   "LabelRootfolder": {
     "message": "루트 폴더"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "이 프로필을 삭제합니다(북마크는 삭제되지 않습니다)."
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "이 프로필과 해당 북마크를 모두 삭제합니다. 북마크는 이 기기에서 삭제되며, 서버에 저장된 사본만 남게 됩니다. 북마크를 보관하고 싶다면 먼저 상단의 “북마크 내보내기” 기능을 사용하십시오."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "이 프로필을 정말 삭제하시겠습니까? 즐겨찾기는 삭제되지 않습니다."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "이 프로필을 정말로 삭제하시겠습니까? 이 프로필에 저장된 모든 북마크가 이 기기에서 삭제됩니다. 서버에 저장된 사본(있는 경우)만 남게 됩니다."
   },
   "LabelSyncfromscratch": {
     "message": "맨 처음의 동기화 트리거"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Ko-fi를 통해 정기 또는 일회성 기부를 통해 프로젝트를 지원하세요."
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Wero를 통해 이 프로젝트를 후원하기 위해 일회성 기부를 해 주세요"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Wero 앱으로 이 QR 코드를 스캔하여 기부할 수 있습니다."
+  },
+  "DescriptionWeroSearch": {
+    "message": "또는 Wero 앱에서 ‘ {0} ’를 검색하여 제 프로필을 찾아 이 방법으로 기부해 주셔도 됩니다.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "은행 송금"
+  },
+  "DescriptionBankwire": {
+    "message": "이 프로젝트를 후원하기 위해 은행 송금을 통해 일회성 또는 정기 기부를 해 주세요"
+  },
+  "LabelAccountholder": {
+    "message": "계좌 명의자"
+  },
   "LegacyAdapterDeprecation": {
     "message": "이 레거시 프로필 유형은 더 이상 사용되지 않으며 곧 제거될 예정입니다. 새로운 다음 클라우드 동기화 방법으로 전환하세요. 향상된 성능과 정확성이 여러분을 기다립니다."
   },
@@ -520,7 +557,7 @@
     "message": "중첩된 프로필"
   },
   "DescriptionNestedSync": {
-    "message": "프로필을 중첩하여 상위 폴더가 프로필 A에 속하고 하위 폴더가 프로필 A와 B에 속하도록 할 수 있습니다. 다른 프로필도 이 프로필의 폴더를 동기화할 수 있도록 허용하시겠습니까?"
+    "message": "이 프로필의 폴더가 다른 프로필이 동기화하는 폴더 안에 있을 수 있습니다. 기본적으로 해당 다른 프로필은 이 폴더를 건너뛰므로, 이 폴더의 내용은 이 프로필에 의해서만 동기화됩니다. 허용하면 두 프로필 모두에서 이 폴더가 동기화됩니다."
   },
   "LabelNestedSyncNo": {
     "message": "아니요, 다른 프로필에서 이 프로필의 폴더를 무시합니다."
@@ -538,7 +575,7 @@
     "message": "프로필 가져오기"
   },
   "DescriptionExport": {
-    "message": "아래에서 파일로 내보내려는 프로필을 선택하면 다른 디바이스나 브라우저에서 동일한 프로필을 쉽게 다시 만들 수 있습니다."
+    "message": "다른 기기나 브라우저에서 동일한 프로필을 쉽게 다시 설정할 수 있도록, 파일로 내보내고 싶은 프로필을 아래에서 선택하세요. 이 파일에는 프로필 설정만 포함되어 있으며, 즐겨찾기는 포함되지 않습니다."
   },
   "DescriptionImport": {
     "message": "내보낸 프로필이 포함된 파일을 여기에서 가져와 다른 디바이스나 브라우저에서 내보낸 프로필을 다시 만들 수 있습니다. 가져온 후 올바른 동기화 폴더를 다시 설정해야 합니다."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "서버에 저장된 링크는 브라우저에서 브라우저 탭으로 열리고, 기존에 열려 있는 브라우저 탭은 서버에 링크로 저장됩니다. 서버에 저장되는 링크의 수에 따라 다음 동기화 실행 시 모두 탭으로 열리게 되므로 브라우저에 과부하가 걸릴 수 있다는 점에 유의하세요."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "고정된 탭 무시하기"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "고정된 탭은 서버에 업로드되지 않으며, 동기화 과정에서 닫히거나 이동되지도 않습니다. 이미 고정된 탭이 동기화된 프로필에서 이 기능을 켜면 해당 탭이 서버에서 삭제되며, 이로 인해 다른 기기에서 열려 있는 해당 탭의 복사본도 닫힙니다."
   },
   "LabelTabs": {
     "message": "탭"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "폴더는 자기 자신에게 이동시킬 수 없습니다"
   },
+  "ErrorInvalidurl": {
+    "message": "잘못된 URL"
+  },
   "ErrorNofolderselected": {
     "message": "선택한 폴더 없음"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "이 사람들은 Floccus가 만들어지고 실행되는 것에 도움을 주었습니다"
+  },
+  "LabelTranslators": {
+    "message": "번역가"
+  },
+  "DescriptionTranslators": {
+    "message": "이 사람들은 Transifex에서 ‘floccus’를 자국어로 번역했습니다."
   },
   "LabelSortcustom": {
     "message": "커스텀"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "API 키"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "API 키에는 다음 범위가 필요합니다: 북마크: 읽기/쓰기, 목록: 읽기/쓰기. 그 외의 항목은 모두 ‘없음’으로 설정할 수 있습니다."
+  },
   "LabelKarakeepurl":  {
     "message": "카라킵 서버의 URL"
   },
@@ -1070,5 +1125,152 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} 동기화가 필요합니다"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} 북마크는 해당 동기화 방식에서 URL을 지원하지 않기 때문에 지난번 동기화에서 제외되었습니다. 디버그 로그에는 이 북마크들이 '서버에서 허용하지 않는 로컬 북마크 … 무시 중' 항목 아래에 나열되어 있습니다. 편집되지 않은 로그를 다운로드하여 해당 URL을 확인하십시오."
+  },
+  "LabelNewProfile": {
+    "message": "새 프로필 설정하기"
+  },
+  "LabelQuickSetup": {
+    "message": "간편한 설정"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Floccus에 원하는 작업과 북마크를 저장할 위치를 알려주세요. Floccus는 그 외 모든 항목에 대해 적절한 설정을 자동으로 선택하며, 프로필이 생성되기 전에 해당 설정을 확인할 수 있습니다."
+  },
+  "LabelAdvancedSetup": {
+    "message": "고급 설정"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "모든 동기화 방법 중에서 선택하고 모든 설정을 직접 구성하세요."
+  },
+  "LabelSetupImport": {
+    "message": "저는 이미 다른 기기에서 floccus를 사용하고 있습니다"
+  },
+  "DescriptionSetupImport": {
+    "message": "다른 기기에서 프로필을 내보낸 다음 이곳으로 가져오면, 두 기기 모두 동일한 설정을 사용할 수 있습니다. 로컬 폴더를 다시 선택하기만 하면 되며, Google 드라이브와 Dropbox의 경우 다시 로그인해야 합니다."
+  },
+  "LabelQuickUseCase": {
+    "message": "뭘 하고 싶으세요?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "내 즐겨찾기 동기화하기"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "모든 브라우저와 기기에서 북마크 폴더를 동일하게 유지하세요."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "여러 기기 간에 탭 동기화하기"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "모든 기기에서 열려 있는 탭은 하나로 통합됩니다. 한 기기에서 탭을 열거나 닫으면 다른 기기에서도 해당 탭이 열리거나 닫힙니다. 한 번에 한 대의 기기만 사용할 때 가장 원활하게 작동합니다."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "이 브라우저의 탭 백업하기"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "이 브라우저의 열려 있는 탭을 정기적으로 서버의 별도 폴더에 업로드하세요. 이렇게 설정한 모든 기기에는 각각 별도의 폴더가 생성되며, “다른 기기의 탭 표시” 기능을 통해 모든 탭을 확인할 수 있습니다."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "탭을 직접 이동하기"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus는 절대 자동으로 탭을 동기화하지 않습니다. 기기를 전환할 때는, 떠나게 될 기기에서 “한 번 위로 밀기”를, 전환할 기기에서 “한 번 아래로 당기기”를 선택하세요."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "다른 기기의 탭 표시"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "“이 브라우저의 탭 백업” 기능을 통해 다른 기기에서 백업된 탭을 변경하지 않은 채로, 기기별로 하나의 폴더씩 만들어 북마크 폴더에 다운로드하세요."
+  },
+  "LabelDeviceName": {
+    "message": "장치 이름"
+  },
+  "DescriptionDeviceName": {
+    "message": "이 브라우저의 탭이 저장된 서버상의 폴더 이름입니다."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "다른 기기의 탭"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "이 폴더는 비어 있지 않습니다. 이 폴더의 내용은 서버에 있는 내용으로 대체될 것입니다."
+  },
+  "LabelNewFolder": {
+    "message": "새 폴더"
+  },
+  "LabelNewFolderName": {
+    "message": "폴더 이름"
+  },
+  "DescriptionNewFolder": {
+    "message": "선택한 폴더 안에 새 폴더가 생성됩니다."
+  },
+  "DescriptionNewFolderError": {
+    "message": "이 위치에 폴더를 만들 수 없습니다. 다른 폴더를 선택하십시오."
+  },
+  "LabelEncrypt": {
+    "message": "내 즐겨찾기 암호화하기"
+  },
+  "DescriptionEncrypt": {
+    "message": "북마크를 업로드하기 전에 암호 문구를 사용하여 암호화하면, 오직 본인의 기기에서만 해당 북마크를 읽을 수 있습니다."
+  },
+  "LabelQuickSummary": {
+    "message": "프로필을 만들 준비가 되셨나요?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "이 모든 설정은 나중에 프로필 설정에서 변경할 수도 있고, “사용자 지정”을 통해 바로 변경할 수도 있습니다."
+  },
+  "LabelQuickSummaryService": {
+    "message": "동기화 방법"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "계정"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "동기화"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "시작해야만"
+  },
+  "LabelCustomize": {
+    "message": "사용자 지정"
+  },
+  "LabelCreate": {
+    "message": "만들기"
+  },
+  "LabelYes": {
+    "message": "네"
+  },
+  "LabelNo": {
+    "message": "아니요"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "즐겨찾기"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "탭"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "탭 백업 ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "탭"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "다른 기기의 탭"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "어떤 북마크 폴더를 동기화하시겠습니까?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "이 기기의 이름이 무엇인가요?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "북마크를 암호화하시겠습니까?"
+  },
+  "LabelFileFolder": {
+    "message": "북마크 파일 내의 폴더"
+  },
+  "DescriptionFileFolder": {
+    "message": "북마크 파일 중 이 폴더(예: /Device tabs/Laptop)만 동기화하고, 파일의 나머지 부분은 그대로 둡니다. 아직 존재하지 않는 폴더는 자동으로 생성됩니다. 빈 상태로 두면 파일 전체가 동기화됩니다."
   }
 }
