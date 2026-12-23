@@ -706,6 +706,9 @@
                 :persistent-hint="true" />
               <OptionFileFolder v-model="bookmark_file_folder" />
               <OptionFileType v-model="bookmark_file_type" />
+              <OptionBackups
+                v-model="backups"
+                :manage="false" />
             </template>
 
             <template v-if="adapter === 's3'">
@@ -725,6 +728,9 @@
                 :persistent-hint="true" />
               <OptionFileFolder v-model="bookmark_file_folder" />
               <OptionFileType v-model="bookmark_file_type" />
+              <OptionBackups
+                v-model="backups"
+                :manage="false" />
             </template>
 
             <template v-if="adapter === 'git'">
@@ -788,6 +794,9 @@
                   </v-icon>
                 </template>
               </v-text-field>
+              <OptionBackups
+                v-model="backups"
+                :manage="false" />
             </template>
 
             <template v-if="adapter === 'dropbox'">
@@ -828,6 +837,9 @@
                   </v-icon>
                 </template>
               </v-text-field>
+              <OptionBackups
+                v-model="backups"
+                :manage="false" />
             </template>
             <OptionSyncFolder
               v-if="isBrowser"
@@ -1058,6 +1070,7 @@ import OptionClientCert from '../components/OptionClientCert.vue'
 import OptionSyncOnStartup from '../components/OptionSyncOnStartup.vue'
 import OptionNotifyOnly from '../components/OptionNotifyOnly.vue'
 import OptionFileFolder from '../components/OptionFileFolder.vue'
+import OptionBackups from '../components/OptionBackups.vue'
 import {
   ENCRYPTABLE_SERVICES,
   TAB_USE_CASES,
@@ -1082,6 +1095,7 @@ const USE_CASE_ICONS = {
 export default {
   name: 'NewAccount',
   components: {
+    OptionBackups,
     OptionFileFolder,
     OptionSyncOnStartup,
     OptionNotifyOnly,
@@ -1119,6 +1133,8 @@ export default {
       bookmark_file: 'bookmarks.xbel',
       bookmark_file_type: 'xbel',
       bookmark_file_folder: '',
+      // FileBackups, for the file-based adapters but Git (see onCreate)
+      backups: true,
       serverFolder: 'Floccus',
       serverRoot: '',
       localRoot: null,
@@ -1437,6 +1453,7 @@ export default {
       Object.assign(this, getQuickServerLocation(this.useCase, this.adapter, this.deviceName))
       Object.assign(this, getQuickSyncBehavior(this.useCase, this.isBrowser))
       this.bookmark_file_type = 'xbel'
+      this.backups = true
       this.syncInterval = 15
       this.notifyOnly = false
       this.notificationsEnabled = false
@@ -1511,11 +1528,12 @@ export default {
           bookmark_file_folder: this.bookmark_file_folder,
         }),
         // Backups of the file (FileBackups) -- not Git, which has its history.
-        // Existing profiles default to off, see IAccountData#backups
+        // On by default for new profiles (a switch in the advanced setup);
+        // existing profiles default to off, see IAccountData#backups
         ...((this.adapter === 'webdav' ||
           this.adapter === 's3' ||
           this.adapter === 'google-drive' ||
-          this.adapter === 'dropbox') && { backups: true }),
+          this.adapter === 'dropbox') && { backups: this.backups }),
         ...(this.adapter === 'google-drive' && {
           refreshToken: this.refreshToken,
         }),
