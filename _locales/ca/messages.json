@@ -1,0 +1,1276 @@
+{
+  "Error001": {
+    "message": "E001: La carpeta on s'ha de crear no existeix"
+  },
+  "Error002": {
+    "message": "E002: El marcador per actualitzar ja no existeix"
+  },
+  "Error003": {
+    "message": "E003: La carpeta de la qual s'ha de moure no existeix. Aquesta és una anomalia. Felicitats."
+  },
+  "Error004": {
+    "message": "E004: La carpeta on s'ha de moure no existeix"
+  },
+  "Error005": {
+    "message": "E005: El directori pare del directori a actualitzar no existeix"
+  },
+  "Error006": {
+    "message": "E006: La carpeta per actualitzar no existeix"
+  },
+  "Error007": {
+    "message": "E007: La carpeta per moure no existeix"
+  },
+  "Error008": {
+    "message": "E008: La carpeta de la qual s'ha de moure no existeix"
+  },
+  "Error009": {
+    "message": "E009: La carpeta on s'ha de moure no existeix"
+  },
+  "Error010": {
+    "message": "E010: No s'ha pogut trobar la carpeta per a l'ordre"
+  },
+  "Error011": {
+    "message": "E011: L'element en l'ordre de la carpeta no és un subelement real: {0}"
+  },
+  "Error012": {
+    "message": "E012: L'ordre de les carpetes falta alguns dels elements de la carpeta."
+  },
+  "Error013": {
+    "message": "E013: La carpeta a eliminar no existeix"
+  },
+  "Error014": {
+    "message": "E014: La carpeta pare per eliminar la carpeta de no existeix"
+  },
+  "Error015": {
+    "message": "E015: Dades de resposta inesperades del servidor"
+  },
+  "Error016": {
+    "message": "E016: La sol·licitud ha expirat. Verifiqueu la configuració del vostre servidor."
+  },
+  "Error017": {
+    "message": "E017: Error de xarxa: Verifiqueu la connexió a la xarxa, les dades del vostre compte i la configuració TLS/SSL."
+  },
+  "Error018": {
+    "message": "E018: No s'ha pogut autenticar amb el servidor."
+  },
+  "Error019": {
+    "message": "E019: Estat HTTP {0}. Sol·licitud {1} fallida: {2}. Verifiqueu la configuració i el registre del vostre servidor."
+  },
+  "Error020": {
+    "message": "E020: No s'ha pogut analitzar la resposta del servidor."
+  },
+  "Error021": {
+    "message": "E021: Estat inconsistent del servidor. La carpeta està present a la llista d'ordre filial però no a l'arbre de carpetes."
+  },
+  "Error022": {
+    "message": "E022: La carpeta {0} suposadament conté un marcador no existent {1}"
+  },
+  "Error023": {
+    "message": "E023: Impossible d'esborrar el fitxer de bloqueig; considereu esborrar manualment {0}."
+  },
+  "Error024": {
+    "message": "E024: Estat HTTP {0} mentre s'intenta determinar l'estat del fitxer de bloqueig {1}"
+  },
+  "Error025": {
+    "message": "E025: La configuració del fitxer de marcadors no pot començar amb una barra oblic: '/'"
+  },
+  "Error026": {
+    "message": "E026: El procés de sincronització s'ha cancel·lat"
+  },
+  "Error027": {
+    "message": "E027: El procés de sincronització s'ha interromput"
+  },
+  "Error028": {
+    "message": "E028: No s'ha pogut autenticar amb el servidor."
+  },
+  "Error029": {
+    "message": "E029: Mecanisme de seguretat: l'execució de la sincronització actual eliminaria el {0}% dels teus enllaços al servidor. Es nega a executar. Desactiva aquest mecanisme de seguretat a la configuració del perfil si vols continuar igualment. Si no n'has estat l'autor, pots fer servir els botons de sincronització manual per sobreescriure l'estat local d'aquest dispositiu amb l'estat del servidor. Si creus que és un error, posa't en contacte amb els desenvolupadors amb el registre de depuració d'aquesta execució."
+  },
+  "Error030": {
+    "message": "E030: S'ha fallat la descodificació del fitxer de marcadors. La contrasenya pot ser incorrecta o el fitxer pot estar corrupte."
+  },
+  "Error031": {
+    "message": "E031: No s'ha pogut autenticar amb Google Drive. Si us plau, torni a connectar floccus amb el seu compte de Google."
+  },
+  "Error032": {
+    "message": "E032: Error OAuth. Error de validació del token. Torni a connectar el seu compte de Google."
+  },
+  "Error033": {
+    "message": "E033: Detectada una redirecció. Assegureu-vos que el servidor admet el mètode de sincronització seleccionat i que l'URL que heu introduït sigui correcte i no redirigui a una ubicació diferent. Si la redirecció forma part de la vostra configuració, podeu desactivar aquesta comprovació a la configuració."
+  },
+  "Error034": {
+    "message": "E034: El fitxer de marcadors remots és il·legible. Potser heu oblidat establir una frase de contrasenya de xifratge o heu seleccionat un format de fitxer incorrecte."
+  },
+  "Error035": {
+    "message": "E035: S'ha fallat la creació de la següent marca de pàgina al servidor: {0} -- L'aplicació de marques de pàgina està actualitzada?"
+  },
+  "Error036": {
+    "message": "E036: Permissions insuficients per accedir al servidor de sincronització"
+  },
+  "Error037": {
+    "message": "E037: El recurs està bloquejat"
+  },
+  "Error038": {
+    "message": "E038: No s'ha pogut trobar la carpeta local d'aquest perfil. Si us plau, trieu una carpeta per sincronitzar a la configuració del perfil."
+  },
+  "Error039": {
+    "message": "E039: S'ha fallat l'actualització de la següent marca de pàgina al servidor: {0}"
+  },
+  "Error040": {
+    "message": "E040: No s'ha pogut cercar el nom del vostre fitxer a Google Drive"
+  },
+  "Error041": {
+    "message": "E041: La mida del fitxer de marcadors remots difereix del contingut que s'ha descarregat realment del servidor. Això podria ser un problema temporal de xarxa. Si aquest error persisteix, poseu-vos en contacte amb l'administrador del servidor."
+  },
+  "Error042": {
+    "message": "E042: No s'ha pogut obtenir la mida del fitxer de marcadors remots. És impossible verificar que el fitxer de marcadors s'ha descarregat completament. Si aquest error persisteix, poseu-vos en contacte amb l'administrador del servidor."
+  },
+  "Error043": {
+    "message": "E043: Mecanisme de seguretat: l'execució de la sincronització actual incrementaria el nombre d'enllaços al servidor en un {0}%. Es refusa a executar. Desactiva aquest mecanisme de seguretat a la configuració del perfil si vols continuar igualment. Si no n'has estat l'autor, pots fer servir els botons de sincronització manual per sobreescriure l'estat local d'aquest dispositiu amb l'estat del servidor. Si creus que és un error, posa't en contacte amb els desenvolupadors amb el registre de depuració d'aquesta execució."
+  },
+  "Error044": {
+    "message": "E044: L'operació de push de Git ha fallat: {0}"
+  },
+  "Error045": {
+    "message": "E045: Ruta de carpeta inesperada. La carpeta de sincronització local d'aquest perfil abans es trobava a `{0}` però ara es troba a `{1}`. Assegureu-vos que sigui l'opció desitjada i torneu a establir la carpeta de sincronització local a la configuració del perfil."
+  },
+  "Error046": {
+    "message": "E046: URL invàlida. `{0}` no és una URL vàlida."
+  },
+  "Error047": {
+    "message": "E047: S'ha fallat la parseo de l'arxiu XBEL. Les dades XBEL semblen estar corrompudes o incompletes. Pots provar d'eliminar l'arxiu al servidor perquè floccus el recreï. Assegura't de fer una còpia de seguretat abans."
+  },
+  "Error049": {
+    "message": "E049: Mecanisme de seguretat: L'execució de la sincronització actual augmentaria el nombre d'enllaços locals d'aquest perfil en un {0}%. S'ha denegat l'execució. Desactiva aquest mecanisme de seguretat a la configuració del perfil si vols continuar igualment. Si no n'has estat l'autor, pots utilitzar els botons de sincronització manual per sobreescriure l'estat del servidor amb l'estat local en aquest dispositiu. Si creus que és un error, contacta amb els desenvolupadors amb el registre de depuració d'aquesta execució."
+  },
+  "Error050": {
+    "message": "E050: Mecanisme de seguretat: l'execució de la sincronització actual eliminaria el % {0} dels teus enllaços locals en aquest perfil. Es nega a executar. Desactiva aquest mecanisme de seguretat a la configuració del perfil si vols continuar igualment. Si no n'has estat tu la causa, pots fer servir els botons de sincronització manual per sobreescriure l'estat del servidor amb l'estat local d'aquest dispositiu. Si creus que és un error, contacta amb els desenvolupadors amb el registre de depuració d'aquesta execució."
+  },
+  "Error051": {
+    "message": "E051: No s'ha pogut autenticar amb Dropbox. Si us plau, torni a connectar floccus al seu compte de Dropbox."
+  },
+  "Error052": {
+    "message": "E052: Error OAuth. Error de validació del token. Torni a connectar el seu compte de Dropbox."
+  },
+  "Error053": {
+    "message": "E053: No s'ha pogut cercar el nom del vostre fitxer al vostre Dropbox"
+  },
+  "Error054": {
+    "message": "E054: No s'ha pogut obtenir la plantilla per a Dropbox"
+  },
+  "Error055": {
+    "message": "E055: La mida del fitxer de marcadors de Google Drive descarregat difereix de la mida informada pel servidor. Això podria ser un problema temporal de xarxa. Si aquest error persisteix, si us plau, torni a provar més tard."
+  },
+  "Error056": {
+    "message": "E056: La mida del fitxer de marcadors pujat a Google Drive difereix de la mida informada pel servidor després de la verificació de la pujada. floccus va tornar a provar la pujada però no va poder confirmar el resultat. Si us plau, torni a provar més tard."
+  },
+  "Error057": {
+    "message": "E057: Carpeta del servidor inesperada: `{0}`. Si us plau, comproveu la configuració de la carpeta del servidor."
+  },
+  "Error058": {
+    "message": "E058: El vostre fitxer de marcadors no es troba al directori arrel del vostre Dropbox, i hi ha diversos fitxers amb el mateix nom al vostre Dropbox: {0}. Floccus no sap quin cal utilitzar. Moveu el fitxer correcte al directori arrel del vostre Dropbox o renomeneu els altres."
+  },
+  "Error060": {
+    "message": "E060: El fitxer de marcadors del servidor ha estat modificat per un altre dispositiu durant aquesta sincronització. Floccus es sincronitzarà de nou per incloure aquests canvis."
+  },
+  "Error062": {
+    "message": "E062: El fitxer de marcadors del servidor ja no està xifrat, tot i que aquest perfil l'havia sincronitzat xifrat anteriorment. Algú sense la teva frase de contrasenya podria haver-lo substituït. Si has desactivat el xifratge a propòsit, elimina també la frase de contrasenya d'aquest perfil."
+  },
+  "Error061": {
+    "message": "E061: El contenidor S3 `{0}` no existeix. Si us plau, comproveu el nom del contenidor, l'URL de l'endpoint i la regió."
+  },
+  "LabelWebdavurl": {
+    "message": "URL de WebDAV"
+  },
+  "DescriptionWebdavurl": {
+    "message": "p. ex. amb Nextcloud: https://example.com/remote.php/webdav/"
+  },
+  "LabelNextcloudurl": {
+    "message": "URL de Nextcloud"
+  },
+  "LabelUsername": {
+    "message": "Nom d'usuari"
+  },
+  "LabelPassword": {
+    "message": "Contrasenya"
+  },
+  "LabelBookmarksfile": {
+    "message": "Fitxer de marcadors"
+  },
+  "DescriptionBookmarksfile": {
+    "message": "un camí cap a on residirà el fitxer de marcadors al servidor, relatiu a la vostra URL WebDAV (totes les carpetes del camí ja han d'existir). p. ex. personal_stuff/bookmarks.xbel"
+  },
+ "DescriptionBookmarksfilegoogle": {
+   "message": "el nom de fitxer del fitxer de marcadors que residirà al vostre Google Drive. No introduïu la ruta completa del fitxer, només el nom. Assegureu-vos que aquest nom sigui únic al vostre Drive. p. ex. mybookmarks.xbel"
+ },
+ "DescriptionBookmarksfiledropbox": {
+   "message": "el nom de fitxer del fitxer de marcadors que residirà al vostre Dropbox. No introduïu la ruta completa del fitxer, només el nom. Assegureu-vos que aquest nom sigui únic al vostre Dropbox. p. ex. mybookmarks.xbel"
+ },
+  "DescriptionBookmarksfilegit": {
+    "message": "un camí cap al fitxer de marcadors relatiu a l'arrel del vostre repositori Git (totes les carpetes del camí ja han d'existir). p. ex. personal_stuff/bookmarks.xbel"
+  },
+  "LabelServerfolder": {
+    "message": "Objectiu del servidor"
+  },
+  "DescriptionServerfolder": {
+    "message": "En sincronitzar, els teus marcadors en aquest navegador s'emmagatzemaran com a enllaços en aquesta ruta al servidor. Tingues en compte que aquesta ruta representa una carpeta a l'aplicació Marcadors de Nextcloud, no una carpeta a Nextcloud Files. Deixa-ho buit per posar tots els enllaços a la carpeta superior del servidor."
+  },
+  "DescriptionServerfolderlinkwarden": {
+    "message": "En sincronitzar, els teus marcadors en aquest navegador s'emmagatzemaran com a enllaços dins d'aquesta col·lecció i només els enllaços d'aquesta col·lecció es sincronitzaran amb aquest navegador."
+  },
+  "DescriptionServerfolderkarakeep": {
+    "message": "En sincronitzar, els teus marcadors en aquest navegador s'emmagatzemaran com a enllaços dins d'aquesta col·lecció, i només els enllaços d'aquesta col·lecció es sincronitzaran amb aquest navegador."
+  },
+  "LabelLocaltarget": {
+    "message": "Objectiu local"
+  },
+  "DescriptionLocaltarget": {
+    "message": "Tria aquí si vols sincronitzar els marcadors del navegador o les pestanyes del navegador."
+  },
+  "LabelLocalfolder": {
+    "message": " carpeta de marcadors"
+  },
+  "DescriptionLocalfolder": {
+    "message": "Els marcadors d'aquesta carpeta de marcadors s'emmagatzemaran com a enllaços al servidor, i els enllaços al servidor s'emmagatzemaran com a marcadors en aquesta carpeta de marcadors en aquest navegador."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Aquest navegador no permet que les extensions accedeixin als seus marcadors, de manera que floccus no pot sincronitzar una carpeta de marcadors aquí. Pots sincronitzar les pestanyes del navegador en canvi, o bé fer servir l'aplicació floccus per a Android o iOS per sincronitzar els teus marcadors en aquest dispositiu."
+  },
+  "LabelRootfolder": {
+    "message": "Cartera arrel"
+  },
+  "LabelNewfolder": {
+    "message": "Cartera de nova creació"
+  },
+  "LabelSelectfolder": {
+    "message": "Seleccioneu una carpeta"
+  },
+  "LabelOptions": {
+    "message": "Opcions"
+  },
+  "LabelSyncnow": {
+    "message": "Sincronitza ara"
+  },
+  "LabelCancelsync": {
+    "message": "Cancel·la la sincronització"
+  },
+  "LabelSyncall": {
+    "message": "Sincronitzar tots els perfils"
+  },
+  "LabelAutosync": {
+    "message": "Sincronització basada en canvis"
+  },
+  "StatusLastsynced": {
+    "message": "Darrera sincronització: fa {0} "
+  },
+  "StatusNeversynced": {
+    "message": "Encara no està sincronitzat"
+  },
+  "StatusAllgood": {
+    "message": "Tot bé"
+  },
+  "StatusDisabled": {
+    "message": "Discapacitat"
+  },
+  "StatusError": {
+    "message": "Error"
+  },
+  "StatusSyncing": {
+    "message": "Sincronització"
+  },
+  "StatusScheduled": {
+    "message": "Programat"
+  },
+  "StatusAuthorizationneeded": {
+    "message": "Cal iniciar sessió"
+  },
+  "DescriptionAuthorizationneeded": {
+    "message": "Aquest perfil encara no està connectat al teu compte i no es pot sincronitzar fins que no ho estigui. Obre les opcions del perfil per iniciar la sessió."
+  },
+  "LabelAuthorize": {
+    "message": "Inicia la sessió"
+  },
+  "DescriptionImportauthorizationneeded": {
+    "message": "S'ha importat correctament el perfil (o els perfils). Les sessions d'inici de sessió no es poden transferir entre dispositius, de manera que els perfils que es sincronitzen mitjançant Google Drive o Dropbox requereixen que iniciïs sessió de nou abans de poder-se sincronitzar."
+  },
+  "DescriptionImportsyncfolderneeded": {
+    "message": "S'ha importat correctament el perfil (o els perfils). Les carpetes de marcadors no es poden identificar entre dispositius, així que trieu la carpeta local amb la qual voleu sincronitzar aquest perfil."
+  },
+  "LabelReset": {
+    "message": "Restablir"
+  },
+  "DescriptionReset": {
+    "message": "Restabliu la carpeta sincronitzada per crear-ne una de nova."
+  },
+  "LabelChoosefolder": {
+    "message": "Tria una carpeta"
+  },
+  "DescriptionChoosefolder": {
+    "message": "Estableix una carpeta existent per sincronitzar"
+  },
+  "LabelRemoveaccount": {
+    "message": "Suprimeix el perfil"
+  },
+  "DescriptionRemoveaccount": {
+    "message": "Suprimeix aquest perfil (això no suprimirà els teus marcadors)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Suprimeix aquest perfil juntament amb els seus marcadors. Els marcadors s'eliminaran d'aquest dispositiu i només en quedarà una còpia al teu servidor. Si els vols conservar, utilitza primer «Exporta marcadors» a dalt."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Realment vols eliminar aquest perfil? Els teus marcadors no s'eliminaran."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Realment vols eliminar aquest perfil? Tots els marcadors d'aquest perfil s'eliminaran d'aquest dispositiu. Només en quedarà una còpia al teu servidor, si n'hi ha."
+  },
+  "LabelSyncfromscratch": {
+    "message": "Sincronització de disparadors des de zero"
+  },
+  "LabelResetCache": {
+    "message": "Restablix la memòria cau"
+  },
+  "DescriptionResetcache": {
+    "message": "Feu clic en aquest botó per reiniciar la memòria cau perquè la següent execució de la sincronització no elimini cap dada i només fusioni els marcadors del servidor i els locals."
+  },
+  "LabelParallelsync": {
+    "message": "Accelerar la sincronització"
+  },
+  "DescriptionParallelsync": {
+    "message": "Marca aquesta casella per processar diverses carpetes en paral·lel i accelerar la sincronització. Aquesta funció és experimental i fa que els registres de depuració siguin més difícils de llegir."
+  },
+  "LabelStrategy": {
+    "message": "Estratègia de sincronització"
+  },
+  "DescriptionStrategy": {
+    "message": "Aquesta opció determina com sincronitzar els marcadors en diferents dispositius. Normalment voldràs conservar els canvis de totes les fonts si són compatibles, però de vegades potser voldràs sobreescriure els canvis (incloses les addicions i eliminacions) d'altres navegadors, o sobreescriure els canvis que hagis fet localment."
+  },
+  "LabelStrategydefault": {
+    "message": "Sempre fusiona els canvis locals amb els canvis d'altres navegadors (recomanat)"
+  },
+  "LabelStrategyslave": {
+    "message": "Desfa sempre els canvis locals i descarrega els canvis d'altres navegadors."
+  },
+  "LabelStrategyoverwrite": {
+    "message": "Posa sempre a l'arxiu els canvis locals i desfa els canvis d'altres navegadors."
+  },
+  "LabelSave": {
+    "message": "Desa"
+  },
+  "LabelSelect": {
+    "message": "Seleccionar"
+  },
+  "LabelCancel": {
+    "message": "Cancel·lar"
+  },
+  "LabelAdd": {
+    "message": "Afegeix"
+  },
+  "LabelChange": {
+    "message": "Canvi"
+  },
+  "LabelRemove": {
+    "message": "Eliminar"
+  },
+  "LabelBack": {
+    "message": "Enrere"
+  },
+  "LabelAdapternextcloudfolders": {
+    "message": "Marcadors de Nextcloud"
+  },
+  "DescriptionAdapternextcloudfolders": {
+    "message": "Sincronitza els teus marcadors amb l'aplicació de marcadors de codi obert per a Nextcloud (una plataforma de col·laboració de codi obert que pots allotjar tu mateix o obtenir-ne un compte per a una instància al núvol d'un dels diversos proveïdors d'allotjament). Amb Nextcloud Bookmarks només pots sincronitzar marcadors http, ftp i javascript. Assegura't d'haver instal·lat l'aplicació Bookmarks des de la botiga d'aplicacions de Nextcloud. Aquesta opció no pot fer servir el xifratge de punta a punta."
+  },
+  "LabelAdapternextcloud": {
+    "message": "Marcadors de Nextcloud (antic)"
+  },
+  "DescriptionAdapternextcloud": {
+    "message": "L'opció de llegat és compatible amb la versió v0.11 o superior de l'aplicació Bookmarks. Emularà carpetes mitjançant etiquetes que contenen el camí de la carpeta. No es recomana utilitzar-la per a perfils nous."
+  },
+  "LabelAdapterwebdav": {
+    "message": "Compartició WebDAV"
+  },
+  "DescriptionAdapterwedavexamples": {
+    "message": "p. ex. Koofr, pCloud, IceDrive, kDrive, MagentaCLOUD, Disroot, Mailbox.org, Synology NAS, GMX, WEB.DE"
+  },
+  "DescriptionAdapterwebdav": {
+    "message": "Sincronitza els teus marcadors desant-los en un fitxer a la carpeta WebDAV proporcionada. No hi ha cap interfície web associada a aquesta opció i la podeu utilitzar amb qualsevol servidor compatible amb WebDAV, ja sigui autoallotjat o al núvol. Pot sincronitzar marcadors HTTP, FTP, de dades, de fitxers i de JavaScript. Podeu optar per utilitzar xifratge de punta a punta quan feu servir aquesta opció."
+  },
+  "LabelAddaccount": {
+    "message": "Afegeix perfil"
+  },
+  "LabelOpenintab": {
+    "message": "Obre en una pestanya"
+  },
+  "LabelDebuglogs": {
+    "message": "Registres de depuració"
+  },
+  "LabelFunddevelopment": {
+    "message": "💸 Desenvolupament de fons"
+  },
+  "DescriptionFunddevelopment": {
+    "message": "El treball a floccus es finança mitjançant un model de subscripció voluntària. Si creus que el que faig val la pena i pots permetre't uns quants cèntims cada mes sense dificultats, si us plau, dona suport al meu treball. A més, considera donar a floccus una valoració a la botiga d'extensions que prefereixis. Gràcies!💙"
+  },
+  "LabelUntitledfolder": {
+    "message": "Cartera sense títol"
+  },
+  "LabelSetkeybutton": {
+    "message": "Establiu la frase d'accés"
+  },
+  "LabelKey": {
+    "message": "Introdueix la teva frase de contrasenya"
+  },
+  "LabelKey2": {
+    "message": "Introdueix la teva frase de contrasenya per segona vegada"
+  },
+  "LabelUnlock": {
+    "message": "Desbloqueja floccus"
+  },
+  "LabelRemovekey": {
+    "message": "Elimina la frase de contrasenya"
+  },
+  "LabelRemovedkey": {
+    "message": "Passphrase eliminada"
+  },
+  "LabelSyncinterval": {
+    "message": "Interval de sincronització"
+  },
+  "DescriptionSyncinterval": {
+    "message": "El període de temps entre dues execucions de sincronització, en minuts. El valor per defecte és de 15 minuts."
+  },
+  "LabelChooseadapter": {
+    "message": "Com vols sincronitzar?"
+  },
+  "LabelOptionsscreen": {
+    "message": "{0} opcions",
+    "description": "Title of the options screen. The placeholder holds the profile type."
+  },
+  "LabelPaypal": {
+    "message": "Paypal"
+  },
+  "DescriptionPaypal": {
+    "message": "Fes una donació puntual o periòdica a través de PayPal per donar suport al projecte."
+  },
+  "LabelOpencollective": {
+    "message": "ObertCol·lectiu"
+  },
+  "DescriptionOpencollective": {
+    "message": "Fes una donació regular a través d'OpenCollective per donar suport al projecte."
+  },
+  "LabelLiberapay": {
+    "message": "Liberapay"
+  },
+  "DescriptionLiberapay": {
+    "message": "Fes una donació regular a través de Liberapay per donar suport al projecte."
+  },
+  "LabelGithubsponsors": {
+    "message": "Patrocinadors de GitHub"
+  },
+  "DescriptionGithubsponsors": {
+    "message": "Fes una donació regular a través de GitHub Sponsors per donar suport al projecte."
+  },
+  "LabelPatreon": {
+    "message": "Patreon"
+  },
+  "DescriptionPatreon": {
+    "message": "Fes una donació regular a través de Patreon per donar suport al projecte."
+  },
+  "LabelKofi": {
+    "message": "Cofi"
+  },
+  "DescriptionKofi": {
+    "message": "Fes una donació regular o puntual a través de Ko-fi per donar suport al projecte."
+  },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Fes una donació única a través de Wero per donar suport al projecte."
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Pots escanejar aquest codi QR amb la teva aplicació Wero per fer una donació."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Alternativament, cerca {0} a l'aplicació Wero per trobar el meu perfil i fer una donació d'aquesta manera.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Transferència bancària"
+  },
+  "DescriptionBankwire": {
+    "message": "Fes una donació puntual o periòdica mitjançant transferència bancària per donar suport al projecte."
+  },
+  "LabelAccountholder": {
+    "message": "Titular del compte"
+  },
+  "LegacyAdapterDeprecation": {
+    "message": "Aquest tipus de perfil d'herència està obsolet i aviat s'eliminarà. Si us plau, canvieu al nou mètode de sincronització de Nextcloud. Us esperen un rendiment i una precisió millorats."
+  },
+  "LabelUpdated": {
+    "message": "⚡ Floccus s'ha actualitzat"
+  },
+  "DescriptionUpdated": {
+    "message": "Enhorabona, l'última actualització de floccus ha arribat al teu ordinador!"
+  },
+  "LabelReleaseNotes": {
+    "message": "Llegiu les notes de versió"
+  },
+  "LabelOptionsServerDetails": {
+    "message": "Detalls del servidor"
+  },
+  "LabelOptionsFolderMapping": {
+    "message": "Mapeig de carpetes"
+  },
+  "LabelOptionsSyncBehavior": {
+    "message": "Comportament de sincronització"
+  },
+  "LabelOptionsDangerous": {
+    "message": "Accions perilloses"
+  },
+  "LabelAccountDeleted": {
+    "message": "Perfil eliminat"
+  },
+  "DescriptionAccountDeleted": {
+    "message": "Aquest perfil ha estat eliminat"
+  },
+  "LabelNoAccount": {
+    "message": "Encara no hi ha perfils"
+  },
+  "DescriptionNoAccount": {
+    "message": "Afegiu perfils nous o importeu perfils des d'un fitxer, i després podreu començar a sincronitzar."
+  },
+  "LabelLoginFlowStart": {
+    "message": "Inicia la sessió amb Nextcloud"
+  },
+  "LabelLoginFlowStop": {
+    "message": "Aturar l'inici de sessió de Nextcloud"
+  },
+  "LabelLoginFlowError": {
+    "message": "Inici de sessió de Nextcloud fallat"
+  },
+  "LabelNewAccount": {
+    "message": "Afegeix perfil"
+  },
+  "LabelNewImport": {
+    "message": "Importar"
+  },
+  "LabelNestedSync": {
+    "message": "Perfils anidats"
+  },
+  "DescriptionNestedSync": {
+    "message": "La carpeta d'aquest perfil pot estar dins d'una carpeta que sincronitza un altre perfil. Per defecte, aquest altre perfil ignora aquesta carpeta, de manera que els seus continguts només es sincronitzen amb aquest perfil. Si ho permets, la carpeta es sincronitzarà amb ambdós perfils."
+  },
+  "LabelNestedSyncNo": {
+    "message": "No, ignora la carpeta d'aquest perfil en altres perfils."
+  },
+  "LabelNestedSyncYes": {
+    "message": "Sí, incloure la carpeta d'aquest perfil en altres perfils."
+  },
+  "LabelImportExport": {
+    "message": "Perfiles d'importació/exportació"
+  },
+  "LabelExport": {
+    "message": "Perfiles d'exportació"
+  },
+  "LabelImport": {
+    "message": "Perfiles d'importació"
+  },
+  "DescriptionExport": {
+    "message": "Seleccioneu a continuació els perfils que vulgueu exportar a un fitxer, per poder recrear fàcilment els mateixos perfils en un dispositiu o navegador diferent. El fitxer només conté la configuració dels perfils, no els vostres marcadors."
+  },
+  "DescriptionImport": {
+    "message": "Importa aquí un fitxer amb perfils exportats per recrear perfils exportats en un dispositiu o navegador diferent. Assegura't de tornar a establir les carpetes de sincronització correctes després de l'importació."
+  },
+  "LabelFolderNotFound": {
+    "message": "La carpeta no s'ha trobat"
+  },
+  "LabelSyncTabs": {
+    "message": "Fitxes del navegador"
+  },
+  "DescriptionSyncTabs": {
+    "message": "Els enllaços que s'emmagatzemen al servidor s'obriran com a pestanyes al vostre navegador, i les pestanyes obertes existents s'emmagatzemen com a enllaços al servidor. Tingueu en compte que, segons quants enllaços s'emmagatzemin al servidor, ja que tots s'obriran com a pestanyes en la propera execució de la sincronització, això podria sobrecarregar el vostre navegador."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Ignora les pestanyes fixades"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Les pestanyes ancorades ni s'envien al servidor ni es tanquen ni es traslladen amb una sincronització. Activar aquesta opció en un perfil que ja ha sincronitzat les pestanyes ancorades les elimina del servidor, cosa que tanca les seves còpies als teus altres dispositius."
+  },
+  "LabelTabs": {
+    "message": "Pestanyes"
+  },
+  "LabelSyncDown": {
+    "message": "A baixar"
+  },
+  "DescriptionSyncDown": {
+    "message": "Descarregar els canvis d'altres navegadors i sobreescriure els canvis locals"
+  },
+  "LabelSyncUp": {
+    "message": "Empenyuda"
+  },
+  "DescriptionSyncUp": {
+    "message": "Pujar els canvis locals i sobreescriure els canvis d'altres navegadors"
+  },
+  "LabelSyncDownOnce": {
+    "message": "Tira cap avall una vegada"
+  },
+  "LabelSyncUpOnce": {
+    "message": "Fes una flexió"
+  },
+  "LabelSyncNormal": {
+    "message": "Fusió"
+  },
+  "DescriptionSyncNormal": {
+    "message": "Combinar els canvis locals amb els canvis d'altres navegadors"
+  },
+  "DescriptionFilesPermission": {
+    "message": "Assegura't de donar a Floccus permís no només per utilitzar l'aplicació de marcadors sinó també l'aplicació de fitxers de Nextcloud."
+  },
+  "DescriptionExtension": {
+    "message": "Sincronitza els teus marcadors de manera privada entre navegadors i dispositius"
+  },
+  "LabelFailsafe": {
+    "message": "Mida de seguretat"
+  },
+  "DescriptionFailsafe": {
+    "message": "De vegades, errors de configuració o errors de programari poden causar l'eliminació no desitjada de dades, que després es perden, o la duplicació no desitjada de dades, que després és difícil de resoldre. Per evitar que això passi, floccus no suprimirà més del 20 % dels teus marcadors d'una sola vegada ni afegirà més del 20 % al recompte d'enllaços d'una sola vegada, tret que desactivis aquesta mesura de seguretat aquí."
+  },
+  "LabelFailsafeon": {
+    "message": "Activat. No suprimirà ni afegirà més del 20 % als teus marcadors locals sense demanar-t'ho abans. (Recomanat)"
+  },
+  "LabelFailsafeoff": {
+    "message": "Desactivat. Permetrà eliminar o afegir més del 20 % als teus marcadors locals sense confirmar-ho amb tu."
+  },
+  "StatusFailsafeoff": {
+    "message": "El mecanisme de seguretat està desactivat. Corres el risc de pèrdua o duplicació involuntària de dades. Es recomana activar el mecanisme de seguretat a la configuració del perfil."
+  },
+  "LabelAdaptergoogledrive": {
+    "message": "Google Drive"
+  },
+  "DescriptionAdaptergoogledrive": {
+    "message": "Sincronitza marcadors mitjançant un fitxer (opcionalment xifrat) que es desa al teu Google Drive. Pot sincronitzar marcadors http, ftp, de dades, de fitxer i de JavaScript. Pots triar utilitzar xifratge de punta a punta quan fas servir aquesta opció."
+  },
+  "LabelLogingoogle": {
+    "message": "Inicia la sessió amb Google"
+  },
+  "DescriptionLogingoogle": {
+    "message": "Connecta el teu compte de Google per desar el fitxer de sincronització de marcadors a Google Drive."
+  },
+  "DescriptionLoggedingoogle": {
+    "message": "Heu connectat el vostre compte de Google per desar el fitxer de sincronització de marcadors al vostre Google Drive."
+  },
+  "LabelAdapterdropbox": {
+    "message": "Dropbox"
+  },
+  "DescriptionAdapterdropbox": {
+    "message": "Sincronitza marcadors mitjançant un fitxer (opcionalment xifrat) que es desa al teu Dropbox. Pot sincronitzar marcadors http, ftp, de dades, de fitxer i de JavaScript. Pots triar utilitzar xifratge de punta a punta quan fas servir aquesta opció."
+  },
+  "LabelAdapters3": {
+    "message": "Bàquet S3"
+  },
+  "DescriptionAdapters3": {
+    "message": "Sincronitza els teus marcadors desant-los en un fitxer en un contenidor S3. Funciona amb Amazon S3 i emmagatzematge compatible amb S3, ja sigui autoallotjat o al núvol. Pot sincronitzar marcadors HTTP, FTP, de dades, de fitxers i de JavaScript. Pots triar utilitzar xifratge de punta a punta quan fas servir aquesta opció."
+  },
+  "DescriptionAdapters3examples": {
+    "message": "p. ex. Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner Object Storage, MinIO, Garage"
+  },
+  "LabelS3endpoint": {
+    "message": "URL del punt final S3"
+  },
+  "DescriptionS3endpoint": {
+    "message": "La URL del vostre servei S3 sense el nom del bucket, p. ex. https://s3.eu-central-1.amazonaws.com o https://ACCOUNT_ID.r2.cloudflarestorage.com"
+  },
+  "LabelS3region": {
+    "message": "Regió"
+  },
+  "DescriptionS3region": {
+    "message": "La regió on es troba el teu bucket, p. ex. eu-central-1. Utilitza auto per a Cloudflare R2 i us-east-1 si el teu proveïdor no utilitza regions."
+  },
+  "LabelS3bucket": {
+    "message": "Bossa"
+  },
+  "LabelS3pathstyle": {
+    "message": "Utilitzeu URL d'estil de ruta"
+  },
+  "DescriptionS3pathstyle": {
+    "message": "Adreceu el bucket com a ENDPOINT/BUCKET en lloc de BUCKET.ENDPOINT. La majoria dels servidors S3 autoallotjats ho necessiten."
+  },
+  "LabelS3accesskey": {
+    "message": "ID de la tecla d'accés"
+  },
+  "LabelS3secretkey": {
+    "message": "Clau d'accés secreta"
+  },
+  "DescriptionBookmarksfiles3": {
+    "message": "La clau del fitxer de marcadors al teu bucket, p. ex. personal_stuff/bookmarks.xbel"
+  },
+  "LabelLogindropbox": {
+    "message": "Inicia la sessió amb Dropbox"
+  },
+  "DescriptionLogindropbox": {
+    "message": "Connecta el teu compte de Dropbox per emmagatzemar el fitxer de sincronització de marcadors al teu Dropbox."
+  },
+  "DescriptionLoggedindropbox": {
+    "message": "Heu connectat el vostre compte de Dropbox per emmagatzemar el fitxer de sincronització de marcadors al vostre Dropbox."
+  },
+  "LabelPassphrase": {
+    "message": "Passclau"
+  },
+  "DescriptionPassphrase": {
+    "message": "Establiu una frase de contrasenya per xifrar el vostre fitxer de marcadors; si no n'establiu cap, no s'aplicarà cap xifratge."
+  },
+  "LabelClientcert": {
+    "message": "Envia les credencials del client"
+  },
+  "DescriptionClientcert": {
+    "message": "Activa aquesta opció si el teu servidor requereix un certificat de client o galetes per a l'autenticació. Això pot causar efectes secundaris no desitjats, ja que floccus compartirà galetes amb les sessions del teu navegador habitual."
+  },
+  "LabelAllowredirects": {
+    "message": "Permetre redireccions a l'URL del servidor"
+  },
+  "DescriptionAllowredirects": {
+    "message": "Activa aquesta opció si durant la sincronització reps errors de redirecció que consideres injustificats."
+  },
+  "LabelSearch": {
+    "message": "Cerca de marcadors"
+  },
+  "LabelSearchfolder": {
+    "message": "Cerca {0}"
+  },
+  "LabelEdititem": {
+    "message": "Edita"
+  },
+  "LabelDeleteitem": {
+    "message": "Suprimeix"
+  },
+  "DescriptionReallydeleteitem": {
+    "message": "Vols realment eliminar aquest element?"
+  },
+  "LabelNobookmarks": {
+    "message": "No hi ha marcadors aquí"
+  },
+  "LabelAddbookmark": {
+    "message": "Afegeix un marcador"
+  },
+  "LabelEditbookmark": {
+    "message": "Edita el marcador"
+  },
+  "LabelAddfolder": {
+    "message": "Afegeix carpeta"
+  },
+  "LabelEditfolder": {
+    "message": "Edita la carpeta"
+  },
+  "LabelSlugline": {
+    "message": "Sincronització privada de marcadors"
+  },
+  "LabelDownloadlogs": {
+    "message": "Descarregar registres"
+  },
+  "LabelDownloadfulllogs": {
+    "message": "Registres complets"
+  },
+  "LabelDownloadanonymizedlogs": {
+    "message": "Registres redactats"
+  },
+  "DescriptionDownloadlogs": {
+    "message": "Floccus registra totes les seves accions en un fitxer de registre que pots examinar tu mateix o enviar als desenvolupadors per a finalitats de depuració. En els registres redactats, els noms de les carpetes i dels marcadors, així com les URL, s'encodifiquen de manera irreversible mitjançant una funció de hash criptogràfica. En enviar els registres redactats, assegura't de comprovar igualment el fitxer descarregat per detectar dades sensibles que el procés d'anonimització pugui haver passat per alt."
+  },
+  "ErrorFolderloopselected": {
+    "message": "No es pot moure una carpeta dins d'ella mateixa."
+  },
+  "ErrorInvalidurl": {
+    "message": "URL invàlida"
+  },
+  "ErrorNofolderselected": {
+    "message": "No s'ha seleccionat cap carpeta"
+  },
+  "LabelAllownetwork": {
+    "message": "Permetre l'ús de la xarxa"
+  },
+  "DescriptionAllownetwork": {
+    "message": "Floccus pot utilitzar la xarxa, a més de connectar-se al vostre servidor de sincronització, per obtenir informació addicional sobre els vostres marcadors (com ara icones, etc.). Aquí podeu activar aquest ús de la xarxa."
+  },
+  "LabelMobilesettings": {
+    "message": "Configuració mòbil"
+  },
+  "LabelContinuefloccus":{
+    "message": "Continua a floccus"
+  },
+  "LabelAbout":{
+    "message": "Sobre"
+  },
+  "LabelCurrentversion": {
+    "message": "Versió actual"
+  },
+  "DescriptionCurrentversion": {
+    "message": "La versió de floccus que teniu instal·lada actualment és:"
+  },
+  "LabelContributors": {
+    "message": "Col·laboradors"
+  },
+  "DescriptionContributors": {
+    "message": "Aquestes persones han ajudat a fer possible floccus"
+  },
+  "LabelTranslators": {
+    "message": "Traductors"
+  },
+  "DescriptionTranslators": {
+    "message": "Aquestes persones han traduït floccus a la seva llengua a Transifex."
+  },
+  "LabelSortcustom": {
+    "message": "Personalitzat"
+  },
+  "LabelSorturl": {
+    "message": "Enllaç"
+  },
+  "LabelSorttitle": {
+    "message": "Títol"
+  },
+  "LabelSortadded": {
+    "message": "Data d'addició"
+  },
+  "LabelSyncmethod": {
+    "message": "Mètode de sincronització"
+  },
+  "LabelSyncserver": {
+    "message": "Servidor de sincronització"
+  },
+  "LabelSyncfolders": {
+    "message": "Sincronitzar carpetes"
+  },
+  "LabelSyncbehavior": {
+    "message": "Comportament de sincronització"
+  },
+  "LabelContinue": {
+    "message": "Continuar"
+  },
+  "LabelDone": {
+    "message": "Enllestit"
+  },
+  "LabelConnect": {
+    "message": "Connectar"
+  },
+  "LabelServersetup": {
+    "message": "A quin servidor vols sincronitzar?"
+  },
+  "LabelGoogledrivesetup": {
+    "message": "Inicia la sessió a Google Drive"
+  },
+  "LabelDropboxsetup": {
+    "message": "Inicia la sessió a Dropbox"
+  },
+  "LabelSyncfoldersetup": {
+    "message": "Quines carpetes vols sincronitzar?"
+  },
+  "LabelSyncbehaviorsetup": {
+    "message": "Com vols que funcioni la sincronització?"
+  },
+  "LabelAccountcreated": {
+    "message": "Perfil creat"
+  },
+  "DescriptionAccountcreated": {
+    "message": "Una cosa més: la sincronització no és una còpia de seguretat. Assegureu-vos de fer còpies de seguretat regulars dels vostres marcadors.\n\nTingueu en compte també que combinar floccus amb la sincronització de marcadors integrada al navegador no està suportat i podeu acabar amb duplicats."
+  },
+  "DescriptionNonhttps": {
+    "message": "Heu entrat en un servidor que utilitza un protocol insegur. Es recomana utilitzar només servidors que admetin HTTPS."
+  },
+  "LabelFiletype": {
+    "message": "Format de fitxer"
+  },
+  "DescriptionFiletype": {
+    "message": "Podeu triar quin format de fitxer voleu utilitzar per emmagatzemar els marcadors al núvol."
+  },
+  "LabelFiletypehtml": {
+    "message": "HTML, un format obert (experimental) àmpliament admès"
+  },
+  "LabelFiletypexbel": {
+    "message": "XBEL, un format senzill i obert"
+  },
+  "LabelImportbookmarks": {
+    "message": "Importar marcadors"
+  },
+  "DescriptionImportbookmarks": {
+    "message": "Importa un fitxer HTML que contingui marcadors al directori actual."
+  },
+  "LabelExportBookmarks": {
+    "message": "Exporta marcadors"
+  },
+  "DescriptionExportBookmarks" : {
+    "message": "Podeu exportar tots els marcadors d'aquest perfil com a fitxer HTML compatible amb tots els principals navegadors."
+  },
+  "LabelShareitem": {
+    "message": "Comparteix"
+  },
+  "LabelImportsuccessful": {
+    "message": "S'han importat correctament els perfils."
+  },
+  "DescriptionSyncinprogress": {
+    "message": "Sincronització en curs."
+  },
+  "DescriptionSyncscheduled": {
+    "message": "Aquest perfil es sincronitzarà aviat. Estem esperant que altres dispositius teus, o altres perfils en aquest dispositiu, acabin de sincronitzar-se."
+  },
+  "LabelAdaptergit": {
+    "message": "Git per HTTPS"
+  },
+  "DescriptionAdaptergit": {
+    "message": "L'opció Git sincronitza els teus marcadors emmagatzemant-los en un fitxer al repositori Git proporcionat. No hi ha cap interfície web associada a aquesta opció, però la pots utilitzar amb qualsevol servidor d'allotjament Git, com ara Github, Gitlab, Gitea, etc. Pot sincronitzar marcadors http, ftp, de dades, de fitxers i de javascript. No es pot fer ús del xifratge de punta a punta quan s'utilitza aquesta opció."
+  },
+  "LabelGiturl": {
+    "message": "URL del dipòsit mitjançant HTTP"
+  },
+  "LabelGitbranch": {
+    "message": "Branca de Git"
+  },
+  "LabelAccountlabel": {
+    "message": "Etiqueta del perfil"
+  },
+  "DescriptionAccountlabel": {
+    "message": "Dona un nom a aquest perfil perquè el puguis reconèixer més fàcilment."
+  },
+  "LabelClickcount": {
+    "message": "Compteu els clics"
+  },
+  "DescriptionClickcount": {
+    "message": "Envia al teu servidor Nextcloud les estadístiques sobre quins marcadors visites més, per poder-los ordenar pel nombre de clics."
+  },
+  "DescriptionGoogleplayreview": {
+    "message": "Escriu una ressenya a Google Play"
+  },
+  "DescriptionAppstorereview": {
+    "message": "Escriu una ressenya a l'App Store"
+  },
+  "DescriptionChromereview": {
+    "message": "Escriu una ressenya a la Chrome WebStore"
+  },
+  "DescriptionAlternativereview": {
+    "message": "Escriu una ressenya a AlternativeTo.net"
+  },
+  "DescriptionMozillareview": {
+    "message": "Escriu una ressenya a Mozilla Addons"
+  },
+  "DescriptionEdgereview": {
+    "message": "Escriu una ressenya a Edge Addons"
+  },
+  "LabelWritereview": {
+    "message": "💙 Comparteix l'amor!"
+  },
+  "DescriptionWritereview": {
+    "message": "Si estàs emocionat amb floccus, fes-ho saber al món deixant una valoració en una de les plataformes següents."
+  },
+  "DescriptionDonateintervention": {
+    "message": "T'agrada la sincronització de marcadors? Dona'm suport!"
+  },
+  "LabelDonate": {
+    "message": "Dona"
+  },
+  "DescriptionDisabledaftererror": {
+    "message": "He tornat a provar 10 vegades abans de desactivar aquest perfil."
+  },
+  "DescriptionBookmarkexists": {
+    "message": "Aquesta marca de pàgina ja existeix al perfil seleccionat."
+  },
+  "LabelReportproblem": {
+    "message": "Notifica un problema"
+  },
+  "DescriptionReportproblem": {
+    "message": "Si voleu contactar directament amb els desenvolupadors per un problema concret, podeu fer-ho aquí:"
+  },
+  "LabelAdapterKarakeep":  {
+    "message": "Karakeep"
+  },
+  "DescriptionAdapterKarakeep":  {
+    "message": "Sincronitza els teus marcadors amb l'aplicació de codi obert i autoallotjada Karakeep. Només pot sincronitzar marcadors HTTP. Aquesta opció no pot utilitzar el xifratge de punta a punta i no admet mantenir l'ordre dels marcadors durant les sincronitzacions."
+  },
+  "LabelApiKey":  {
+    "message": "Clau de l'API"
+  },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "La clau de l'API necessita aquests escops: Marcadors: Lectura/escriptura, Llistes: Lectura/escriptura. Tot el demés es pot establir a None."
+  },
+  "LabelKarakeepurl":  {
+    "message": "L'URL del vostre servidor Karakeep"
+  },
+  "LabelKarakeepconnectionerror": {
+    "message": "S'ha fallat la connexió al vostre servidor de Karakeep."
+  },
+  "LabelAdapterlinkwarden":  {
+    "message": "Linkwarden"
+  },
+  "DescriptionAdapterlinkwarden":  {
+    "message": "Sincronitza els teus marcadors amb l'aplicació de codi obert Linkwarden, ja sigui allotjada al teu propi servidor o al núvol a cloud.linkwarden.app. Només pot sincronitzar marcadors http, ftp i javascript. Aquesta opció no pot utilitzar el xifratge de punta a punta. Manté l'ordre dels teus marcadors amb Linkwarden 2.17 o posterior, amb les carpetes sempre per sobre dels marcadors."
+  },
+  "LabelSyncOrderLinkwarden": {
+    "message": "Sincronitza l'ordre dels marcadors"
+  },
+  "DescriptionSyncOrderLinkwarden": {
+    "message": "Requereix Linkwarden 2.17 o posterior. Linkwarden no pot col·locar col·leccions entre enllaços, de manera que les carpetes sempre es mantenen per sobre dels marcadors, en l'ordre de la barra lateral de Linkwarden. Per activar-ho en un perfil existent, sincronitza una vegada més amb l'opció desactivada, després activa-la i utilitza \"Puja una vegada\" per a la següent sincronització. Altrament, l'ordre que Linkwarden té (de més nou a més antic) substitueix l'ordre dels teus marcadors locals. Això només és necessari al primer dispositiu on l'activis."
+  },
+  "LabelLinkwardenurl":  {
+    "message": "L'URL del vostre servidor Linkwarden"
+  },
+  "LabelAccesstoken":  {
+    "message": "Token d'accés"
+  },
+  "LabelLinkwardenconnectionerror": {
+    "message": "S'ha fallat la connexió al vostre servidor de Linkwarden."
+  },
+  "LabelSearchresultsotherfolders": {
+    "message": "Resultats d'altres carpetes"
+  },
+  "LabelScheduledforcesync": {
+    "message": "Forçar sincronització"
+  },
+  "DescriptionScheduledforcesync": {
+    "message": "Realment vols forçar la sincronització? Sincronitzar dos dispositius alhora pot tenir conseqüències imprevistes, inclosa la corrupció de les teves dades. Assegura't que cap altre dispositiu no s'estigui sincronitzant en aquest moment abans de confirmar."
+  },
+  "DescriptionAutosync": {
+    "message": "Activant la sincronització basada en canvis, t'assegures que la sincronització s'executi cada vegada que facis canvis localment."
+  },
+  "LabelOpeninnewtab": {
+    "message": "Obre aquesta vista en una pestanya nova"
+  },
+  "LabelFaq":{
+    "message": "Consulta les preguntes freqüents."
+  },
+  "StatusSyncingfailed": {
+    "message": "La sincronització ha fallat"
+  },
+  "StatusSyncingcomplete": {
+    "message": "Sincronització completa"
+  },
+  "NotificationSyncingprofile": {
+    "message": "Sincronitzant el perfil {0}"
+  },
+  "NotificationSyncingsucceeded": {
+    "message": "Sincronització del perfil {0} reeixida"
+  },
+  "NotificationSyncingfailed": {
+    "message": "S'ha produït un error en sincronitzar el perfil {0}"
+  },
+  "LabelSyncintervalenabled": {
+    "message": "Sincronització basada en el temps"
+  },
+  "DescriptionSyncintervalenabled": {
+    "message": "Activant la sincronització basada en el temps, s'programarà automàticament una execució de sincronització d'aquest perfil cada pocs minuts."
+  },
+  "LabelPredefinedwebdavurls": {
+    "message": "URLs de servidor predefinits"
+  },
+  "DescriptionPredefinedwebdavurls": {
+    "message": "Seleccioneu el vostre servei"
+  },
+  "LabelShowpassword": {
+    "message": "Mostra la contrasenya"
+  },
+  "LabelHidepassword": {
+    "message": "Amagar contrasenya"
+  },
+  "LabelTitle": {
+    "message": "Títol"
+  },
+  "LabelLink": {
+    "message": "Enllaç"
+  },
+  "LabelParentfolder": {
+    "message": "Directori pare"
+  },
+  "LabelTags": {
+    "message": "Etiquetes"
+  },
+  "DescriptionTags": {
+    "message": "Escriviu una etiqueta i premeu Retorn"
+  },
+  "LabelSearchbytag": {
+    "message": "Cerca marcadors etiquetats {0}"
+  },
+  "LabelHome": {
+    "message": "Inici"
+  },
+  "LabelSortby": {
+    "message": "Ordena per"
+  },
+  "LabelMoreactions": {
+    "message": "Més accions"
+  },
+  "LabelServerconnectionsuccessful": {
+    "message": "La connexió al servidor s'ha completat amb èxit."
+  },
+  "LabelSynconstartup": {
+    "message": "Sincronitzar en iniciar"
+  },
+  "DescriptionSynconstartup": {
+    "message": "Si s'activa, aquest perfil es sincronitzarà en iniciar-se. Això és útil si voleu sincronitzar els vostres marcadors en iniciar-se, però no voleu esperar la següent sincronització programada."
+  },
+  "LabelNotifyonly": {
+    "message": "Només notifiquem dels canvis"
+  },
+  "DescriptionNotifyonly": {
+    "message": "Si està habilitat, els desencadenants anteriors (canvis locals, arrencada, interval) només comproven si hi ha alguna cosa per sincronitzar, en lloc de fer la sincronització. El perfil llavors mostra quants canvis estan pendents i la icona de floccus rep una insígnia vermella, i tu decideixes quan sincronitzar."
+  },
+  "LabelNotifyonlynotifications": {
+    "message": "Mostra una notificació"
+  },
+  "DescriptionNotifyonlynotifications": {
+    "message": "Si està habilitat, una notificació del sistema t'avisarà quan aquest perfil tingui canvis per sincronitzar. El teu navegador et demanarà permís per mostrar notificacions."
+  },
+  "StatusNeedssync": {
+    "message": "Cal sincronitzar"
+  },
+  "DescriptionPendingChanges": {
+    "message": "Canvis pendents de sincronitzar: {0} des del servidor, {1} al servidor"
+  },
+  "DescriptionPendingInitialSync": {
+    "message": "Aquest perfil encara no s'ha sincronitzat. Sincronitza'l per començar."
+  },
+  "NotificationPendingChangesTitle": {
+    "message": "{0} Necessita una sincronització."
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Els marcadors no es van incloure en l'última sincronització perquè les seves URL no són compatibles amb aquest mètode de sincronització. Els registres de depuració els llisten sota «Ignorant … marcadors locals que el servidor no accepta». Descarregueu el registre sense censurar per veure les seves URL."
+  },
+  "LabelNewProfile": {
+    "message": "Crea un nou perfil"
+  },
+  "LabelQuickSetup": {
+    "message": "Configuració ràpida"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Digues a Floccus què vols fer i on vols desar els teus marcadors. Floccus tria paràmetres raonables per a la resta; els pots revisar abans que es creï el perfil."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Configuració avançada"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Tria entre tots els mètodes de sincronització i configura tu mateix cada configuració."
+  },
+  "LabelSetupImport": {
+    "message": "Ja faig servir floccus en un altre dispositiu"
+  },
+  "DescriptionSetupImport": {
+    "message": "Exporta els teus perfils a l'altre dispositiu i importa'ls aquí perquè tots dos utilitzin la mateixa configuració. Només hauràs de tornar a seleccionar la carpeta local i, per a Google Drive i Dropbox, tornar a iniciar sessió."
+  },
+  "LabelQuickUseCase": {
+    "message": "Què vols fer?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Sincronitza els meus marcadors"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Mantingueu la mateixa carpeta de marcadors a tots els vostres navegadors i dispositius."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Sincronitza les meves pestanyes entre dispositius"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Tots els teus navegadors comparteixen un mateix conjunt de pestanyes obertes: obrir o tancar una pestanya en un dispositiu fa el mateix en els altres. Funciona millor si fas servir un sol dispositiu a la vegada."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Dona suport a les pestanyes d'aquest navegador"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Passa regularment les pestanyes obertes d'aquest navegador a una carpeta pròpia al servidor. Cada dispositiu que configuris així manté la seva pròpia carpeta, i pots veure-les totes amb «Mostra les pestanyes d'altres dispositius»."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Mou les meves pestanyes a mà"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus mai no sincronitza les pestanyes per si mateix. Quan canvies de dispositiu, selecciona «Empènyer una vegada» al dispositiu que deixes i «Tirar cap avall una vegada» al dispositiu al qual canvies."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Mostra les pestanyes d'altres dispositius"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Descarrega les pestanyes que els teus altres dispositius guarden amb \"Fes còpia de seguretat de les pestanyes d'aquest navegador\" en una carpeta de marcadors, una carpeta per a cada dispositiu, sense modificar-les."
+  },
+  "LabelDeviceName": {
+    "message": "Nom del dispositiu"
+  },
+  "DescriptionDeviceName": {
+    "message": "El nom de la carpeta al servidor que conté les pestanyes d'aquest navegador."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Pestanyes d'altres dispositius"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Aquesta carpeta no està buida. El seu contingut serà substituït pel que hi hagi al servidor."
+  },
+  "LabelNewFolder": {
+    "message": "Nova carpeta"
+  },
+  "LabelNewFolderName": {
+    "message": "Nom de la carpeta"
+  },
+  "DescriptionNewFolder": {
+    "message": "La nova carpeta es crea dins de la carpeta seleccionada."
+  },
+  "DescriptionNewFolderError": {
+    "message": "No s'ha pogut crear una carpeta aquí. Seleccioneu una carpeta diferent."
+  },
+  "LabelEncrypt": {
+    "message": "Xifra els meus marcadors"
+  },
+  "DescriptionEncrypt": {
+    "message": "Xifra els teus marcadors amb una frase de contrasenya abans de pujar-los, de manera que només els teus dispositius puguin llegir-los."
+  },
+  "LabelQuickSummary": {
+    "message": "Preparat per crear el teu perfil"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Pots canviar tot això més tard a la configuració del perfil, o ara mateix amb \"Personalitza\"."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Mètode de sincronització"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Compte"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Sincronitzacions"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Només quan l'encens"
+  },
+  "LabelCustomize": {
+    "message": "Personalitza"
+  },
+  "LabelCreate": {
+    "message": "Crea"
+  },
+  "LabelYes": {
+    "message": "Sí"
+  },
+  "LabelNo": {
+    "message": "No"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Marcadors"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Fitxes"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Còpia de seguretat de Tabs ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Pestanyes"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Fitxes d'altres dispositius"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Quin carpeta de marcadors vols sincronitzar?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Com es diu aquest dispositiu?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Vols xifrar els teus marcadors?"
+  },
+  "LabelFileFolder": {
+    "message": " carpeta al fitxer de marcadors"
+  },
+  "DescriptionFileFolder": {
+    "message": "Només sincronitza aquesta carpeta del fitxer de marcadors, per exemple /Device tabs/Laptop, i deixa la resta del fitxer intacte. Les carpetes que encara no existeixen es creen. Deixa-la buida per sincronitzar tot el fitxer."
+  }
+}
