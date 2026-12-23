@@ -176,6 +176,15 @@
   "Error062": {
     "message": "E062: The bookmarks file on the server is not encrypted anymore, although this profile has synced it encrypted before. Somebody without your passphrase may have replaced it. If you removed the encryption on purpose, remove the passphrase from this profile too."
   },
+  "Error063": {
+    "message": "E063: This backup can't be read with the passphrase of this profile. It may have been written before the passphrase was changed."
+  },
+  "Error064": {
+    "message": "E064: This backup doesn't contain the folder `{0}` that this profile syncs."
+  },
+  "Error065": {
+    "message": "E065: This backup is not encrypted, although this profile has synced its bookmarks file encrypted. Somebody without your passphrase may have placed it there, so floccus won't restore it."
+  },
   "Error061": {
     "message": "E061: The S3 bucket `{0}` does not exist. Please check the bucket name, the endpoint URL and the region."
   },
@@ -1275,5 +1284,44 @@
   },
   "DescriptionFileFolder": {
     "message": "Only sync this folder of the bookmarks file, e.g. /Device tabs/Laptop, and leave the rest of the file alone. Folders that don't exist yet are created. Leave empty to sync the whole file."
+  },
+  "LabelBackups": {
+    "message": "Backups"
+  },
+  "DescriptionBackups": {
+    "message": "Before a sync overwrites the bookmarks file, keep a copy of it next to the file on the server, at most once a day. Floccus keeps one backup for each of the last 7 days, 4 weeks and 12 months. Encrypted files stay encrypted."
+  },
+  "LabelBackupsenabled": {
+    "message": "Back up the bookmarks file"
+  },
+  "LabelBackupfailed": {
+    "message": "The last backup failed: {0}"
+  },
+  "LabelShowbackups": {
+    "message": "Show backups"
+  },
+  "DescriptionNobackups": {
+    "message": "There are no backups of this bookmarks file yet."
+  },
+  "LabelRestorebackup": {
+    "message": "Restore"
+  },
+  "LabelRestorebackupconfirm": {
+    "message": "Restore this backup?"
+  },
+  "DescriptionRestorebackup": {
+    "message": "The bookmarks file on the server and the bookmarks of this profile on this device are replaced with the backup from {0}. Changes on this device that have not been synced yet are lost. The current bookmarks file is backed up first, so you can undo this by restoring that backup."
+  },
+  "DescriptionRestorebackupfolder": {
+    "message": "Only the folder {0}, which this profile syncs, is restored. The rest of the bookmarks file stays as it is."
+  },
+  "DescriptionRestorebackupotherdevices": {
+    "message": "Your other devices take the restored bookmarks with their next sync. If that removes many of their bookmarks, their failsafe stops the sync and asks you to confirm it there."
+  },
+  "LabelRestorebackupdone": {
+    "message": "The backup from {0} was restored."
+  },
+  "LabelRestorebackupfailed": {
+    "message": "The backup could not be restored: {0}"
   }
 }

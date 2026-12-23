@@ -65,6 +65,8 @@ dependencies {
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
+    // WebDavHttpPlugin: HttpURLConnection (CapacitorHttp) can't send PROPFIND or MKCOL
+    implementation "com.squareup.okhttp3:okhttp:4.12.0"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
 }
 

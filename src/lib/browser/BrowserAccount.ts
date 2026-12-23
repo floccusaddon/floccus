@@ -7,7 +7,7 @@ import {
   CreateBookmarkError,
   FloccusError, GitPushError,
   HttpError,
-  InconsistentBookmarksExistenceError, InvalidUrlError, S3BucketNotFoundError, LocalFolderNotFoundError, LockFileError,
+  InconsistentBookmarksExistenceError, InvalidUrlError, S3BucketNotFoundError, BackupFolderMissingError, LocalFolderNotFoundError, LockFileError,
   MissingItemOrderError,
   ParseResponseError, ServersideAdditionFailsafeError, ServersideDeletionFailsafeError, UnexpectedFolderPathError,
   UnexpectedServerFolder,
@@ -113,6 +113,9 @@ export default class BrowserAccount extends Account {
     }
     if (er instanceof InconsistentBookmarksExistenceError) {
       return i18n.getMessage('Error' + String(er.code).padStart(3, '0'), [er.folder, er.bookmark])
+    }
+    if (er instanceof BackupFolderMissingError) {
+      return i18n.getMessage('Error' + String(er.code).padStart(3, '0'), [er.folder])
     }
     if (er instanceof S3BucketNotFoundError) {
       return i18n.getMessage('Error' + String(er.code).padStart(3, '0'), [er.bucket])

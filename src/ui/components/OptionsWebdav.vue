@@ -66,6 +66,10 @@
         <OptionFileType
           :value="bookmark_file_type"
           @input="$emit('update:bookmark_file_type', $event)" />
+        <OptionBackups
+          :value="backups"
+          :folder="bookmark_file_folder"
+          @input="$emit('update:backups', $event)" />
       </v-card-text>
     </v-card>
 
@@ -199,6 +203,7 @@ import OptionDownloadLogs from './OptionDownloadLogs'
 import OptionAllowNetwork from './native/OptionAllowNetwork'
 import OptionFileType from './OptionFileType'
 import OptionExportBookmarks from './OptionExportBookmarks.vue'
+import OptionBackups from './OptionBackups.vue'
 import OptionPassphrase from './OptionPassphrase.vue'
 import OptionAutoSync from './OptionAutoSync.vue'
 import OptionSyncIntervalEnabled from './OptionSyncIntervalEnabled.vue'
@@ -227,6 +232,7 @@ export default {
     OptionNestedSync,
     OptionFileType,
     OptionPassphrase,
+    OptionBackups,
   },
   props: [
     'url',
@@ -241,6 +247,7 @@ export default {
     'strategy',
     'bookmark_file',
     'bookmark_file_folder',
+    'backups',
     'nestedSync',
     'ignorePinnedTabs',
     'failsafe',

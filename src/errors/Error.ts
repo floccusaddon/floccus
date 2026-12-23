@@ -574,6 +574,32 @@ export class S3BucketNotFoundError extends FloccusError {
   }
 }
 
+export class BackupDecryptionError extends FloccusError {
+  public readonly code = 63
+  constructor() {
+    super('E063: This backup can\'t be read with the passphrase of this profile. It may have been written before the passphrase was changed.')
+    Object.setPrototypeOf(this, BackupDecryptionError.prototype)
+  }
+}
+
+export class BackupFolderMissingError extends FloccusError {
+  public readonly code = 64
+  public folder: string
+  constructor(folder: string) {
+    super(`E064: This backup doesn't contain the folder "${folder}" that this profile syncs.`)
+    this.folder = folder
+    Object.setPrototypeOf(this, BackupFolderMissingError.prototype)
+  }
+}
+
+export class UnencryptedBackupError extends FloccusError {
+  public readonly code = 65
+  constructor() {
+    super('E065: This backup is not encrypted, although this profile has synced its bookmarks file encrypted. Somebody without your passphrase may have placed it there, so floccus won\'t restore it.')
+    Object.setPrototypeOf(this, UnencryptedBackupError.prototype)
+  }
+}
+
 /**
  * Not a failure: thrown by a resource's create for an item it can't hold (e.g.
  * a tab with a URL Firefox refuses to open). The sync leaves the item out --

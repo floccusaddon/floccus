@@ -13,6 +13,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Plugins of the app itself have to be registered before the bridge starts
+        registerPlugin(WebDavHttpPlugin.class);
         super.onCreate(savedInstanceState);
 
         // Our bundle needs a WebView that can at least parse ES2020 (see

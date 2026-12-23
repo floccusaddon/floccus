@@ -356,6 +356,18 @@ export const actionsDefinition = {
     const controller = await Controller.getSingleton()
     await controller.syncAccount(accountId, 'slave')
   },
+  /**
+   * The backups of a profile's bookmarks file, returned to the component
+   * rather than committed: { backups } or { error }
+   */
+  async [actions.LIST_BACKUPS]({ commit, dispatch, state }, accountId) {
+    const controller = await Controller.getSingleton()
+    return controller.listBackups(accountId)
+  },
+  async [actions.RESTORE_BACKUP]({ commit, dispatch, state }, { accountId, backupId }) {
+    const controller = await Controller.getSingleton()
+    await controller.restoreBackup(accountId, backupId)
+  },
   async [actions.TRIGGER_SYNC_UP]({ commit, dispatch, state }, accountId) {
     const controller = await Controller.getSingleton()
     await controller.syncAccount(accountId, 'overwrite')

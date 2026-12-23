@@ -20,6 +20,7 @@ import {
 import { CapacitorHttp as Http } from '@capacitor/core'
 import { Folder, TItemLocation } from '../Tree'
 import { EMPTY_PAYLOAD_HASH, s3UriEncode, sha256Hex, signS3Request } from '../S3Signer'
+import { BackupResource, IBackupInfo, IBackupStore, parseBackupName } from '../FileBackups'
 
 declare const IS_BROWSER: boolean
 
@@ -54,7 +55,7 @@ interface IConditions {
  * implement conditional writes answers 501 and is then written to without
  * conditions, leaving the lock object as the only safeguard.
  */
-export default class S3Adapter extends CachingAdapter {
+export default class S3Adapter extends CachingAdapter implements BackupResource {
   private lockingInterval: any
   private lockingPromise: Promise<any>
   private locked: boolean
@@ -145,6 +146,94 @@ export default class S3Adapter extends CachingAdapter {
     return this.getBookmarkKey() + '.lock'
   }
 
+  /** The prefix of the backups of the file: `<key>.backups/` */
+  getBackupPrefix(): string {
+    return this.getBookmarkKey() + '.backups/'
+  }
+
+  listBackups(): Promise<IBackupInfo[]> {
+    return this.listBackupsFromStore()
+  }
+
+  restoreBackup(id: string): Promise<void> {
+    return this.restoreBackupFromStore(id)
+  }
+
+  protected getBackupStore(): IBackupStore {
+    const prefix = this.getBackupPrefix()
+    const fileName = this.getBackupFileName()
+    return {
+      list: async() => {
+        const backups: IBackupInfo[] = []
+        let continuationToken: string | null = null
+        do {
+          const query = 'list-type=2&prefix=' + s3UriEncode(prefix) +
+            (continuationToken ? '&continuation-token=' + s3UriEncode(continuationToken) : '')
+          const res = await this.request('GET', undefined, { query })
+          this.checkResponse(res, 'GET')
+          if (res.status !== 200) {
+            throw new HttpError(res.status, 'GET')
+          }
+          for (const { key, size } of S3Adapter.parseListObjects(res.data)) {
+            const name = key.substring(prefix.length)
+            const date = name.includes('/') ? null : parseBackupName(fileName, name)
+            if (date !== null) {
+              backups.push({ id: key, name, date, size })
+            }
+          }
+          continuationToken = /<IsTruncated>\s*true\s*<\/IsTruncated>/i.test(res.data)
+            ? S3Adapter.xmlText(res.data, 'NextContinuationToken')
+            : null
+        } while (continuationToken)
+        return backups
+      },
+      put: async(name, content) => {
+        // The name is new (runBackup made sure), so no condition is needed
+        await this.putObject(prefix + name, 'application/octet-stream', content)
+      },
+      get: async(id) => {
+        const res = await this.request('GET', id)
+        this.checkResponse(res, 'GET')
+        if (res.status !== 200) {
+          throw new HttpError(res.status, 'GET')
+        }
+        return res.data
+      },
+      remove: async(id) => {
+        const res = await this.request('DELETE', id)
+        this.checkResponse(res, 'DELETE')
+        if (res.status !== 404 && (res.status < 200 || res.status >= 300)) {
+          throw new HttpError(res.status, 'DELETE')
+        }
+      },
+    }
+  }
+
+  static unescapeXml(text: string): string {
+    return text
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+      .replace(/&#(\d+);/g, (match, code) => String.fromCharCode(parseInt(code)))
+      .replace(/&amp;/g, '&')
+  }
+
+  static xmlText(xml: string, tag: string): string | null {
+    const match = xml.match(new RegExp('<' + tag + '>([^<]*)</' + tag + '>'))
+    return match ? S3Adapter.unescapeXml(match[1]) : null
+  }
+
+  /** The objects of a ListObjectsV2 response */
+  static parseListObjects(xml: string): { key: string, size: number | null }[] {
+    const objects = []
+    const contents = String(xml || '').match(/<Contents>[\s\S]*?<\/Contents>/g) || []
+    for (const entry of contents) {
+      const key = S3Adapter.xmlText(entry, 'Key')
+      if (key === null) continue
+      const size = S3Adapter.xmlText(entry, 'Size')
+      objects.push({ key, size: size !== null ? parseInt(size) : null })
+    }
+    return objects
+  }
+
   /**
    * The URL of an object, or of the bucket itself if no key is given. The path
    * is encoded the way SigV4 needs it, so it is used verbatim for the request.
@@ -162,12 +251,14 @@ export default class S3Adapter extends CachingAdapter {
       (encodedKey !== null ? encodedKey : '')
   }
 
-  async request(method: string, key: string | undefined, { body, contentType, conditions }: {
+  async request(method: string, key: string | undefined, { body, contentType, conditions, query }: {
     body?: string,
     contentType?: string,
     conditions?: IConditions,
+    /** A query string without the `?`, its values encoded with s3UriEncode */
+    query?: string,
   } = {}): Promise<IS3Response> {
-    const url = this.getUrl(key)
+    const url = this.getUrl(key) + (query ? '?' + query : '')
     const headers: Record<string, string> = {}
     if (contentType) {
       headers['Content-Type'] = contentType
@@ -423,6 +514,7 @@ export default class S3Adapter extends CachingAdapter {
   }
 
   async pullFromServer(): Promise<IS3Response> {
+    this.onFileRead(null)
     const res = await this.request('GET', this.getBookmarkKey())
     this.checkResponse(res, 'GET')
 
@@ -437,6 +529,7 @@ export default class S3Adapter extends CachingAdapter {
 
     this.remoteEtag = S3Adapter.toStrongEtag(res.headers['etag'])
     let xmlDocText = res.data
+    this.onFileRead(xmlDocText)
 
     if (this.server.passphrase) {
       xmlDocText = await this.decryptFile(xmlDocText, null, (text) => text.includes('<?xml version="1.0" encoding="UTF-8"?>') || text.includes('<!DOCTYPE NETSCAPE-Bookmark-file-1>'))
@@ -569,6 +662,7 @@ export default class S3Adapter extends CachingAdapter {
           const ciphertext = await Crypto.encryptAES(this.server.passphrase, content, salt)
           content = JSON.stringify({ciphertext, salt})
         }
+        await this.backUpBeforeWrite()
         const res = await this.putObject(
           this.getBookmarkKey(),
           this.server.bookmark_file_type === 'xbel' ? 'application/xml' : 'text/html',

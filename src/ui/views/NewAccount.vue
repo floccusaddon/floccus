@@ -1510,6 +1510,12 @@ export default {
           bookmark_file_type: this.bookmark_file_type,
           bookmark_file_folder: this.bookmark_file_folder,
         }),
+        // Backups of the file (FileBackups) -- not Git, which has its history.
+        // Existing profiles default to off, see IAccountData#backups
+        ...((this.adapter === 'webdav' ||
+          this.adapter === 's3' ||
+          this.adapter === 'google-drive' ||
+          this.adapter === 'dropbox') && { backups: true }),
         ...(this.adapter === 'google-drive' && {
           refreshToken: this.refreshToken,
         }),

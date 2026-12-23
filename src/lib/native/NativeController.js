@@ -144,7 +144,28 @@ export default class NativeController {
     await account.cancelSync()
   }
 
-  async syncAccount(accountId, strategy, forceSync = false) {
+  /**
+   * The backups of a profile's bookmarks file. Answers rather than throws,
+   * since the options page only hears back from a message that resolves.
+   */
+  async listBackups(accountId) {
+    try {
+      const account = await Account.get(accountId)
+      return { backups: await account.listBackups() }
+    } catch (e) {
+      console.error(e)
+      return { error: await Account.stringifyError(e) }
+    }
+  }
+
+  async restoreBackup(accountId, backupId) {
+    await this.syncAccount(accountId, 'slave', false, { restoreBackup: backupId })
+  }
+
+  /**
+   * @param {object} [options] - see Account#sync
+   */
+  async syncAccount(accountId, strategy, forceSync = false, options = {}) {
     if (!this.enabled) {
       return
     }
@@ -171,7 +192,7 @@ export default class NativeController {
     }
     await ScreenWakeLock.acquire()
     try {
-      await account.sync(strategy, forceSync)
+      await account.sync(strategy, forceSync, options)
     } catch (error) {
       console.error(error)
     } finally {

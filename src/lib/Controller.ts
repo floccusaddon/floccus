@@ -1,4 +1,4 @@
-import IController from './interfaces/Controller'
+import IController, { IListBackupsResult } from './interfaces/Controller'
 
 declare const IS_BROWSER: boolean
 
@@ -136,6 +136,33 @@ export default class Controller implements IController {
       worker.postMessage(message)
       console.log('Sending message to service worker: ', message)
     })
+  }
+
+  /** Send a message to the background and wait for its answer */
+  private async ask(type: string, params: any[]): Promise<any> {
+    console.log('Waiting for service worker readiness')
+    const worker = await this.getWorker()
+    return new Promise((resolve) => {
+      const eventListener = (data) => {
+        if (data.type === type + 'Response') {
+          resolve(data.params[0])
+          console.log('Message response received', data)
+          removeEventListener()
+        }
+      }
+      const removeEventListener = worker.addEventListener(eventListener)
+      const message = { type, params }
+      worker.postMessage(message)
+      console.log('Sending message to service worker: ', message)
+    })
+  }
+
+  async listBackups(accountId): Promise<IListBackupsResult> {
+    return this.ask('listBackups', [accountId])
+  }
+
+  async restoreBackup(accountId, backupId): Promise<void> {
+    await this.ask('restoreBackup', [accountId, backupId])
   }
 
   async unlock(key): Promise<void> {

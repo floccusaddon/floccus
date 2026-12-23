@@ -1,3 +1,10 @@
+import { IBackupInfo } from '../FileBackups'
+
+export interface IListBackupsResult {
+  backups?: IBackupInfo[]
+  error?: string
+}
+
 export default interface IController {
   setEnabled(enabled:boolean): void;
   unlock(key):Promise<void>;
@@ -5,6 +12,10 @@ export default interface IController {
   scheduleAll():Promise<void>;
   cancelSync(accountId, keepEnabled):Promise<void>;
   syncAccount(accountId, strategy, forceSync):Promise<void>;
+  /** The backups of a profile's bookmarks file, or why they couldn't be listed */
+  listBackups(accountId):Promise<IListBackupsResult>;
+  /** Restore a backup: a server-to-local sync; a failure ends up in the profile's error */
+  restoreBackup(accountId, backupId):Promise<void>;
   onStatusChange(listener):()=>void;
   getUnlocked():Promise<boolean>;
   onLoad():Promise<void>;

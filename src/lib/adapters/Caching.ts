@@ -5,7 +5,11 @@ import Adapter from '../interfaces/Adapter'
 
 import Ordering from '../interfaces/Ordering'
 import {
+  BackupDecryptionError,
+  BackupFolderMissingError,
+  CancelledSyncError,
   DecryptionError,
+  UnencryptedBackupError,
   UnexpectedPlaintextFileError,
   UnknownBookmarkUpdateError,
   UnknownCreateTargetError, UnknownFolderOrderError, UnknownFolderUpdateError,
@@ -16,6 +20,7 @@ import { BulkImportResource, ICapabilities, IHashSettings } from '../interfaces/
 import { isTest } from '../isTest'
 import { applyOrdering, sameOrdering } from '../Ordering'
 import Crypto from '../Crypto'
+import { IBackupInfo, IBackupStatus, IBackupStore, isBookmarksFileText, runBackup } from '../FileBackups'
 
 export default class CachingAdapter implements Adapter, BulkImportResource<TItemLocation> {
   protected highestId: number
@@ -150,7 +155,7 @@ export default class CachingAdapter implements Adapter, BulkImportResource<TItem
    * change
    */
   protected mustWriteFile(): boolean {
-    return this.fileFolderCreated || this.plaintextFileRead
+    return this.fileFolderCreated || this.plaintextFileRead || this.restorePending
   }
 
   /**
@@ -159,9 +164,211 @@ export default class CachingAdapter implements Adapter, BulkImportResource<TItem
   protected onFileWritten(): void {
     this.fileFolderCreated = false
     this.plaintextFileRead = false
+    this.restorePending = false
     if (this.getPassphrase()) {
       this.encryptedFileConfirmed = true
     }
+  }
+
+  /**
+   * The bookmarks file as this run downloaded it (still encrypted, if it is),
+   * for the backup made before it is overwritten; null if there was none
+   */
+  private rawFile: string | null = null
+  /** A backup was attempted in this run already (a run may commit twice) */
+  private backupAttempted = false
+  /** restoreBackup() put a backup in place of the file: write it, backing up the file first */
+  private restorePending = false
+  private backupStatus: IBackupStatus | null = null
+
+  /**
+   * To be called by onSyncStart with the file it downloaded, as it came from
+   * the server, or with null if there is no file: starts the run's backup
+   * bookkeeping afresh.
+   */
+  protected onFileRead(raw: string | null): void {
+    this.rawFile = raw
+    this.backupAttempted = false
+    this.restorePending = false
+    this.backupStatus = null
+  }
+
+  /**
+   * Where this adapter keeps backups of its file; null if it doesn't. Only the
+   * adapters that do define listBackups() & co., since a capability is told by
+   * `'listBackups' in adapter`.
+   */
+  protected getBackupStore(): IBackupStore | null {
+    return null
+  }
+
+  /** The name the backups are named after */
+  protected getBackupFileName(): string {
+    return this.getData().bookmark_file || 'bookmarks.xbel'
+  }
+
+  /**
+   * To be called by onSyncCommit right before it overwrites the file: backs up
+   * the file it read, if a backup is due. A failure doesn't fail the sync --
+   * it is recorded for the profile to show -- unless this run restores a
+   * backup: the restore has to be undoable, so it doesn't write without one.
+   */
+  protected async backUpBeforeWrite(): Promise<void> {
+    if (this.backupAttempted || this.rawFile === null) return
+    const store = this.getBackupStore()
+    const force = this.restorePending
+    if (!store || (!force && !this.getData().backups)) return
+    this.backupAttempted = true
+    try {
+      const result = await runBackup(store, this.getBackupFileName(), this.rawFile, {
+        now: Date.now(),
+        force,
+        lastBackupAt: this.getData().lastBackupAt,
+        log: (message) => Logger.log(message),
+      })
+      this.backupStatus = { lastBackupAt: result.latest, error: null }
+    } catch (e) {
+      if (force || e instanceof CancelledSyncError) {
+        // Not attempted after all: a retry of the commit has to try again
+        this.backupAttempted = false
+        throw e
+      }
+      Logger.log('Backing up the bookmarks file failed', e)
+      this.backupStatus = { error: e }
+    }
+  }
+
+  getBackupStatus(): IBackupStatus | null {
+    return this.backupStatus
+  }
+
+  /** The backups there are, newest first */
+  protected async listBackupsFromStore(): Promise<IBackupInfo[]> {
+    const store = this.getBackupStore()
+    if (!store) return []
+    const backups = await store.list()
+    return backups.sort((a, b) => b.date - a.date)
+  }
+
+  /**
+   * Put a backup in place of the file read by onSyncStart: the whole file, or
+   * for a profile syncing one folder of it only that folder, leaving the rest
+   * of the file as it is now. The next commit writes it.
+   */
+  protected async restoreBackupFromStore(id: string): Promise<void> {
+    const store = this.getBackupStore()
+    if (!store) {
+      throw new Error('This profile keeps no backups')
+    }
+    Logger.log('Restoring backup ' + id)
+    const { tree, highestId } = await this.readBackup(await store.get(id))
+    this.applyRestoredTree(tree, highestId)
+    this.restorePending = true
+  }
+
+  /** Decrypt and parse a backup; the fake file backend overrides this */
+  protected async readBackup(text: string): Promise<{ tree: Folder<TItemLocation>, highestId: number }> {
+    const plaintext = await this.decryptBackup(text)
+    const { parseBookmarksFile } = await import('../serializers/BookmarksFile')
+    return parseBookmarksFile(plaintext)
+  }
+
+  /** The salt of the old encryption format (the bare ciphertext); null where it never existed */
+  protected getLegacySalt(): string | null {
+    return null
+  }
+
+  /**
+   * decryptFile for a backup: the same rules, but it leaves what this run
+   * found out about its own file alone. A plaintext backup is accepted as long
+   * as this profile hasn't seen its file encrypted (the backup is from before
+   * the migration to E2EE then); afterwards it is refused like a plaintext file.
+   */
+  protected async decryptBackup(text: string): Promise<string> {
+    const passphrase = this.getPassphrase()
+    if (!passphrase) {
+      if (!isBookmarksFileText(text)) {
+        throw new BackupDecryptionError()
+      }
+      return text
+    }
+    try {
+      try {
+        const json = JSON.parse(text)
+        return await Crypto.decryptAES(passphrase, json.ciphertext, json.salt)
+      } catch (e) {
+        const legacySalt = this.getLegacySalt()
+        if (legacySalt === null) throw e
+        return await Crypto.decryptAES(passphrase, text, legacySalt)
+      }
+    } catch (e) {
+      if (!isBookmarksFileText(text)) {
+        throw new BackupDecryptionError()
+      }
+      const e2eeFile = this.getData().e2eeFile
+      if (e2eeFile && e2eeFile === this.getFileIdentity()) {
+        throw new UnencryptedBackupError()
+      }
+      return text
+    }
+  }
+
+  private applyRestoredTree(tree: Folder<TItemLocation>, backupHighestId: number): void {
+    // Ids are never handed out twice: other devices' mappings may know any of them
+    this.highestId = Math.max(this.highestId, backupHighestId)
+    const segments = this.getFileFolderSegments()
+    if (!segments.length) {
+      this.loadFileTree(tree)
+      return
+    }
+    let backupFolder = tree
+    for (const title of segments) {
+      backupFolder = backupFolder.children.find(
+        (item) => item instanceof Folder && item.title === title
+      ) as Folder<TItemLocation> | undefined
+      if (!backupFolder) {
+        throw new BackupFolderMissingError(this.getFileFolderPath())
+      }
+    }
+    // The ids the rest of the file uses now: an item of the backup may have
+    // been moved out of this folder since, and must not be there twice
+    const syncedFolderId = String(this.bookmarksCache.id)
+    const taken = new Set<string>()
+    const collect = (folder: Folder<TItemLocation>) => {
+      taken.add(String(folder.id))
+      for (const child of folder.children) {
+        if (child instanceof Folder) {
+          if (String(child.id) === syncedFolderId) {
+            taken.add(syncedFolderId)
+          } else {
+            collect(child)
+          }
+        } else {
+          taken.add(String(child.id))
+        }
+      }
+    }
+    collect(this.fileTree)
+    const adopt = (folder: Folder<TItemLocation>) => {
+      for (const child of folder.children) {
+        if (taken.has(String(child.id))) {
+          child.id = ++this.highestId
+        }
+        child.parentId = folder.id
+        if (child instanceof Folder) {
+          adopt(child)
+        }
+      }
+    }
+    const restored = new Folder({
+      id: this.bookmarksCache.id,
+      title: this.bookmarksCache.title,
+      children: backupFolder.children,
+      location: this.location,
+    })
+    adopt(restored)
+    restored.createIndex()
+    this.bookmarksCache = restored
   }
 
   // The two describe the file as this run found it. The adapter outlives a

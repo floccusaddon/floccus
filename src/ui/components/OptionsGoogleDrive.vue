@@ -57,6 +57,10 @@
         <OptionPassphrase
           :value="password"
           @input="$emit('update:password', $event)" />
+        <OptionBackups
+          :value="backups"
+          :folder="bookmark_file_folder"
+          @input="$emit('update:backups', $event)" />
       </v-card-text>
     </v-card>
 
@@ -179,6 +183,7 @@ import OptionNestedSync from './OptionNestedSync'
 import OptionFailsafe from './OptionFailsafe'
 import OptionDownloadLogs from './OptionDownloadLogs'
 import OptionAllowNetwork from './native/OptionAllowNetwork'
+import OptionBackups from './OptionBackups.vue'
 import OptionPassphrase from './OptionPassphrase'
 import OptionExportBookmarks from './OptionExportBookmarks.vue'
 import OptionAutoSync from './OptionAutoSync.vue'
@@ -196,6 +201,7 @@ export default {
     OptionAutoSync,
     OptionExportBookmarks,
     OptionPassphrase,
+    OptionBackups,
     OptionAllowNetwork,
     OptionDownloadLogs,
     OptionFailsafe,
@@ -216,6 +222,7 @@ export default {
     'strategy',
     'bookmark_file',
     'bookmark_file_folder',
+    'backups',
     'nestedSync',
     'ignorePinnedTabs',
     'failsafe',
