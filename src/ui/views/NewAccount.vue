@@ -832,6 +832,7 @@
             <OptionSyncFolder
               v-if="isBrowser"
               v-model="localRoot"
+              :warn-if-browser-synced="true"
               :ignore-pinned-tabs.sync="ignorePinnedTabs" />
           </v-form>
 
@@ -918,6 +919,7 @@
               v-if="needsLocalFolder"
               v-model="localRoot"
               :allow-tabs="false"
+              :warn-if-browser-synced="true"
               :warn-if-not-empty="useCase === 'tabsViewer'"
               :new-folder-title="useCase === 'tabsViewer' ? t('LabelTabsViewerFolder') : ''" />
             <template v-if="canEncrypt">

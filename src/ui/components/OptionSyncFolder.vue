@@ -40,6 +40,14 @@
         class="mb-6">
         {{ t('DescriptionLocalfolderNotEmpty') }}
       </v-alert>
+      <v-alert
+        v-if="warnIfBrowserSynced && syncedByBrowser"
+        type="warning"
+        dense
+        text
+        class="mb-6">
+        {{ t('DescriptionLocalfolderBrowserSync') }}
+      </v-alert>
     </div>
     <div v-else>
       <div
@@ -87,6 +95,14 @@
           class="caption ms-8 mb-6">
           {{ t('DescriptionLocalfolder') }}
         </div>
+        <v-alert
+          v-if="warnIfBrowserSynced && syncedByBrowser && mode === 'folder'"
+          type="warning"
+          dense
+          text
+          class="ms-8 mb-6">
+          {{ t('DescriptionLocalfolderBrowserSync') }}
+        </v-alert>
         <v-radio
           :label="t('LabelSyncTabs')"
           value="tabs" />
@@ -211,6 +227,8 @@ export default {
     allowTabs: { type: Boolean, default: true },
     // for profiles that replace the folder's contents (e.g. "Pull")
     warnIfNotEmpty: { type: Boolean, default: false },
+    // warn when the browser's own bookmark sync covers the chosen folder too
+    warnIfBrowserSynced: { type: Boolean, default: false },
     newFolderTitle: { type: String, default: '' },
   },
   data() {
@@ -222,6 +240,7 @@ export default {
       folders: [],
       bookmarksUnavailable: false,
       folderNotEmpty: false,
+      syncedByBrowser: false,
       openFolders: [],
       creatingFolder: false,
       newFolderName: this.newFolderTitle,
@@ -260,8 +279,12 @@ export default {
         if (this.warnIfNotEmpty) {
           this.folderNotEmpty = await this.hasChildren(this.value)
         }
+        if (this.warnIfBrowserSynced) {
+          this.syncedByBrowser = await BrowserTree.isSyncedByBrowser(this.value)
+        }
       } else {
         this.path = this.t('LabelSelectfolder')
+        this.syncedByBrowser = false
       }
     },
     /**

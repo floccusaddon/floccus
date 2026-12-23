@@ -1195,6 +1195,9 @@
   "DescriptionLocalfolderNotEmpty": {
     "message": "This folder is not empty. Its contents will be replaced by what is on the server."
   },
+  "DescriptionLocalfolderBrowserSync": {
+    "message": "Your browser's own bookmark sync also syncs this folder. Syncing it with floccus as well can create duplicates or bring back bookmarks you deleted. Choose a folder that is only stored on this device, or turn off bookmark sync in your browser's settings."
+  },
   "LabelNewFolder": {
     "message": "New folder"
   },
