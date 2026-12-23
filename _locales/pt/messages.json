@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: O ficheiro de marcadores no servidor foi alterado por outro dispositivo durante esta sincronização. O Floccus irá sincronizar novamente para incluir essas alterações."
   },
+  "Error062": {
+    "message": "E062: O ficheiro de marcadores no servidor já não está encriptado, embora este perfil o tenha sincronizado encriptado anteriormente. É possível que alguém sem a sua frase-passe o tenha substituído. Se tiver removido a encriptação de forma intencional, remova também a frase-passe deste perfil."
+  },
   "Error061": {
     "message": "E061: O bucket S3 `{0}` não existe. Verifique o nome do bucket, o URL do ponto de extremidade e a região."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Os marcadores nesta pasta de marcadores serão armazenados como ligações no servidor e as ligações no servidor serão armazenadas como marcadores nesta pasta de marcadores neste browser."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Este navegador não permite que as extensões tenham acesso aos seus favoritos, pelo que o floccus não consegue sincronizar uma pasta de favoritos neste dispositivo. Em vez disso, pode sincronizar os separadores do seu navegador ou utilizar a aplicação floccus para Android ou iOS para sincronizar os seus favoritos neste dispositivo."
   },
   "LabelRootfolder": {
     "message": "Raiz"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Eliminar este perfil (isto não removerá os seus favoritos)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Elimine este perfil juntamente com os seus favoritos. Os favoritos serão eliminados deste dispositivo, ficando apenas uma cópia no seu servidor. Se pretender mantê-los, utilize primeiro a opção «Exportar favoritos» acima."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Quer mesmo eliminar este perfil? Os seus favoritos não serão eliminados."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Quer mesmo eliminar este perfil? Todos os favoritos deste perfil serão eliminados deste dispositivo. Apenas ficará uma cópia no seu servidor, caso exista."
   },
   "LabelSyncfromscratch": {
     "message": "Desencadear sincronização incial"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Fazer um donativo regular ou único através do Ko-fi para apoiar o projeto"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Faça um donativo único através do Wero para apoiar o projeto"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Pode digitalizar este código QR com a sua aplicação Wero para fazer um donativo."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Em alternativa, procura « {0} » na aplicação Wero para encontrares o meu perfil e fazeres um donativo por esta via.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Transferência bancária"
+  },
+  "DescriptionBankwire": {
+    "message": "Faça uma doação pontual ou regular por transferência bancária para apoiar o projeto"
+  },
+  "LabelAccountholder": {
+    "message": "Titular da conta"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Este tipo de perfil antigo está obsoleto e será removido em breve. Mude para o novo método de sincronização nextcloud. O desempenho e a precisão melhorados esperam por si."
   },
@@ -520,7 +557,7 @@
     "message": "Perfis aninhados"
   },
   "DescriptionNestedSync": {
-    "message": "Pode aninhar perfis de modo a que uma pasta principal pertença ao perfil A e uma subpasta ao perfil A e B. Pretende permitir que outros perfis sincronizem também a pasta deste perfil?"
+    "message": "A pasta deste perfil pode estar dentro de uma pasta que outro perfil sincroniza. Por predefinição, esse outro perfil ignora esta pasta, pelo que o seu conteúdo só é sincronizado por este perfil. Se o permitir, a pasta será sincronizada por ambos os perfis."
   },
   "LabelNestedSyncNo": {
     "message": "Não, ignorar a pasta deste perfil noutros perfis"
@@ -538,7 +575,7 @@
     "message": "Importar perfis"
   },
   "DescriptionExport": {
-    "message": "Selecione abaixo os perfis que pretende exportar para um ficheiro, para que possa recriar facilmente os mesmos perfis num dispositivo ou navegador diferente."
+    "message": "Selecione abaixo os perfis que pretende exportar para um ficheiro, para que possa recriar facilmente os mesmos perfis noutro dispositivo ou navegador. O ficheiro contém apenas as definições dos perfis, não os seus favoritos."
   },
   "DescriptionImport": {
     "message": "Importe um ficheiro com perfis exportados aqui para recriar perfis exportados num dispositivo ou navegador diferente. Certifique-se de que define novamente as pastas de sincronização corretas após a importação."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "As ligações armazenadas no servidor serão abertas como separadores do navegador no seu navegador e os separadores existentes abertos no navegador são armazenados como ligações no seu servidor. Tenha em atenção que, dependendo do número de ligações armazenadas no servidor, uma vez que serão todas abertas como separadores na próxima execução de sincronização, isto pode sobrecarregar o seu browser."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Ignorar separadores fixados"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Os separadores fixados não são carregados para o servidor, nem fechados ou movidos durante uma sincronização. Ao ativar esta opção num perfil que já tenha sincronizado separadores fixados, estes são removidos do servidor, o que fecha as respetivas cópias nos seus outros dispositivos."
   },
   "LabelTabs": {
     "message": "Separadores"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Impossível mover uma pasta para dentro de si"
   },
+  "ErrorInvalidurl": {
+    "message": "URL inválida"
+  },
   "ErrorNofolderselected": {
     "message": "Nenhuma pasta seleccionada"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Estas pessoas ajudaram a realizar floccus"
+  },
+  "LabelTranslators": {
+    "message": "Tradutores"
+  },
+  "DescriptionTranslators": {
+    "message": "Estas pessoas traduziram «floccus» para a sua língua no Transifex"
   },
   "LabelSortcustom": {
     "message": "Personalizado"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "Chave API"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "A chave da API necessita dos seguintes âmbitos: Favoritos: Leitura/escrita; Listas: Leitura/escrita. Todos os restantes podem ser definidos como «Nenhum»."
+  },
   "LabelKarakeepurl":  {
     "message": "O URL do seu servidor Karakeep"
   },
@@ -1070,5 +1125,155 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} precisa de uma sincronização"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Os favoritos não foram incluídos na última sincronização, porque os respetivos URLs não são suportados por este método de sincronização. Os registos de depuração listam-nos na secção «Ignorando… favoritos locais que o servidor não aceita». Descarregue o registo não censurado para ver os respetivos URLs."
+  },
+  "LabelNewProfile": {
+    "message": "Criar um novo perfil"
+  },
+  "LabelQuickSetup": {
+    "message": "Configuração rápida"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Diga ao Floccus o que pretende fazer e onde quer guardar os seus favoritos. O Floccus escolhe definições adequadas para tudo o resto; pode revê-las antes de o perfil ser criado."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Configuração avançada"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Escolha entre todos os métodos de sincronização e configure você mesmo todas as opções."
+  },
+  "LabelSetupImport": {
+    "message": "Já utilizo o Floccus noutro dispositivo"
+  },
+  "DescriptionSetupImport": {
+    "message": "Exporte os seus perfis para o seu outro dispositivo e importe-os para aqui, para que ambos utilizem as mesmas definições. Só terá de voltar a selecionar a pasta local e, no caso do Google Drive e do Dropbox, iniciar sessão novamente."
+  },
+  "LabelQuickUseCase": {
+    "message": "O que queres fazer?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Sincronizar os meus favoritos"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Mantém uma pasta de favoritos idêntica em todos os teus navegadores e dispositivos."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Sincronizar os meus separadores entre dispositivos"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Todos os seus navegadores partilham um único conjunto de separadores abertos: ao abrir ou fechar um separador num dispositivo, este é aberto ou fechado nos restantes. Funciona melhor se utilizar um dispositivo de cada vez."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Fazer cópia de segurança dos separadores deste navegador"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Carregue regularmente os separadores abertos deste navegador para uma pasta própria no servidor. Cada dispositivo que configurar desta forma mantém a sua própria pasta, e pode visualizá-las todas através da opção «Mostrar separadores de outros dispositivos»."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Mover as minhas abas manualmente"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "O Floccus nunca sincroniza as tuas abas automaticamente. Quando mudares de dispositivo, seleciona «Empurrar para cima uma vez» no dispositivo que estás a deixar e «Puxar para baixo uma vez» no dispositivo para o qual estás a mudar."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Mostrar separadores de outros dispositivos"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Descarregue os separadores que os seus outros dispositivos guardam através da opção «Fazer cópia de segurança dos separadores deste navegador» para uma pasta de favoritos, uma pasta por dispositivo, sem os alterar."
+  },
+  "LabelDeviceName": {
+    "message": "Nome do dispositivo"
+  },
+  "DescriptionDeviceName": {
+    "message": "O nome da pasta no servidor que contém os separadores deste navegador."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Separadores de outros dispositivos"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Esta pasta não está vazia. O seu conteúdo será substituído pelo que se encontra no servidor."
+  },
+  "DescriptionLocalfolderBrowserSync": {
+    "message": "A própria funcionalidade de sincronização de marcadores do seu navegador também sincroniza esta pasta. Se a sincronizar também com o floccus, poderá criar duplicados ou recuperar marcadores que tenha eliminado. Escolha uma pasta que esteja armazenada apenas neste dispositivo ou desative a sincronização de marcadores nas definições do seu navegador."
+  },
+  "LabelNewFolder": {
+    "message": "Nova pasta"
+  },
+  "LabelNewFolderName": {
+    "message": "Nome da pasta"
+  },
+  "DescriptionNewFolder": {
+    "message": "A nova pasta é criada dentro da pasta selecionada."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Não foi possível criar uma pasta aqui. Selecione uma pasta diferente."
+  },
+  "LabelEncrypt": {
+    "message": "Encriptar os meus favoritos"
+  },
+  "DescriptionEncrypt": {
+    "message": "Encripte os seus favoritos com uma frase-passe antes de os enviar, para que apenas os seus dispositivos os possam ler."
+  },
+  "LabelQuickSummary": {
+    "message": "Pronto para criar o teu perfil"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Podes alterar tudo isto mais tarde nas definições do perfil ou já agora, através da opção «Personalizar»."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Método de sincronização"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Conta"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Sincronizações"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Só quando o ligares"
+  },
+  "LabelCustomize": {
+    "message": "Personalizar"
+  },
+  "LabelCreate": {
+    "message": "Criar"
+  },
+  "LabelYes": {
+    "message": "Sim"
+  },
+  "LabelNo": {
+    "message": "Não"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Marcadores"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Separadores"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Cópia de segurança das pastas ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Separadores"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Separadores de outros dispositivos"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Que pasta de marcadores pretende sincronizar?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Como se chama este aparelho?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Quer encriptar os seus favoritos?"
+  },
+  "LabelFileFolder": {
+    "message": "Pasta no ficheiro de favoritos"
+  },
+  "DescriptionFileFolder": {
+    "message": "Sincronize apenas esta pasta do ficheiro de marcadores, por exemplo, /Device tabs/Laptop, e não altere o resto do ficheiro. As pastas que ainda não existirem serão criadas. Deixe em branco para sincronizar o ficheiro na íntegra."
   }
 }
