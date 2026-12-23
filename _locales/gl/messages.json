@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: O ficheiro de marcadores no servidor foi modificado por outro dispositivo durante esta sincronización. Floccus sincronizarase de novo para incluír eses cambios."
   },
+  "Error062": {
+    "message": "E062: O ficheiro de marcadores no servidor xa non está cifrado, aínda que este perfil o sincronizara cifrado antes. Alguén sen a túa frase de contrasinal pode terse substituído. Se eliminaches o cifrado a propósito, elimina tamén a frase de contrasinal deste perfil."
+  },
   "Error061": {
     "message": "E061: O bucket S3 `{0}` non existe. Por favor, comproba o nome do bucket, a URL do endpoint e a rexión."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Os marcadores deste cartafol de marcadores almacenaranse como ligazóns no servidor e as ligazóns do servidor almacenaranse como marcadores neste cartafol de marcadores neste navegador."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Este navegador non permite que as extensións accedan aos seus marcadores, polo que floccus non pode sincronizar aquí unha carpeta de marcadores. En vez diso, podes sincronizar as túas pestanas do navegador ou usar a aplicación floccus para Android ou iOS para sincronizar os teus marcadores neste dispositivo."
   },
   "LabelRootfolder": {
     "message": "Cartafol raíz"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Eliminar este perfil (isto non eliminará os marcadores)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Elimina este perfil xunto cos seus marcadores. Os marcadores elimínanse deste dispositivo e só permanecerá unha copia no teu servidor. Se queres gardalos, usa primeiro \"Exportar marcadores\" máis arriba."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "¿Realmente queres eliminar este perfil? Os teus marcadores non serán eliminados."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "¿Realmente queres eliminar este perfil? Todos os marcadores deste perfil serán eliminados deste dispositivo. Só permanecerá unha copia no teu servidor, se a hai."
   },
   "LabelSyncfromscratch": {
     "message": "Activar a sincronización desde cero"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Faga unha doazón periódica ou unha puntual a través de Ko-fi para axudar a soster o proxecto"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Fai unha doazón única a través de Wero para apoiar o proxecto"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Podes escanear este código QR coa túa aplicación Wero para doar."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Alternativamente, busca {0} na aplicación Wero para atopar o meu perfil e doar deste xeito.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Transferencia bancaria"
+  },
+  "DescriptionBankwire": {
+    "message": "Fai unha doazón única ou regular mediante transferencia bancaria para apoiar o proxecto."
+  },
+  "LabelAccountholder": {
+    "message": "Titular da conta"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Este tipo de perfil herdado está en desuso e vai ser eliminado en pouco tempo. Cambie ao novo método de sincronización de Nextcloud. Agárdanlle melloras de rendemento e precisión."
   },
@@ -520,7 +557,7 @@
     "message": "Perfís aniñados"
   },
   "DescriptionNestedSync": {
-    "message": "Pode aniñar perfís para que un cartafol superior pertenza ao perfil A e un subcartafol ao perfil A e B. Quere permitir que outros perfís sincronicen tamén o cartafol deste perfil?"
+    "message": "A carpeta deste perfil pode estar dentro dunha carpeta que sincroniza outro perfil. Por defecto, ese outro perfil ignora esta carpeta, polo que o seu contido só se sincroniza con este perfil. Se o permites, a carpeta sincronizarase con ambos perfís."
   },
   "LabelNestedSyncNo": {
     "message": "Non, ignorar o cartafol deste perfil noutros perfís"
@@ -538,7 +575,7 @@
     "message": "Importar perfís"
   },
   "DescriptionExport": {
-    "message": "Seleccione a seguir os perfís que quere exportar a un ficheiro, de xeito que poida volver crear doadamente os mesmos perfís nun dispositivo ou navegador diferente."
+    "message": "Seleccione a continuación os perfís que desexa exportar a un ficheiro, para que poida recrear facilmente os mesmos perfís noutro dispositivo ou navegador. O ficheiro contén só a configuración dos perfís, non os seus marcadores."
   },
   "DescriptionImport": {
     "message": "Importe aquí un ficheiro cos perfís exportados para volver crear perfís exportados nun dispositivo ou navegador diferente. Asegúrese de configurar de novo os cartafoles de sincronización correctos após importar."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "As ligazóns que se almacenan no servidor abriranse como lapelas do navegador no seu navegador e as lapelas abertas existentes almacénanse como ligazóns no seu servidor. Teña en conta que, dependendo de cantas ligazóns se almacenen no servidor, abriranse todas na seguinte sincronización, isto podería desbordar o seu navegador."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Ignorar as pestanas fixadas"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "As pestanas fixadas nin se cargan no servidor nin se pechan ou desprazan cunha sincronización. Ao activar esta opción nun perfil que xa sincronizou as pestanas fixadas, estas elimínanse do servidor, o que pecha as súas copias nos teus outros dispositivos."
   },
   "LabelTabs": {
     "message": "Lapelas"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Non é posíbel mover un cartafol cara a si mesmo"
   },
+  "ErrorInvalidurl": {
+    "message": "URL inválida"
+  },
   "ErrorNofolderselected": {
     "message": "Non se seleccionou ningún cartafol"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Estas persoas axudaron a facer posíbel Floccus"
+  },
+  "LabelTranslators": {
+    "message": "Tradutores"
+  },
+  "DescriptionTranslators": {
+    "message": "Estas persoas traduciron floccus á súa lingua en Transifex."
   },
   "LabelSortcustom": {
     "message": "Personalizado"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "Chave da API"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "A chave da API necesita estes ámbitos: Marcadores: lectura/escritura, Listas: lectura/escritura. Todo o demais pódese establecer en None."
+  },
   "LabelKarakeepurl":  {
     "message": "A URL do teu servidor Karakeep"
   },
@@ -1070,5 +1125,152 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} Necesita unha sincronización."
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Os marcadores quedaron fóra da última sincronización porque as súas URL non están soportadas por este método de sincronización. Os rexistros de depuración listan os marcadores baixo 'Ignorando … marcadores locais que o servidor non acepta'. Descarga o rexistro sen editar para ver as súas URL."
+  },
+  "LabelNewProfile": {
+    "message": "Crear un perfil novo"
+  },
+  "LabelQuickSetup": {
+    "message": "Configuración rápida"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Dílle a Floccus o que queres facer e onde gardar os teus marcadores. Floccus escolle axustes sensatos para todo o demais; podes revisalos antes de que se cree o perfil."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Configuración avanzada"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Elixe entre todos os métodos de sincronización e configura ti mesmo cada axuste."
+  },
+  "LabelSetupImport": {
+    "message": "Xa uso floccus noutro dispositivo"
+  },
+  "DescriptionSetupImport": {
+    "message": "Exporta os teus perfís no outro dispositivo e importaos aquí, para que ambos usen a mesma configuración. Só terás que volver escoller a carpeta local e, para Google Drive e Dropbox, iniciar sesión de novo."
+  },
+  "LabelQuickUseCase": {
+    "message": "Que queres facer?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Sincronizar os meus marcadores"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Mantén a mesma carpeta de marcadores en todos os teus navegadores e dispositivos."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Sincronizar as miñas pestanas entre dispositivos"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Todos os teus navegadores comparten o mesmo conxunto de pestanas abertas: abrir ou pechar unha pestana nun dispositivo abre ou pecha esa pestana nos demais. Funciona mellor se usas un só dispositivo á vez."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Fai unha copia de seguridade das pestanas deste navegador"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Sube regularmente as pestanas abertas deste navegador a unha carpeta propia no servidor. Cada dispositivo que configures deste xeito mantén a súa propia carpeta, e podes ver todas elas con \"Amosar pestanas doutros dispositivos\"."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Mover as miñas pestanas manualmente"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus nunca sincroniza as túas pestanas por si só. Cando cambias de dispositivo, elixe \"Empurrar unha vez\" no dispositivo que deixas e \"Pullar unha vez\" no que cambias."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Amosar pestanas doutros dispositivos"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Descarga as pestanas que os teus outros dispositivos gardan con \"Facer copia de seguridade das pestanas deste navegador\" nunha carpeta de marcadores, unha carpeta por dispositivo, sen modificalas."
+  },
+  "LabelDeviceName": {
+    "message": "Nome do dispositivo"
+  },
+  "DescriptionDeviceName": {
+    "message": "O nome da carpeta no servidor que contén as pestanas deste navegador."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Pestanas doutros dispositivos"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Esta carpeta non está baleira. O seu contido será substituído polo que hai no servidor."
+  },
+  "LabelNewFolder": {
+    "message": "Nova carpeta"
+  },
+  "LabelNewFolderName": {
+    "message": "Nome da carpeta"
+  },
+  "DescriptionNewFolder": {
+    "message": "A nova carpeta créase dentro da carpeta seleccionada."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Non se puido crear unha carpeta aquí. Seleccione unha carpeta diferente."
+  },
+  "LabelEncrypt": {
+    "message": "Encriptar os meus marcadores"
+  },
+  "DescriptionEncrypt": {
+    "message": "Encripta os teus marcadores cunha frase de contrasinal antes de subilos, para que só os teus dispositivos poidan lelos."
+  },
+  "LabelQuickSummary": {
+    "message": "Listo para crear o teu perfil"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Podes cambiar todo isto máis tarde na configuración do perfil, ou de inmediato con \"Personalizar\"."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Método de sincronización"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Conta"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Sincronizacións"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Só cando o inicias"
+  },
+  "LabelCustomize": {
+    "message": "Personalizar"
+  },
+  "LabelCreate": {
+    "message": "Crear"
+  },
+  "LabelYes": {
+    "message": "Si"
+  },
+  "LabelNo": {
+    "message": "Non"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Marcadores"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Lapelas"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Copia de seguridade de Tabs ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Lapelas"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Pestanas doutros dispositivos"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Que carpeta de marcadores queres sincronizar?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Como se chama este dispositivo?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "¿Queres cifrar os teus marcadores?"
+  },
+  "LabelFileFolder": {
+    "message": "Cartafol no ficheiro de marcadores"
+  },
+  "DescriptionFileFolder": {
+    "message": "Sincroniza só esta carpeta do ficheiro de marcadores, por exemplo /Device tabs/Laptop, e deixa o resto do ficheiro intacto. As carpetas que aínda non existan créanse. Déixa en branco para sincronizar todo o ficheiro."
   }
 }
