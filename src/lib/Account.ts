@@ -214,6 +214,7 @@ export default class Account {
       // the pinned tabs from the server (see LocalTabs#ignorePinnedTabs).
       // New tab profiles get it on (NewAccount.vue)
       ignorePinnedTabs: false,
+      backups: false,
       ...this.server.getData()
     }
     if (!('syncIntervalEnabled' in data) && 'enabled' in data) {
