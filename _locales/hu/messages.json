@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: A szerveren található könyvjelzőfájlt egy másik eszköz módosította a szinkronizálás során. A Floccus újra elvégzi a szinkronizálást, hogy beépítse ezeket a módosításokat."
   },
+  "Error062": {
+    "message": "E062: A szerveren található könyvjelzőfájl már nem titkosított, pedig ez a profil korábban titkosított állapotban szinkronizálta. Lehetséges, hogy valaki, aki nem ismeri a jelszavadat, kicserélte a fájlt. Ha szándékosan távolítottad el a titkosítást, akkor ebből a profilból is távolítsd el a jelszót."
+  },
   "Error061": {
     "message": "E061: Az `{0}` nevű S3-tároló nem létezik. Kérjük, ellenőrizze a tároló nevét, a végpont URL-jét és a régiót."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Az ebben a könyvjelzőmappában található könyvjelzők linkként kerülnek tárolásra a szerveren, a szerveren található linkek pedig könyvjelzőként kerülnek tárolásra ebben a könyvjelzőmappában ebben a böngészőben."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Ez a böngésző nem engedélyezi a kiterjesztések számára a könyvjelzőkhez való hozzáférést, ezért a floccus nem tudja szinkronizálni a könyvjelzők mappáját ezen a készüléken. Ehelyett szinkronizálhatod a böngésző lapjait, vagy használhatod az Androidra vagy iOS-ra készült floccus alkalmazást a könyvjelzők szinkronizálásához ezen a készüléken."
   },
   "LabelRootfolder": {
     "message": "Gyökérmappa"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Töröld ezt a profilt (ez nem törli a könyvjelzőidet)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Törölje ezt a profilt a könyvjelzőivel együtt. A könyvjelzők törlődnek erről az eszközről, és csak a szerveren található másolatuk marad meg. Ha meg szeretné őrizni őket, először használja a fenti „Könyvjelzők exportálása” funkciót."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Tényleg törölni szeretné ezt a profilt? A könyvjelzői nem kerülnek törlésre."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Tényleg törölni szeretné ezt a profilt? A profilban található összes könyvjelző törlődik erről az eszközről. Csak a szerveren tárolt másolat marad meg, ha van ilyen."
   },
   "LabelSyncfromscratch": {
     "message": "A szinkronizálás elindítása a nulláról"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Támogasd a projektet rendszeres vagy egyszeri adománnyal a Ko-fi-n keresztül"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Támogasd a projektet egy egyszeri adománnyal a Wero-n keresztül!"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Adományozni úgy tudsz, hogy beolvasod ezt a QR-kódot a Wero alkalmazásoddal."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Vagy keress rá a „ {0} ” névre a Wero alkalmazásban, hogy megtaláld a profilomat, és így adományozz.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Banki átutalás"
+  },
+  "DescriptionBankwire": {
+    "message": "Támogassa a projektet egyszeri vagy rendszeres adománnyal banki átutalással"
+  },
+  "LabelAccountholder": {
+    "message": "Számlatulajdonos"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Ez a régi profil típus már nem támogatott, és hamarosan eltávolításra kerül. Kérjük, váltson át az új Nextcloud szinkronizálási módszerre! Jobb teljesítmény és nagyobb pontosság várja Önt."
   },
@@ -520,7 +557,7 @@
     "message": "Beágyazott profilok"
   },
   "DescriptionNestedSync": {
-    "message": "A profilokat egymásba ágyazhatja úgy, hogy egy szülőmappa az A profilhoz tartozzon, egy almappa pedig az A és a B profilhoz. Szeretné engedélyezni, hogy más profilok is szinkronizálhassák ennek a profilnak a mappáját?"
+    "message": "Lehet, hogy ennek a profilnak a mappája egy olyan mappában található, amelyet egy másik profil szinkronizál. Alapértelmezés szerint az a másik profil kihagyja ezt a mappát, így annak tartalmát csak ez a profil szinkronizálja. Ha engedélyezed, a mappát mindkét profil szinkronizálja."
   },
   "LabelNestedSyncNo": {
     "message": "Nem, más profilokban hagyja figyelmen kívül ezt a profil mappáját"
@@ -538,7 +575,7 @@
     "message": "Profilok importálása"
   },
   "DescriptionExport": {
-    "message": "Válassza ki az alábbi profilok közül azokat, amelyeket fájlba szeretne exportálni, így könnyedén újra létrehozhatja ugyanazokat a profilokat egy másik eszközön vagy böngészőben."
+    "message": "Válassza ki az alábbi profilok közül azokat, amelyeket fájlba szeretne exportálni, így könnyedén újra létrehozhatja ugyanazokat a profilokat egy másik eszközön vagy böngészőben. A fájl kizárólag a profilok beállításait tartalmazza, a könyvjelzőket nem."
   },
   "DescriptionImport": {
     "message": "Itt importálhat egy fájlt az exportált profilokkal, hogy újra létrehozza a másik eszközön vagy böngészőben exportált profilokat. Kérjük, az importálás után feltétlenül állítsa be újra a megfelelő szinkronizálási mappákat."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "A szerveren tárolt linkek böngészőfülként nyílnak meg a böngészőben, míg a már megnyitott böngészőfülek linkként kerülnek tárolásra a szerveren. Ne feledje, hogy attól függően, hogy hány linket tárol a szerveren, mivel a következő szinkronizáláskor ezek mindegyike böngészőfülként nyílik meg, ez esetleg túlterhelheti a böngészőjét."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "A rögzített lapok figyelmen kívül hagyása"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "A rögzített lapok nem kerülnek feltöltésre a szerverre, és a szinkronizálás során sem záródnak be, sem kerülnek áthelyezésre. Ha ezt a beállítást olyan profilnál kapcsolod be, amely már korábban szinkronizálta a rögzített lapokat, azok eltávolításra kerülnek a szerverről, ami a többi eszközödön is bezárja azok másolatait."
   },
   "LabelTabs": {
     "message": "Fülök"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Egy mappát nem lehet önmagába áthelyezni"
   },
+  "ErrorInvalidurl": {
+    "message": "Érvénytelen URL-cím"
+  },
   "ErrorNofolderselected": {
     "message": "Nincs kiválasztott mappa"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Ezek az emberek hozzájárultak a Floccus létrejöttéhez"
+  },
+  "LabelTranslators": {
+    "message": "Fordítók"
+  },
+  "DescriptionTranslators": {
+    "message": "Ezek az emberek a Transifex-en lefordították a „floccus” szót a saját nyelvükre"
   },
   "LabelSortcustom": {
     "message": "Egyedi"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "API-kulcs"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "Az API-kulcsnak a következő hatókörökre van szüksége: Könyvjelzők: Olvasás/írás, Listák: Olvasás/írás. Minden egyéb beállítást „Nincs” értékre lehet állítani."
+  },
   "LabelKarakeepurl":  {
     "message": "A Karakeep-kiszolgálód URL-címe"
   },
@@ -1070,5 +1125,152 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} szinkronizálásra van szükség"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} A könyvjelzők kimaradtak az utolsó szinkronizálásból, mivel az URL-jeiket ez a szinkronizálási módszer nem támogatja. A hibakeresési naplófájlok a „… helyi könyvjelzők figyelmen kívül hagyása, amelyeket a szerver nem fogad el” címsor alatt sorolják fel őket. Töltse le a cenzúrázatlan naplófájlt, hogy megtekintse az URL-jeiket."
+  },
+  "LabelNewProfile": {
+    "message": "Új profil létrehozása"
+  },
+  "LabelQuickSetup": {
+    "message": "Gyors beállítás"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Mondd el a Floccusnak, mit szeretnél csinálni, és hol tárold a könyvjelzőidet. A Floccus minden egyéb beállítást ésszerűen választ ki; ezeket átnézheted, mielőtt a profil létrejönne."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Speciális beállítások"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Válasszon az összes szinkronizálási módszer közül, és állítsa be saját maga az összes beállítást."
+  },
+  "LabelSetupImport": {
+    "message": "A Floccus alkalmazást már használom egy másik eszközön"
+  },
+  "DescriptionSetupImport": {
+    "message": "Exportáld a profiljaidat a másik eszközödre, majd importáld őket ide, hogy mindkét eszközön ugyanazok a beállítások legyenek érvényben. Csak a helyi mappát kell újra kiválasztanod, a Google Drive és a Dropbox esetében pedig újra be kell jelentkezned."
+  },
+  "LabelQuickUseCase": {
+    "message": "Mit szeretnél csinálni?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Könyvjelzőim szinkronizálása"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Gondoskodj arról, hogy a könyvjelzők mappája minden böngészőben és eszközön azonos legyen."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "A lapjaim szinkronizálása az eszközök között"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Az összes böngésződben ugyanazok a megnyitott lapok jelennek meg: ha egy eszközön megnyitsz vagy bezársz egy lapot, az a többi eszközön is megnyílik, illetve bezárul. Ez akkor működik a legjobban, ha egyszerre csak egy eszközt használsz."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "A böngésző lapjainak biztonsági mentése"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Rendszeresen töltsd fel a böngésző nyitott lapjait egy külön mappába a szerveren. Minden ilyen módon beállított eszköznek megvan a saját mappája, és a „Lapok megjelenítése más eszközökről” funkcióval mindet megtekintheted."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "A lapjaim kézi áthelyezése"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "A Floccus soha nem szinkronizálja önállóan a lapjaidat. Ha eszközt váltasz, válaszd a „Push up once” opciót azon az eszközön, amelyet elhagysz, és a „Pull down once” opciót azon, amelyikre átváltasz."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Más eszközök lapjainak megjelenítése"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Töltsd le azokat a lapokat, amelyekről a többi eszközöd a „Biztonsági másolat készítése a böngésző lapjairól” funkcióval biztonsági másolatot készített, egy könyvjelzőmappába – eszközönként egy mappába –, anélkül, hogy bármilyen módosítást végeznél rajtuk."
+  },
+  "LabelDeviceName": {
+    "message": "Eszköz neve"
+  },
+  "DescriptionDeviceName": {
+    "message": "A szerveren található mappa neve, amelyben a böngésző lapjai tárolódnak."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Más eszközökről származó lapok"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Ez a mappa nem üres. Tartalmát a szerveren található adatokkal fogjuk felülírni."
+  },
+  "LabelNewFolder": {
+    "message": "Új mappa"
+  },
+  "LabelNewFolderName": {
+    "message": "Mappa neve"
+  },
+  "DescriptionNewFolder": {
+    "message": "Az új mappa a kijelölt mappában jön létre."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Itt nem sikerült mappát létrehozni. Válasszon egy másik mappát."
+  },
+  "LabelEncrypt": {
+    "message": "A könyvjelzőim titkosítása"
+  },
+  "DescriptionEncrypt": {
+    "message": "A könyvjelzőket a feltöltés előtt titkosítsd jelszóval, hogy azokat csak a saját eszközeid tudják olvasni."
+  },
+  "LabelQuickSummary": {
+    "message": "Készen állsz a profilod létrehozására?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Mindezeket később a profilbeállításokban módosíthatod, vagy azonnal a „Személyre szabás” gombbal."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Szinkronizálási módszer"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Fiók"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Szinkronizálás"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Csak akkor, ha elindítod"
+  },
+  "LabelCustomize": {
+    "message": "Személyre szabás"
+  },
+  "LabelCreate": {
+    "message": "Létrehozás"
+  },
+  "LabelYes": {
+    "message": "Igen"
+  },
+  "LabelNo": {
+    "message": "Nem"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Könyvjelzők"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Fülök"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Tabs biztonsági mentés ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Fülök"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Más eszközökről származó lapok"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Melyik könyvjelzőmappát szeretnéd szinkronizálni?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Hogy hívják ezt a készüléket?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Szeretnéd titkosítani a könyvjelzőidet?"
+  },
+  "LabelFileFolder": {
+    "message": "Mappa a könyvjelzők fájljában"
+  },
+  "DescriptionFileFolder": {
+    "message": "Csak a könyvjelzőfájl ezen mappáját szinkronizáld, pl. /Device tabs/Laptop, a fájl többi részét pedig hagyd érintetlenül. A még nem létező mappákat a rendszer létrehozza. Ha üresen hagyod, akkor a teljes fájl szinkronizálásra kerül."
   }
 }
