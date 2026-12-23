@@ -29,6 +29,7 @@ export async function registerNodeSuite() {
   await import('./file_snapshot_harness.test.js')
   await import('./file_folder.test.js')
   await import('./git_conditional_write.test.js')
+  await import('./webdav_file_size.test.js')
   await import('./commit_before_local.test.js')
   await import('./reorder_noise.test.js')
   await import('./acceptance_two_client.test.js')
