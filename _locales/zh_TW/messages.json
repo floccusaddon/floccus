@@ -12,7 +12,7 @@
     "message": "E004：要移入的資料夾不存在"
   },
   "Error005": {
-    "message": "E005：要創建的資料夾不存在"
+    "message": "E005：待更新的資料夾之父資料夾不存在"
   },
   "Error006": {
     "message": "E006：要更新的資料夾不存在"
@@ -54,10 +54,10 @@
     "message": "E018：無法通過伺服器進行身份驗證"
   },
   "Error019": {
-    "message": "E019：HTTP 狀態 {0}。 {1} 請求失敗，請檢查您的伺服器設定和日誌。"
+    "message": "E019：HTTP 狀態碼{0} 。{1} 請求失敗：{2} 。請檢查您的伺服器設定和日誌。"
   },
   "Error020": {
-    "message": "E020：無法解析伺服器回應。您的伺服器是否已安裝書籤應用程式？"
+    "message": "E020：無法解析伺服器回應。"
   },
   "Error021": {
     "message": "E021：伺服器狀態和本地不符。資料夾存在於子資料夾列表中，但不在資料夾樹中。"
@@ -84,7 +84,7 @@
     "message": "E028: 無法通過服務器進行身份驗證。"
   },
   "Error029": {
-    "message": "E029：安全防護：目前的同步執行將刪除 {0}% 的連結，已拒絕執行。若仍要繼續，請在帳號設定中停用此安全防護。"
+    "message": "E029：安全防護機制：本次同步操作將刪除伺服器上{0}% 的連結。拒絕執行。若您仍欲繼續，請在設定檔中停用此安全防護機制。 若此情況非您所致，您可以使用手動同步按鈕，將本裝置的本地狀態覆寫為伺服器上的狀態。若您認為這是個錯誤，請將本次執行過程的除錯日誌提供給開發人員。"
   },
   "Error030": {
     "message": "E030: 無法解密書籤文件。密碼可能錯誤或文件可能已損壞。"
@@ -111,7 +111,7 @@
     "message": "E037：資源已被鎖定"
   },
   "Error038": {
-    "message": "E038：找不到本機資料夾"
+    "message": "E038：找不到此設定檔的本地資料夾。請在設定檔的設定中選擇一個資料夾進行同步。"
   },
   "Error039": {
     "message": "E039：無法在伺服器上更新以下書籤：{0}"
@@ -126,10 +126,58 @@
     "message": "E042：無法取得遠端書籤檔案大小，因此無法確認書籤檔是否已完整下載。若此錯誤持續發生，請聯絡伺服器管理員。"
   },
   "Error043": {
-    "message": "E043：安全防護：目前的同步執行將使書籤數量增加 {0}%，已拒絕執行。若仍要繼續，請在設定檔中停用此安全防護。"
+    "message": "E043：安全防護機制：本次同步執行將使您在伺服器上的連結數增加{0}%。拒絕執行。若您仍欲繼續，請在設定檔中停用此安全防護機制。 若此情況非您所致，您可以使用手動同步按鈕，將本裝置的本地狀態覆寫為伺服器上的狀態。若您認為這是個錯誤，請將本次執行過程的除錯日誌提供給開發人員。"
   },
   "Error044": {
     "message": "E044：Git 推送操作失敗：{0}"
+  },
+  "Error045": {
+    "message": "E045：資料夾路徑不符預期。此設定檔的本地同步資料夾原先位於 `{0}`，但現在已變更為 `{1}`。請確認此變更屬預期操作，並在設定檔設定中重新設定本地同步資料夾。"
+  },
+  "Error046": {
+    "message": "E046：網址無效。`{0}` 不是有效的網址。"
+  },
+  "Error047": {
+    "message": "E047：無法解析 XBEL 檔案。XBEL 資料似乎已損毀或不完整。您可以嘗試從伺服器上刪除該檔案，讓 floccus 重新建立該檔案。請務必先備份資料。"
+  },
+  "Error049": {
+    "message": "E049：安全防護機制：本次同步執行將使此設定檔中的本地連結數量增加{0}%。拒絕執行。若您仍欲繼續，請在設定檔設定中停用此安全防護機制。 若此情況非您所致，您可以使用手動同步按鈕，將本裝置的本地狀態套用至伺服器狀態。若您認為這是個錯誤，請將本次執行過程的除錯日誌提供給開發人員。"
+  },
+  "Error050": {
+    "message": "E050：安全防護機制：本次同步執行將刪除此設定檔中{0}% 的本機連結。拒絕執行。若您仍欲繼續，請在設定檔設定中停用此安全防護機制。 若此情況非您所致，您可以使用手動同步按鈕，將本裝置的本地狀態套用至伺服器狀態。若您認為這是個錯誤，請將本次執行過程的除錯日誌提供給開發人員。"
+  },
+  "Error051": {
+    "message": "E051：無法透過 Dropbox 進行驗證。請再次將 floccus 與您的 Dropbox 帳戶連結。"
+  },
+  "Error052": {
+    "message": "E052：OAuth 錯誤。代幣驗證錯誤。請重新連線您的 Dropbox 帳戶。"
+  },
+  "Error053": {
+    "message": "E053：無法在您的 Dropbox 中搜尋到該檔案名稱"
+  },
+  "Error054": {
+    "message": "E054：無法取得 Dropbox 的範本"
+  },
+  "Error055": {
+    "message": "E055：下載的 Google 雲端硬碟書籤檔案大小與伺服器回報的大小不符。這可能是暫時性的網路問題。若此錯誤持續發生，請稍後再試。"
+  },
+  "Error056": {
+    "message": "E056：上傳至 Google 雲端硬碟的書籤檔案大小，與上傳驗證後伺服器回報的大小不符。floccus 已重新嘗試上傳，但無法確認結果。請稍後再試。"
+  },
+  "Error057": {
+    "message": "E057：伺服器資料夾路徑異常：`{0}`。請檢查您的伺服器資料夾設定。"
+  },
+  "Error058": {
+    "message": "E058：您的書籤檔案並未位於 Dropbox 的根目錄下，且您的 Dropbox 中有多個檔案名稱與之相同：{0} 。Floccus 無法判斷該使用哪一個檔案。請將正確的檔案移至 Dropbox 的根目錄下，或重新命名其餘檔案。"
+  },
+  "Error060": {
+    "message": "E060：在此次同步過程中，伺服器上的書籤檔案遭另一台裝置修改。Floccus 將再次進行同步以納入這些變更。"
+  },
+  "Error062": {
+    "message": "E062：伺服器上的書籤檔案已不再加密，儘管此設定檔先前曾以加密形式同步該檔案。可能有人在未持有您的密碼短語的情況下，將其替換了。若您是刻意移除加密設定，請一併從此設定檔中移除該密碼短語。"
+  },
+  "Error061": {
+    "message": "E061：S3 儲存桶 `{0}` 不存在。請檢查儲存桶名稱、端點 URL 以及區域。"
   },
   "LabelWebdavurl": {
     "message": "WebDAV URL"
@@ -154,6 +202,9 @@
   },
  "DescriptionBookmarksfilegoogle": {
    "message": "書籤檔案在你的 Google Drive 中的檔名。請勿輸入完整路徑，只需輸入檔名。請確保此名稱在 Drive 中是唯一的。例如：mybookmarks.xbel"
+ },
+ "DescriptionBookmarksfiledropbox": {
+   "message": "將儲存於您的 Dropbox 中的書籤檔案名稱。請勿輸入完整的檔案路徑，僅需輸入檔案名稱即可。請確保此名稱在您的 Dropbox 中是唯一的。例如：mybookmarks.xbel"
  },
   "DescriptionBookmarksfilegit": {
     "message": "書籤檔案的路徑，需相對於你的 Git 儲存庫根目錄（路徑中的所有資料夾必須已存在）。例如：personal_stuff/bookmarks.xbel"
@@ -181,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "此書籤資料夾中的書籤會作為連結儲存在伺服器上，而伺服器上的連結也會同步為此瀏覽器中該資料夾的書籤。"
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "此瀏覽器不允許擴充功能存取其書籤，因此 floccus 無法在此同步書籤資料夾。您可以改為同步瀏覽器分頁，或使用 Android 或 iOS 版的 floccus 應用程式，來同步此裝置上的書籤。"
   },
   "LabelRootfolder": {
     "message": "根資料夾"
@@ -227,6 +281,21 @@
   "StatusScheduled": {
     "message": "已排程"
   },
+  "StatusAuthorizationneeded": {
+    "message": "需登入"
+  },
+  "DescriptionAuthorizationneeded": {
+    "message": "此個人檔案目前尚未與您的帳戶連結，在完成連結前無法進行同步。請開啟個人檔案設定以登入。"
+  },
+  "LabelAuthorize": {
+    "message": "登入"
+  },
+  "DescriptionImportauthorizationneeded": {
+    "message": "已成功匯入設定檔。由於無法在不同裝置之間轉移登入資訊，因此透過 Google 雲端硬碟或 Dropbox 同步的設定檔，必須先重新登入才能進行同步。"
+  },
+  "DescriptionImportsyncfolderneeded": {
+    "message": "已成功匯入設定檔。由於無法跨裝置識別書籤資料夾，請選擇您希望此設定檔同步的本地資料夾。"
+  },
   "LabelReset": {
     "message": "重設"
   },
@@ -244,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "刪除此設定檔（這不會刪除你的書籤）"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "刪除此個人資料及其書籤。書籤將從此裝置中刪除，僅保留您伺服器上的副本。若要保留書籤，請先使用上方的「匯出書籤」功能。"
+  },
+  "ConfirmRemoveaccount": {
+    "message": "您真的要刪除此個人檔案嗎？您的書籤不會被刪除。"
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "您真的要刪除此個人設定檔嗎？此個人設定檔中的所有書籤都將從這台裝置中刪除。僅會保留您伺服器上的副本（如有）。"
   },
   "LabelSyncfromscratch": {
     "message": "從頭開始同步"
@@ -278,6 +356,9 @@
   "LabelSave": {
     "message": "保存"
   },
+  "LabelSelect": {
+    "message": "選取"
+  },
   "LabelCancel": {
     "message": "取消"
   },
@@ -308,6 +389,9 @@
   "LabelAdapterwebdav": {
     "message": "WebDAV 共用"
   },
+  "DescriptionAdapterwedavexamples": {
+    "message": "例如：Koofr、pCloud、IceDrive、kDrive、MagentaCLOUD、Disroot、Mailbox.org、Synology NAS、GMX、WEB.DE"
+  },
   "DescriptionAdapterwebdav": {
     "message": "透過將書籤儲存在指定的 WebDAV 共用中的檔案內來進行同步。此選項沒有對應的網頁介面，你可以搭配任何支援 WebDAV 的伺服器使用，無論是自架或雲端服務皆可。可同步 http、ftp、data、file 與 javascript 類型的書籤。使用此選項時，你可以選擇啟用端對端加密。"
   },
@@ -325,9 +409,6 @@
   },
   "DescriptionFunddevelopment": {
     "message": "實踐並反饋給 floccus 的創作者以在財務上支持此計畫的創建及維護。不論多小的金額都十分歡迎，Thank you 💙"
-  },
-  "LabelSelect": {
-    "message": "選取"
   },
   "LabelUntitledfolder": {
     "message": "無標題資料夾"
@@ -399,6 +480,28 @@
   "DescriptionKofi": {
     "message": "透過 Ko-fi 單次或定期捐款以支持本專案"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "透過 Wero 進行一次性捐款，以支持此計畫"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "您可以使用 Wero 應用程式掃描此 QR 碼進行捐款。"
+  },
+  "DescriptionWeroSearch": {
+    "message": "或者，您也可以在 Wero 應用程式中搜尋「{0} 」，找到我的個人檔案，並透過此方式進行捐款。",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "銀行電匯"
+  },
+  "DescriptionBankwire": {
+    "message": "請透過銀行電匯進行一次性或定期捐款，以支持本計畫"
+  },
+  "LabelAccountholder": {
+    "message": "帳戶持有人"
+  },
   "LegacyAdapterDeprecation": {
     "message": "此舊版設定檔類型已被棄用，並將於不久後移除。請改用新的 Nextcloud 同步方式，以獲得更佳的效能與準確性。"
   },
@@ -454,7 +557,7 @@
     "message": "巢狀設定檔"
   },
   "DescriptionNestedSync": {
-    "message": "你可以建立巢狀設定檔，讓父資料夾屬於設定檔 A，而子資料夾同時屬於設定檔 A 與 B。是否允許其他設定檔也同步此設定檔的資料夾？"
+    "message": "此設定檔的資料夾可能位於另一個設定檔所同步的資料夾內。預設情況下，該另一個設定檔會跳過此資料夾，因此其內容僅由此設定檔進行同步。若您允許，該資料夾將由兩個設定檔同時進行同步。"
   },
   "LabelNestedSyncNo": {
     "message": "否，在其他設定檔中忽略此設定檔的資料夾"
@@ -472,7 +575,7 @@
     "message": "匯入設定檔"
   },
   "DescriptionExport": {
-    "message": "請在下方選擇要匯出至檔案的設定檔，以便在其他裝置或瀏覽器上輕鬆重新建立相同的設定檔。"
+    "message": "請在下方選取您想要匯出至檔案的設定檔，這樣您就能輕鬆地在其他裝置或瀏覽器上重新建立相同的設定檔。該檔案僅包含設定檔的設定，不包含您的書籤。"
   },
   "DescriptionImport": {
     "message": "在此匯入包含已匯出設定檔的檔案，以重新建立在其他裝置或瀏覽器上匯出的設定檔。匯入後請務必重新設定正確的同步資料夾。"
@@ -485,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "儲存在伺服器上的連結將會在你的瀏覽器中開啟為分頁，而目前開啟的瀏覽器分頁則會作為連結儲存在伺服器上。請注意，若伺服器上儲存的連結過多，下一次同步時這些連結都會開啟為分頁，可能會使瀏覽器負擔過重。"
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "忽略已釘選的分頁"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "釘選的分頁既不會上傳至伺服器，也不會因同步而關閉或移動。若針對已同步釘選分頁的個人設定啟用此功能，這些分頁將從伺服器中移除，進而關閉您其他裝置上的相關副本。"
   },
   "LabelTabs": {
     "message": "分頁"
@@ -523,7 +632,7 @@
     "message": "安全防護機制"
   },
   "DescriptionFailsafe": {
-    "message": "有時候設定錯誤或軟體漏洞可能導致資料被誤刪而遺失，或誤重複而難以整理。為防止此情況發生，floccus 會限制單次同步時刪除不超過 20% 的書籤，也不會在單次同步時新增超過 20% 的書籤數量，除非你在此停用這項安全防護。"
+    "message": "有時，設定錯誤或軟體漏洞可能會導致資料被意外刪除而遺失，或是資料被意外重複，進而難以釐清。 為防止此類情況發生，floccus 不會在單次操作中刪除超過 20% 的書籤，也不會單次增加超過 20% 的連結數量，除非您在此處停用此安全防護機制。"
   },
   "LabelFailsafeon": {
     "message": "已啟用。未經你的確認，將不會刪除或新增超過 20% 的本機書籤。（建議使用）"
@@ -548,6 +657,60 @@
   },
   "DescriptionLoggedingoogle": {
     "message": "你已成功連結 Google 帳號，書籤同步檔將儲存在你的 Google Drive 中。"
+  },
+  "LabelAdapterdropbox": {
+    "message": "Dropbox"
+  },
+  "DescriptionAdapterdropbox": {
+    "message": "透過儲存於您的 Dropbox 中的檔案（可選擇加密）來同步書籤。此功能可同步 http、ftp、data、file 及 javascript 類型的書籤。使用此選項時，您可以選擇啟用端對端加密。"
+  },
+  "LabelAdapters3": {
+    "message": "S3 儲存桶"
+  },
+  "DescriptionAdapters3": {
+    "message": "將書籤儲存至 S3 儲存桶中的檔案，以實現書籤同步。此功能支援 Amazon S3 及相容於 S3 的儲存服務，無論是自行架設或雲端服務皆可。它可同步 http、ftp、data、file 及 javascript 類型的書籤。使用此功能時，您可以選擇啟用端對端加密。"
+  },
+  "DescriptionAdapters3examples": {
+    "message": "例如：Amazon S3、Cloudflare R2、Backblaze B2、Wasabi、Hetzner 物件儲存、MinIO、Garage"
+  },
+  "LabelS3endpoint": {
+    "message": "S3 端點網址"
+  },
+  "DescriptionS3endpoint": {
+    "message": "您的 S3 服務網址（不含儲存桶名稱），例如https://s3.eu-central-1.amazonaws.com 或https://ACCOUNT_ID.r2.cloudflarestorage.com"
+  },
+  "LabelS3region": {
+    "message": "地區"
+  },
+  "DescriptionS3region": {
+    "message": "您的儲存桶所在的區域，例如 eu-central-1。若您的服務供應商未採用區域劃分，請對 Cloudflare R2 設定為「auto」，並對 us-east-1 設定為「auto」。"
+  },
+  "LabelS3bucket": {
+    "message": "水桶"
+  },
+  "LabelS3pathstyle": {
+    "message": "使用路徑風格的 URL"
+  },
+  "DescriptionS3pathstyle": {
+    "message": "請將儲存桶的網址寫成 ENDPOINT/BUCKET，而非 BUCKET.ENDPOINT。大多數自建的 S3 伺服器都需要這樣設定。"
+  },
+  "LabelS3accesskey": {
+    "message": "存取金鑰 ID"
+  },
+  "LabelS3secretkey": {
+    "message": "秘密存取金鑰"
+  },
+  "DescriptionBookmarksfiles3": {
+    "message": "您儲存桶中書籤檔案的金鑰，例如 personal_stuff/bookmarks.xbel"
+  },
+  "LabelLogindropbox": {
+    "message": "使用 Dropbox 登入"
+  },
+  "DescriptionLogindropbox": {
+    "message": "將您的 Dropbox 帳戶連結起來，以便將書籤同步檔案儲存至您的 Dropbox 中。"
+  },
+  "DescriptionLoggedindropbox": {
+    "message": "您已將 Dropbox 帳戶連結，以便將書籤同步檔案儲存至您的 Dropbox 中。"
   },
   "LabelPassphrase": {
     "message": "加密密語"
@@ -615,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "無法將資料夾移動到自身之內"
   },
+  "ErrorInvalidurl": {
+    "message": "網址無效"
+  },
   "ErrorNofolderselected": {
     "message": "未選擇資料夾"
   },
@@ -645,6 +811,12 @@
   "DescriptionContributors": {
     "message": "以下這些人協助讓 floccus 成為可能"
   },
+  "LabelTranslators": {
+    "message": "譯者"
+  },
+  "DescriptionTranslators": {
+    "message": "這些人已在 Transifex 上將「floccus」翻譯成他們的語言"
+  },
   "LabelSortcustom": {
     "message": "自訂"
   },
@@ -653,6 +825,9 @@
   },
   "LabelSorttitle": {
     "message": "標題"
+  },
+  "LabelSortadded": {
+    "message": "新增日期"
   },
   "LabelSyncmethod": {
     "message": "同步方式"
@@ -681,6 +856,9 @@
   "LabelGoogledrivesetup": {
     "message": "登入 Google Drive"
   },
+  "LabelDropboxsetup": {
+    "message": "登入 Dropbox"
+  },
   "LabelSyncfoldersetup": {
     "message": "你想要同步哪些資料夾？"
   },
@@ -691,7 +869,7 @@
     "message": "設定檔已建立"
   },
   "DescriptionAccountcreated": {
-    "message": "你的設定檔已建立。現在可以關閉此分頁。還有一件事要提醒：同步不是備份，請務必定期備份你的書籤。"
+    "message": "還有件事：同步功能並非備份。請務必定期備份您的書籤。\n\n另請注意，系統不支援將 floccus 與瀏覽器內建的書籤同步功能結合使用，否則可能會導致書籤重複。"
   },
   "DescriptionNonhttps": {
     "message": "你輸入的伺服器使用了不安全的通訊協定。建議僅使用支援 HTTPS 的伺服器。"
@@ -736,28 +914,13 @@
     "message": "透過 HTTPS 的 Git"
   },
   "DescriptionAdaptergit": {
-    "message": "Git 選項會將你的書籤儲存在指定的 Git 儲存庫檔案中以進行同步。此選項沒有對應的網頁介面，但可搭配任何 Git 代管伺服器使用，如 Github、Gitlab、Gitea 等。可同步 http、ftp、data、file 與 javascript 類型的書籤。使用此選項時無法啟用端對端加密。此選項目前不支援行動裝置版應用程式。"
+    "message": "Git 選項會將您的書籤儲存至指定的 Git 儲存庫中的檔案中，藉此進行同步。此選項並未提供配套的網頁介面，但您可以搭配任何 Git 託管伺服器使用，例如 Github、Gitlab、Gitea 等。它可同步 http、ftp、data、file 及 javascript 類型的書籤。 使用此選項時，您無法啟用端對端加密功能。"
   },
   "LabelGiturl": {
     "message": "使用 HTTP 的儲存庫網址"
   },
   "LabelGitbranch": {
     "message": "Git 分支"
-  },
-  "LabelTelemetry": {
-    "message": "自動錯誤回報"
-  },
-  "DescriptionTelemetry": {
-    "message": "Floccus 可自動將錯誤資料傳送給我（開發者）。這對於更快發現與修正錯誤非常有幫助，也能在長期上改善你使用 floccus 的體驗。即使啟用了錯誤回報，floccus 開發者也無法看到你的書籤內容。"
-  },
-  "DescriptionTelemetrysyncmethod": {
-    "message": "新功能：若啟用此選項，除了錯誤資訊外，floccus 現在也會傳送你使用的同步方式資訊。這有助於我們改進 floccus，並確保各種同步方式如預期運作。"
-  },
-  "LabelTelemetryenable": {
-    "message": "自動將錯誤資料與使用的同步方式資訊傳送給 floccus 開發者"
-  },
-  "LabelTelemetrydisable": {
-    "message": "不要將任何資料傳送給 floccus 開發者"
   },
   "LabelAccountlabel": {
     "message": "設定檔標籤"
@@ -817,10 +980,13 @@
     "message": "Karakeep"
   },
   "DescriptionAdapterKarakeep":  {
-    "message": "將你的書籤與開源自架的 Karakeep 應用程式同步。此選項無法使用端對端加密，且不支援跨同步保持書籤順序。"
+    "message": "使用開源且可自行架設的 Karakeep 應用程式來同步您的書籤。該應用程式僅能同步 HTTP 書籤。此選項無法使用端對端加密，且不支援在同步過程中保留書籤的順序。"
   },
   "LabelApiKey":  {
     "message": "API 金鑰"
+  },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "API 金鑰需要以下權限範圍：書籤：讀取／寫入；清單：讀取／寫入。其餘項目皆可設定為「無」。"
   },
   "LabelKarakeepurl":  {
     "message": "你的 Karakeep 伺服器網址"
@@ -832,7 +998,13 @@
     "message": "Linkwarden"
   },
   "DescriptionAdapterlinkwarden":  {
-    "message": "將你的書籤與開源的 Linkwarden 應用程式同步，可選擇自架或使用雲端服務（cloud.linkwarden.app）。僅支援同步 http、ftp 與 javascript 書籤。此選項無法使用端對端加密，且不支援跨同步保持書籤順序。"
+    "message": "將您的書籤與開源應用程式 Linkwarden 同步，該應用程式可部署在您自己的伺服器上，或透過 cloud.linkwarden.app 存放在雲端。此功能僅能同步 http、ftp 及 javascript 書籤。 此選項無法使用端對端加密。它會保留您在 Linkwarden 2.17 或更新版本中的書籤順序，且資料夾始終位於書籤之上。"
+  },
+  "LabelSyncOrderLinkwarden": {
+    "message": "同步書籤的順序"
+  },
+  "DescriptionSyncOrderLinkwarden": {
+    "message": "需使用 Linkwarden 2.17 或更新版本。由於 Linkwarden 無法將收藏集置於連結之間，因此資料夾會始終顯示在書籤上方，且順序遵循 Linkwarden 側邊欄的排列方式。 若要為現有設定檔啟用此功能，請先在關閉此功能的情況下進行一次同步，接著開啟此功能，並在下次同步時使用「向上推一次」選項。否則，Linkwarden 的排序方式（最新項目優先）將取代您本機書籤的排序。此步驟僅需在您首次啟用此功能的裝置上執行。"
   },
   "LabelLinkwardenurl":  {
     "message": "你的 Linkwarden 伺服器網址"
@@ -858,30 +1030,6 @@
   "LabelOpeninnewtab": {
     "message": "在新分頁中開啟此檢視畫面"
   },
-  "LabelGivefeedback": {
-    "message": "提供回饋"
-  },
-  "LabelYourname": {
-    "message": "你的名字"
-  },
-  "LabelYouremail": {
-    "message": "你的電子郵件（選填）"
-  },
-  "LabelYourmessage": {
-    "message": "你的回饋訊息"
-  },
-  "LabelSubmitfeedback": {
-    "message": "送出回饋"
-  },
-  "DescriptionFeedbacklegal": {
-    "message": "此回饋表單由 Sentry 提供服務。按下送出即表示你同意將輸入的資料儲存在 Sentry 的伺服器上。你的書籤資料不會被傳送至 Sentry。"
-  },
-  "DescriptionFeedbackhowto": {
-    "message": "感謝你撥空向 floccus 開發者提供回饋！若你的回饋與問題相關，請務必說明你執行的步驟、預期結果以及實際發生的情況。若你的回饋是功能建議，請描述該功能能解決的使用情境或問題。若你留下電子郵件，我們可能會與你聯絡。謝謝！"
-  },
-  "LabelFeedbacksent": {
-    "message": "感謝你的回饋！"
-  },
   "LabelFaq":{
     "message": "查看常見問題（FAQ）"
   },
@@ -905,5 +1053,224 @@
   },
   "DescriptionSyncintervalenabled": {
     "message": "啟用基於時間的同步後，將自動每隔幾分鐘排程執行此設定檔的同步。"
+  },
+  "LabelPredefinedwebdavurls": {
+    "message": "預設伺服器網址"
+  },
+  "DescriptionPredefinedwebdavurls": {
+    "message": "請選擇您的服務"
+  },
+  "LabelShowpassword": {
+    "message": "顯示密碼"
+  },
+  "LabelHidepassword": {
+    "message": "隱藏密碼"
+  },
+  "LabelTitle": {
+    "message": "標題"
+  },
+  "LabelLink": {
+    "message": "連結"
+  },
+  "LabelParentfolder": {
+    "message": "父資料夾"
+  },
+  "LabelTags": {
+    "message": "標籤"
+  },
+  "DescriptionTags": {
+    "message": "輸入標籤並按下 Enter 鍵"
+  },
+  "LabelSearchbytag": {
+    "message": "搜尋標記為{0}"
+  },
+  "LabelHome": {
+    "message": "首頁"
+  },
+  "LabelSortby": {
+    "message": "依……排序"
+  },
+  "LabelMoreactions": {
+    "message": "更多操作"
+  },
+  "LabelServerconnectionsuccessful": {
+    "message": "已成功連線至伺服器"
+  },
+  "LabelSynconstartup": {
+    "message": "開機時同步"
+  },
+  "DescriptionSynconstartup": {
+    "message": "若啟用此設定，此設定檔將在啟動時進行同步。若您希望在啟動時同步書籤，但又不願等待下次排定的同步時間，此功能將非常實用。"
+  },
+  "LabelNotifyonly": {
+    "message": "僅在有變更時通知我"
+  },
+  "DescriptionNotifyonly": {
+    "message": "若啟用此功能，上述觸發條件（本機變更、啟動時、定時間隔）僅會檢查是否有內容需要同步，而不會實際進行同步。此時，設定檔會顯示有多少變更正在等待處理，且 floccus 圖示會顯示紅色標籤，由您決定何時進行同步。"
+  },
+  "LabelNotifyonlynotifications": {
+    "message": "顯示通知"
+  },
+  "DescriptionNotifyonlynotifications": {
+    "message": "若啟用此功能，當此設定檔有待同步的變更時，系統會透過通知提醒您。您的瀏覽器將要求您授予顯示通知的權限。"
+  },
+  "StatusNeedssync": {
+    "message": "需要同步"
+  },
+  "DescriptionPendingChanges": {
+    "message": "待同步的變更：從伺服器傳入的{0} ，以及傳送至伺服器的{1} "
+  },
+  "DescriptionPendingInitialSync": {
+    "message": "此個人資料尚未同步。請先進行同步，然後開始使用。"
+  },
+  "NotificationPendingChangesTitle": {
+    "message": "{0} 需要同步"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} 上次同步時未包含書籤，因為此同步方式不支援其 URL。除錯日誌中將其列於「忽略……伺服器不接受的本地書籤」項下。請下載未經刪節的日誌以查看其 URL。"
+  },
+  "LabelNewProfile": {
+    "message": "建立新的個人檔案"
+  },
+  "LabelQuickSetup": {
+    "message": "快速設定"
+  },
+  "DescriptionQuickSetup": {
+    "message": "請告訴 Floccus 您想做什麼，以及要將書籤儲存在哪裡。Floccus 會為其餘所有項目選擇合理的設定；您可以在建立設定檔之前檢視這些設定。"
+  },
+  "LabelAdvancedSetup": {
+    "message": "進階設定"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "從所有同步方式中進行選擇，並親自設定各項設定。"
+  },
+  "LabelSetupImport": {
+    "message": "我已經在另一台裝置上使用 floccus 了"
+  },
+  "DescriptionSetupImport": {
+    "message": "請將您在另一台裝置上的設定檔匯出，並匯入至此處，以便兩台裝置使用相同的設定。您只需再次選擇本地資料夾，若使用 Google 雲端硬碟或 Dropbox，則需重新登入。"
+  },
+  "LabelQuickUseCase": {
+    "message": "你想做什麼？"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "同步我的書籤"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "請確保您在所有瀏覽器和裝置上，書籤資料夾的內容都保持一致。"
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "在不同裝置之間同步我的分頁"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "您所有的瀏覽器共用同一組開啟的分頁：在其中一台裝置上開啟或關閉分頁，其他裝置上的該分頁也會隨之開啟或關閉。若您每次只使用一台裝置，此功能的效果最佳。"
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "備份此瀏覽器的分頁"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "定期將此瀏覽器的開啟分頁上傳至伺服器上的專屬資料夾。每個依此方式設定的裝置都會擁有自己的資料夾，您可透過「顯示其他裝置的分頁」來檢視所有資料夾。"
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "手動移動我的分頁"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus 絕不會自動同步您的分頁。當您切換裝置時，請在您要離開的裝置上選擇「向上滑動一次」，並在您切換到的裝置上選擇「向下滑動一次」。"
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "顯示其他裝置的分頁"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "將其他裝置透過「備份此瀏覽器的分頁」功能所備份的分頁，下載至書籤資料夾中，每台裝置各佔一個資料夾，且不進行任何變更。"
+  },
+  "LabelDeviceName": {
+    "message": "裝置名稱"
+  },
+  "DescriptionDeviceName": {
+    "message": "伺服器上存放此瀏覽器分頁的資料夾名稱。"
+  },
+  "LabelTabsViewerFolder": {
+    "message": "來自其他裝置的分頁"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "此資料夾並非空的。其內容將被伺服器上的內容所取代。"
+  },
+  "LabelNewFolder": {
+    "message": "新資料夾"
+  },
+  "LabelNewFolderName": {
+    "message": "資料夾名稱"
+  },
+  "DescriptionNewFolder": {
+    "message": "新資料夾會建立在所選資料夾內。"
+  },
+  "DescriptionNewFolderError": {
+    "message": "無法在此處建立資料夾。請選擇其他資料夾。"
+  },
+  "LabelEncrypt": {
+    "message": "加密我的書籤"
+  },
+  "DescriptionEncrypt": {
+    "message": "在將書籤上傳之前，請先使用密碼短語對其進行加密，以確保只有您的裝置才能讀取這些書籤。"
+  },
+  "LabelQuickSummary": {
+    "message": "準備好建立您的個人檔案了嗎"
+  },
+  "DescriptionQuickSummary": {
+    "message": "您稍後可在個人檔案設定中變更所有這些項目，或立即透過「自訂」進行調整。"
+  },
+  "LabelQuickSummaryService": {
+    "message": "同步方式"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "帳戶"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "同步"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "只有當你啟動它時"
+  },
+  "LabelCustomize": {
+    "message": "自訂"
+  },
+  "LabelCreate": {
+    "message": "建立"
+  },
+  "LabelYes": {
+    "message": "是的"
+  },
+  "LabelNo": {
+    "message": "不"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "書籤"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "分頁"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Tabs 備份 ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "分頁"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "來自其他裝置的分頁"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "您要同步哪個書籤資料夾？"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "這個裝置叫什麼名字？"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "您要對書籤進行加密嗎？"
+  },
+  "LabelFileFolder": {
+    "message": "書籤檔案中的資料夾"
+  },
+  "DescriptionFileFolder": {
+    "message": "僅同步書籤檔案中的此資料夾（例如 /Device tabs/Laptop），其餘部分則不予同步。尚未存在的資料夾將會被建立。若留空，則會同步整個檔案。"
   }
 }
