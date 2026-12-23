@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: Selle sünkroonimise käigus muutis mõni teine seade serveris asuvat järjehoidjate faili. Floccus sünkroonib uuesti, et need muudatused arvesse võtta."
   },
+  "Error062": {
+    "message": "E062: Serveris asuv järjehoidjate fail ei ole enam krüpteeritud, kuigi see profiil on seda varem krüpteerituna sünkroniseerinud. Keegi, kellel puudub teie parool, võib selle asendanud olla. Kui te eemaldasite krüpteeringu tahtlikult, eemaldage parool ka sellest profiilist."
+  },
   "Error061": {
     "message": "E061: S3-salvestuspaik `{0}` ei ole olemas. Palun kontrollige salvestuspaiga nime, lõpppunkti URL-i ja piirkonda."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Järjehoidjad selles kaustas salvestatakse serverisse linkidena ja lingid serveris salvestatakse järjehoidjatena selles brauseri järjehoidjate kaustas."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "See brauser ei anna laiendustele juurdepääsu oma järjehoidjatele, mistõttu floccus ei saa siin järjehoidjate kausta sünkroonida. Selle asemel saad sünkroonida oma brauseri vahelehti või kasutada floccus-rakendust Androidi või iOS-i jaoks, et sünkroonida oma järjehoidjad sellel seadmel."
   },
   "LabelRootfolder": {
     "message": "Juurkaust"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Kustuta see profil (sellega sa ei eemalda oma järjehoidjaid)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Kustuta see profiil koos selle järjehoidjatega. Järjehoidjad kustutatakse sellelt seadmelt ning alles jääb ainult sinu serveris olev koopia. Kui soovid neid säilitada, kasuta esmalt ülal asuvat funktsiooni „Ekspordi järjehoidjad”."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Kas soovid seda profiili tõesti kustutada? Su järjehoidjad ei kustu."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Kas soovid seda profiili tõesti kustutada? Kõik selle profiili järjehoidjad kustutatakse sellelt seadmelt. Säilitatakse ainult sinu serveris olev koopia, kui see üldse olemas on."
   },
   "LabelSyncfromscratch": {
     "message": "Käivita sünkroniseerimine puhtalt kohalt"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Tehke Ko-fi kaudu regulaarne või ühekordne annetus projekti toetamiseks."
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Toeta projekti arendust ühekordse maksega Wero teenusest"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Toetamiseks võis skaneerida seda QR-koodi oma Wero rakendusest."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Alternatiivina otsi Wero rakendusest märksõna „{0}“ ning selle aluselt leiad minu rakendus ja saad seda toetada.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Pangaülekanne"
+  },
+  "DescriptionBankwire": {
+    "message": "Toeta projekti arendust ühekordse või mitmete pangaülekannetega"
+  },
+  "LabelAccountholder": {
+    "message": "Kontoomanik"
+  },
   "LegacyAdapterDeprecation": {
     "message": "See vana profiiltüüp on aegunud ja see eemaldatakse peagi. Palun lülitage üle uuele nextcloudi sünkroonimismeetodile. Parem jõudlus ja täpsus ootavad teid."
   },
@@ -520,7 +557,7 @@
     "message": "Sisestatud profiilid"
   },
   "DescriptionNestedSync": {
-    "message": "Saate profiilid pesitseda nii, et vanemkaust kuulub profiilile A ja alamkaust profiilile A ja B. Kas soovite lubada ka teistel profiilidel selle profiili kausta sünkroonida?"
+    "message": "Selle profiili kaust võib asuda kaustas, mida sünkroniseerib mõni teine profiil. Vaikimisi jätab see teine profiil selle kausta sünkroniseerimata, mistõttu sünkroniseeritakse selle sisu ainult selle profiili poolt. Kui sa seda lubad, sünkroniseeritakse kaust mõlema profiili poolt."
   },
   "LabelNestedSyncNo": {
     "message": "Ei, ignoreeri selle profiili kausta teistes profiilides"
@@ -538,7 +575,7 @@
     "message": "Profiilide importimine"
   },
   "DescriptionExport": {
-    "message": "Valige allpool profiilid, mida soovite faili eksportida, et saaksite samu profiile hõlpsasti uuesti luua teises seadmes või brauseris."
+    "message": "Valige allpool need profiilid, mida soovite failina eksportida, et saaksite need profiilid hõlpsasti uuesti luua mõnel teisel seadmel või brauseris. Fail sisaldab ainult profiilide seadeid, mitte teie järjehoidjaid."
   },
   "DescriptionImport": {
     "message": "Impordi siin eksporditud profiile sisaldav fail, et uuesti luua teise seadme või brauseri abil eksporditud profiilid. Veenduge, et pärast importimist seate õiged sünkroonimiskaustad uuesti."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "Serverisse salvestatud lingid avatakse teie brauseris brauseri vahekaartidena ja olemasolevad avatud brauseri vahekaardid salvestatakse serveris olevate linkidena. Pange tähele, et sõltuvalt sellest, kui palju linke on serverisse salvestatud, võib see teie brauseri ülekoormata, kuna need kõik avatakse järgmisel sünkroonimisel vahekaartidena."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Eira esiletõstetud vahekaarte"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Kinnitatud vahekaarte ei laadita serverisse üles ega suleta ega liigutata sünkroonimise käigus. Kui lülitad selle funktsiooni sisse profiilis, mille kinnitatud vahekaardid on juba sünkroonitud, eemaldatakse need serverist, mis sulgeb nende koopiad teistel seadmetel."
   },
   "LabelTabs": {
     "message": "Registrid"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Sa ei saa kausta iseendasse teiseldada"
   },
+  "ErrorInvalidurl": {
+    "message": "Vigane võrguaadress"
+  },
   "ErrorNofolderselected": {
     "message": "Sa poel ühtegi kausta valinud"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Need inimesed on teinud Floccuse olemasolu võimalikuks"
+  },
+  "LabelTranslators": {
+    "message": "Tõlkijad"
+  },
+  "DescriptionTranslators": {
+    "message": "Need kaasteelised on osalenud Transifexis floccuse tõlkimisel"
   },
   "LabelSortcustom": {
     "message": "Kohandatud"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "API võti"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "API-võti vajab järgmisi volitusi: Järjehoidjad: lugemine/kirjutamine, Nimekirjad: lugemine/kirjutamine. Kõik muud valikud võib jätta seadistuseks „Puudub”."
+  },
   "LabelKarakeepurl":  {
     "message": "Teie Karakeepi serveri URL"
   },
@@ -1070,5 +1125,152 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "„{0}“ vajab sünkroonimist"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Viimases sünkroniseerimises jäid järjehoidjad välja, kuna see sünkroniseerimismeetod ei toeta nende URL-aadresse. Veakirjades on need loetletud rubriigi „Ignoring … local bookmarks the server does not accept” all. Lae alla redigeerimata logifail, et näha nende URL-aadresse."
+  },
+  "LabelNewProfile": {
+    "message": "Loo uus profiil"
+  },
+  "LabelQuickSetup": {
+    "message": "Kiire seadistamine"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Ütle Floccusele, mida soovid teha ja kuhu oma järjehoidjad salvestada. Floccus valib kõigi muude seadete jaoks sobivad väärtused; saad neid enne profiili loomist üle vaadata."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Täpsemad seaded"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Vali sobiv sünkroniseerimisviis ja seadista kõik parameetrid ise."
+  },
+  "LabelSetupImport": {
+    "message": "Ma kasutan flocgust juba teisel seadmel"
+  },
+  "DescriptionSetupImport": {
+    "message": "Ekspordi oma profiilid teisele seadmele ja impordi need siia, et mõlemal seadmel oleksid samad seaded. Sul tuleb vaid uuesti valida kohalik kaust ning Google Drive’i ja Dropboxi puhul uuesti sisse logida."
+  },
+  "LabelQuickUseCase": {
+    "message": "Mida sa tahad teha?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Sünkroniseeri mu järjehoidjad"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Hoidke järjehoidjate kaust kõigis oma brauserites ja seadmetes ühesugune."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Sünkroniseeri mu vahekaardid seadmete vahel"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Kõikidel teie brauseritel on ühine avatud vahekaartide kogum: kui avate või sulgete vahekaardi ühel seadmel, avatakse või suletakse see ka teistel seadmetel. See toimib kõige paremini, kui kasutate korraga vaid ühte seadet."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Tee sellest brauserist varukoopia"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Laadi selle brauseri avatud vahekaardid regulaarselt serverisse omaette kausta. Igal seadmel, mille sa selliselt seadistad, on oma kaust, ja saad neid kõiki vaadata funktsiooni „Näita teiste seadmete vahekaarte” abil."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Liiguta mu vahelehti käsitsi"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus ei sünkroniseeri su vahelehti kunagi ise. Kui vahetad seadmeid, vali lahkuval seadmel „Tõmba üks kord üles” ja uuel seadmel „Tõmba üks kord alla”."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Näita teiste seadmete vahelehti"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Lae alla vahekaardid, mida teised seadmed varundavad valiku „Varunda selle brauseri vahekaardid” abil, ja salvesta need järjehoidjate kausta, üks kaust iga seadme kohta, neid muutmata."
+  },
+  "LabelDeviceName": {
+    "message": "Seadme nimi"
+  },
+  "DescriptionDeviceName": {
+    "message": "Selle brauseri vahekaarte sisaldava serveril asuva kausta nimi."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Teiste seadmete vahekaardid"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "See kaust ei ole tühi. Selle sisu asendatakse serveril oleva sisuga."
+  },
+  "LabelNewFolder": {
+    "message": "Uus kaust"
+  },
+  "LabelNewFolderName": {
+    "message": "Kausta nimi"
+  },
+  "DescriptionNewFolder": {
+    "message": "Uus kaust luuakse valitud kausta sisse."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Siia ei õnnestunud kausta luua. Valige mõni teine kaust."
+  },
+  "LabelEncrypt": {
+    "message": "Krüpti mu järjehoidjad"
+  },
+  "DescriptionEncrypt": {
+    "message": "Krüpti oma järjehoidjad parooliga enne nende üleslaadimist, et neid saaksid lugeda ainult sinu seadmed."
+  },
+  "LabelQuickSummary": {
+    "message": "Oled valmis oma profiili looma?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Kõiki neid saad hiljem muuta profiili seadetest või kohe valiku „Kohandamine” kaudu."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Sünkroniseerimismeetod"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Konto"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Sünkroniseerimine"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Alles siis, kui sa selle käivitad"
+  },
+  "LabelCustomize": {
+    "message": "Kohandamine"
+  },
+  "LabelCreate": {
+    "message": "Loo"
+  },
+  "LabelYes": {
+    "message": "Jah"
+  },
+  "LabelNo": {
+    "message": "Ei"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Järjehoidjad"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Vahekaardid"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Tabs’i varukoopia ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Vahekaardid"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Teiste seadmete vahekaardid"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Millist järjehoidjate kausta soovid sünkroonida?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Kuidas seda seadet nimetatakse?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Kas soovid oma järjehoidjaid krüpteerida?"
+  },
+  "LabelFileFolder": {
+    "message": "Kausta järjehoidjate failis"
+  },
+  "DescriptionFileFolder": {
+    "message": "Sünkroniseeri ainult see järjehoidjate faili kaust, nt /Device tabs/Laptop, ja jäta ülejäänud fail puutumata. Veel mitteolemasolevad kaustad luuakse. Jäta väli tühjaks, et sünkroniseerida kogu fail."
   }
 }
