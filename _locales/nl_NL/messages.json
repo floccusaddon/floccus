@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: Het bladwijzerbestand op de server is tijdens deze synchronisatie door een ander apparaat gewijzigd. Floccus zal opnieuw synchroniseren om deze wijzigingen op te nemen."
   },
+  "Error062": {
+    "message": "E062: Het bladwijzerbestand op de server is niet meer versleuteld, hoewel dit profiel het eerder wel versleuteld had gesynchroniseerd. Mogelijk heeft iemand zonder jouw wachtwoord het bestand vervangen. Als je de versleuteling opzettelijk hebt verwijderd, verwijder dan ook het wachtwoord uit dit profiel."
+  },
   "Error061": {
     "message": "E061: De S3-bucket `{0}` bestaat niet. Controleer de naam van de bucket, de URL van het eindpunt en de regio."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Bladwijzers in deze bladwijzermap worden opgeslagen als links op de server en links op de server worden opgeslagen als bladwijzers in deze bladwijzermap in deze browser."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Deze browser geeft extensies geen toegang tot de bladwijzers, waardoor Floccus hier geen bladwijzermap kan synchroniseren. Je kunt in plaats daarvan je browsertabbladen synchroniseren, of de Floccus-app voor Android of iOS gebruiken om je bladwijzers op dit apparaat te synchroniseren."
   },
   "LabelRootfolder": {
     "message": "Basismap"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Verwijder dit profiel (hierdoor worden je bladwijzers niet verwijderd)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Verwijder dit profiel samen met de bijbehorende bladwijzers. De bladwijzers worden van dit apparaat verwijderd; er blijft alleen een kopie op uw server over. Gebruik eerst de optie ‘Bladwijzers exporteren’ hierboven als u ze wilt behouden."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Wil je dit profiel echt verwijderen? Je bladwijzers worden niet verwijderd."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Wilt u dit profiel echt verwijderen? Alle bladwijzers in dit profiel worden van dit apparaat verwijderd. Alleen een eventuele kopie op uw server blijft bewaard."
   },
   "LabelSyncfromscratch": {
     "message": "Start synchronisatie vanaf het begin"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Doneer regelmatig of eenmalig via Ko-fi om het project te steunen"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Doe een eenmalige donatie via Wero om het project te steunen"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Je kunt deze QR-code scannen met je Wero-app om een donatie te doen."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Je kunt ook in de Wero-app zoeken naar ‘ {0} ’ om mijn profiel te vinden en op deze manier een donatie te doen.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Bankoverschrijving"
+  },
+  "DescriptionBankwire": {
+    "message": "Doe een eenmalige of periodieke donatie via een bankoverschrijving om het project te steunen"
+  },
+  "LabelAccountholder": {
+    "message": "Rekeninghouder"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Dit oude profieltype is verouderd en wordt binnenkort verwijderd. Schakel over naar de nieuwe nextcloud synchronisatiemethode. Dit zorgt voor verbeterde prestaties en hogere nauwkeurigheid."
   },
@@ -520,7 +557,7 @@
     "message": "Gekoppelde profielen"
   },
   "DescriptionNestedSync": {
-    "message": "Je kunt profielen koppelen zodat een bovenliggende map bij profiel A hoort en een submap bij profiel A en B. Wil je andere profielen toestaan om de map van dit profiel ook te synchroniseren?"
+    "message": "De map van dit profiel bevindt zich mogelijk in een map die door een ander profiel wordt gesynchroniseerd. Standaard slaat dat andere profiel deze map over, zodat de inhoud ervan alleen door dit profiel wordt gesynchroniseerd. Als je dit toestaat, wordt de map door beide profielen gesynchroniseerd."
   },
   "LabelNestedSyncNo": {
     "message": "Nee, negeer de map van dit profiel in andere profielen"
@@ -538,7 +575,7 @@
     "message": "Profielen importeren"
   },
   "DescriptionExport": {
-    "message": "Selecteer hieronder profielen die je wilt exporteren naar een bestand, zodat je dezelfde profielen eenvoudig opnieuw kunt aanmaken op een ander apparaat of in een andere browser."
+    "message": "Selecteer hieronder de profielen die u naar een bestand wilt exporteren, zodat u dezelfde profielen eenvoudig op een ander apparaat of in een andere browser kunt herstellen. Het bestand bevat alleen de instellingen van de profielen, niet uw bladwijzers."
   },
   "DescriptionImport": {
     "message": "Importeer hier een bestand met geëxporteerde profielen om profielen die op een ander apparaat of in een andere browser zijn geëxporteerd opnieuw aan te maken. Zorg ervoor dat u de juiste synchronisatiemappen opnieuw instelt na het importeren."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "Koppelingen die op de server zijn opgeslagen, worden geopend als browsertabbladen in je browser en bestaande open browsertabbladen worden opgeslagen als koppelingen op je server. Houd er rekening mee dat, afhankelijk van hoeveel links er op de server zijn opgeslagen en omdat ze allemaal als tabbladen worden geopend, bij de volgende synchronisatieslag je browser mogelijk overbelast raakt."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Vastgezette tabbladen negeren"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Vastgezette tabbladen worden niet naar de server geüpload en worden bij een synchronisatie niet gesloten of verplaatst. Als je deze optie inschakelt voor een profiel waarbij vastgezette tabbladen al zijn gesynchroniseerd, worden ze van de server verwijderd, waardoor de kopieën ervan op je andere apparaten worden gesloten."
   },
   "LabelTabs": {
     "message": "Tabbladen"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Kan een map niet naar zichzelf verplaatsen"
   },
+  "ErrorInvalidurl": {
+    "message": "Ongeldige URL"
+  },
   "ErrorNofolderselected": {
     "message": "Er is geen map geselecteerd"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Deze mensen hebben geholpen floccus mogelijk te maken"
+  },
+  "LabelTranslators": {
+    "message": "Vertalers"
+  },
+  "DescriptionTranslators": {
+    "message": "Deze mensen hebben ‘floccus’ op Transifex in hun taal vertaald"
   },
   "LabelSortcustom": {
     "message": "Aangepast"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "API-sleutel"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "De API-sleutel heeft de volgende scopes nodig: Bladwijzers: lezen/schrijven, Lijsten: lezen/schrijven. Voor al het andere kun je ‘Geen’ instellen."
+  },
   "LabelKarakeepurl":  {
     "message": "De URL van je Karakeep-server"
   },
@@ -1070,5 +1125,152 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} moet worden gesynchroniseerd"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Bladwijzers zijn bij de laatste synchronisatie buiten beschouwing gelaten, omdat hun URL’s niet worden ondersteund door deze synchronisatiemethode. In de foutopsporingslogboeken staan ze vermeld onder ‘… lokale bladwijzers negeren die de server niet accepteert’. Download het onbewerkte logboek om hun URL’s te bekijken."
+  },
+  "LabelNewProfile": {
+    "message": "Een nieuw profiel aanmaken"
+  },
+  "LabelQuickSetup": {
+    "message": "Snelle installatie"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Geef aan Floccus door wat je wilt doen en waar je je bladwijzers wilt opslaan. Floccus kiest voor al het andere verstandige instellingen; je kunt deze controleren voordat het profiel wordt aangemaakt."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Geavanceerde instellingen"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Kies uit alle synchronisatiemethoden en stel elke instelling zelf in."
+  },
+  "LabelSetupImport": {
+    "message": "Ik gebruik Floccus al op een ander apparaat"
+  },
+  "DescriptionSetupImport": {
+    "message": "Exporteer je profielen op je andere apparaat en importeer ze hier, zodat beide apparaten dezelfde instellingen gebruiken. Je hoeft alleen de lokale map opnieuw te selecteren en, voor Google Drive en Dropbox, opnieuw in te loggen."
+  },
+  "LabelQuickUseCase": {
+    "message": "Wat wil je doen?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Mijn bladwijzers synchroniseren"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Zorg ervoor dat de map met bladwijzers in al je browsers en op al je apparaten hetzelfde is."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Mijn tabbladen tussen apparaten synchroniseren"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Al je browsers delen één set geopende tabbladen: als je op één apparaat een tabblad opent of sluit, wordt dit ook op de andere apparaten geopend of gesloten. Dit werkt het beste als je slechts één apparaat tegelijk gebruikt."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Maak een back-up van de tabbladen van deze browser"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Zorg ervoor dat de geopende tabbladen van deze browser regelmatig naar een aparte map op de server worden geüpload. Elk apparaat dat je op deze manier instelt, heeft zijn eigen map, en je kunt ze allemaal bekijken via \"Tabbladen van andere apparaten weergeven\"."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Mijn tabbladen handmatig verplaatsen"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus synchroniseert je tabbladen nooit automatisch. Wanneer je van apparaat wisselt, kies je ‘Eenmaal omhoog schuiven’ op het apparaat dat je achterlaat en ‘Eenmaal omlaag schuiven’ op het apparaat waarnaar je overschakelt."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Tabbladen van andere apparaten weergeven"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Zet de tabbladen waarvan je op je andere apparaten een back-up hebt gemaakt via de optie \"Een back-up maken van de tabbladen van deze browser\" in een map met bladwijzers, met één map per apparaat, zonder ze te wijzigen."
+  },
+  "LabelDeviceName": {
+    "message": "Naam van het apparaat"
+  },
+  "DescriptionDeviceName": {
+    "message": "De naam van de map op de server waarin de tabbladen van deze browser zijn opgeslagen."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Tabbladen van andere apparaten"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Deze map is niet leeg. De inhoud ervan wordt vervangen door de gegevens op de server."
+  },
+  "LabelNewFolder": {
+    "message": "Nieuwe map"
+  },
+  "LabelNewFolderName": {
+    "message": "Naam van de map"
+  },
+  "DescriptionNewFolder": {
+    "message": "De nieuwe map wordt aangemaakt in de geselecteerde map."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Het is niet gelukt om hier een map aan te maken. Kies een andere map."
+  },
+  "LabelEncrypt": {
+    "message": "Mijn bladwijzers versleutelen"
+  },
+  "DescriptionEncrypt": {
+    "message": "Versleutel je bladwijzers met een wachtzin voordat ze worden geüpload, zodat alleen jouw apparaten ze kunnen lezen."
+  },
+  "LabelQuickSummary": {
+    "message": "Klaar om je profiel aan te maken?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Je kunt dit allemaal later aanpassen in de profielinstellingen, of meteen via ‘Aanpassen’."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Synchronisatiemethode"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Account"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Synchronisaties"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Pas als je het start"
+  },
+  "LabelCustomize": {
+    "message": "Aanpassen"
+  },
+  "LabelCreate": {
+    "message": "Aanmaken"
+  },
+  "LabelYes": {
+    "message": "Ja"
+  },
+  "LabelNo": {
+    "message": "Nee"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Bladwijzers"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Tabbladen"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Back-up van tabbladen ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Tabbladen"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Tabbladen van andere apparaten"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Welke bladwijzermap wil je synchroniseren?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Hoe heet dit apparaat?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Wil je je bladwijzers versleutelen?"
+  },
+  "LabelFileFolder": {
+    "message": "Map in het bladwijzerbestand"
+  },
+  "DescriptionFileFolder": {
+    "message": "Synchroniseer alleen deze map van het bladwijzerbestand, bijvoorbeeld /Device tabs/Laptop, en laat de rest van het bestand ongewijzigd. Mappen die nog niet bestaan, worden aangemaakt. Laat het veld leeg om het hele bestand te synchroniseren."
   }
 }
