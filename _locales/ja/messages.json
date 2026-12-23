@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: この同期中に、サーバー上のブックマークファイルが別のデバイスによって変更されました。Floccusは、それらの変更を反映するために再度同期を行います。"
   },
+  "Error062": {
+    "message": "E062: サーバー上のブックマークファイルは、以前は暗号化された状態で同期されていたにもかかわらず、現在は暗号化されていません。パスフレーズを知らない誰かが、そのファイルを置き換えた可能性があります。意図的に暗号化を解除した場合は、このプロファイルからもパスフレーズを削除してください。"
+  },
   "Error061": {
     "message": "E061: S3 バケット `{0}` は存在しません。バケット名、エンドポイント URL、およびリージョンをご確認ください。"
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "ブックマークフォルダーのブックマークはサーバーにリンクとして保存され、サーバーのリンクはブラウザーのブックマークフォルダーにブックマークとして保存されます。"
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "このブラウザでは、拡張機能にブックマークへのアクセス権限が与えられていないため、floccusはこのデバイス上のブックマークフォルダを同期できません。代わりに、ブラウザのタブを同期するか、AndroidまたはiOS用のfloccusアプリを使用して、このデバイス上のブックマークを同期してください。"
   },
   "LabelRootfolder": {
     "message": "ルートフォルダー"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "このプロファイルを削除 (ブックマークは削除しません)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "このプロフィールとブックマークを削除します。ブックマークはこのデバイスから削除され、サーバー上のコピーのみが残ります。ブックマークを保存したい場合は、まず上の「ブックマークをエクスポート」をご利用ください。"
+  },
+  "ConfirmRemoveaccount": {
+    "message": "このプロフィールを本当に削除しますか？ブックマークは削除されません。"
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "このプロファイルを本当に削除しますか？このプロファイル内のすべてのブックマークがこのデバイスから削除されます。サーバー上に保存されているコピー（ある場合）のみが残ります。"
   },
   "LabelSyncfromscratch": {
     "message": "スクラッチしてから同期をトリガー"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Ko-fi で 1 回限りまたは定期的な寄付をしてプロジェクトを支援する"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Weroを通じて、このプロジェクトを支援するための1回限りの寄付を行ってください"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "WeroアプリでこのQRコードをスキャンして、寄付を行うことができます。"
+  },
+  "DescriptionWeroSearch": {
+    "message": "あるいは、Weroアプリで「{0} 」を検索して私のプロフィールを見つけ、そちらから寄付することもできます。",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "銀行振込"
+  },
+  "DescriptionBankwire": {
+    "message": "このプロジェクトを支援するために、銀行振込による一回限りの寄付または定期的な寄付を行ってください"
+  },
+  "LabelAccountholder": {
+    "message": "口座名義人"
+  },
   "LegacyAdapterDeprecation": {
     "message": "このレガシープロファイルタイプは非推奨になり、間もなく削除されます。新しい Nextcloud の同期方法に変更してください。改善されたパフォーマンスと精度でななたをお待ちしています。"
   },
@@ -520,7 +557,7 @@
     "message": "入れ子プロファイル"
   },
   "DescriptionNestedSync": {
-    "message": "親フォルダーがプロファイル A に属し、子フォルダーがプロファイル A と B に属するというように、プロファイルを入れ子にすることができます。他のプロファイルにこのプロファイル内のフォルダーを同期することを許可しますか？"
+    "message": "このプロフィールのフォルダは、別のプロファイルが同期しているフォルダ内に含まれている可能性があります。デフォルトでは、その別のプロファイルはこのフォルダを同期対象から除外するため、その内容はこのプロファイルによってのみ同期されます。許可すれば、そのフォルダは両方のプロファイルによって同期されます。"
   },
   "LabelNestedSyncNo": {
     "message": "いいえ、他のプロファイルではこのアカウントのフォルダーを無視します"
@@ -538,7 +575,7 @@
     "message": "プロファイルをインポート"
   },
   "DescriptionExport": {
-    "message": "次から、ファイルにエクスポートするプロファイルを選択してください。同じプロファイルを別の端末やブラウザーで簡単に再設定できるようになります。"
+    "message": "別のデバイスやブラウザで同じプロファイルを簡単に再現できるよう、ファイルにエクスポートしたいプロファイルを以下から選択してください。このファイルにはプロファイルの設定のみが含まれており、ブックマークは含まれません。"
   },
   "DescriptionImport": {
     "message": "別の端末やブラウザーでファイルにエクスポートしたプロファイルを再作成できます。インポートした後、正しい同期フォルダーを再設定してください。"
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "サーバーに保存されているリンクはブラウザーのタブとして開かれ、既に開いているタブはサーバーにリンクとして保存されます。次の同期実行時にすべてのリンクがタブとして開かれるため、サーバーに保存されているリンクの数によってはブラウザーが負荷に耐えられない可能性があります。"
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "固定されたタブを無視する"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "固定されたタブは、サーバーにアップロードされることもなく、同期によって閉じられたり移動されたりすることもありません。すでに固定タブが同期されているプロファイルでこの機能を有効にすると、サーバーからそれらのタブが削除され、他のデバイス上のコピーも閉じられます。"
   },
   "LabelTabs": {
     "message": "タブ"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "フォルダーをその中に移動することはできません"
   },
+  "ErrorInvalidurl": {
+    "message": "無効なURL"
+  },
   "ErrorNofolderselected": {
     "message": "フォルダーが選択されていません"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "これらの人々が floccus の開発を可能にしました"
+  },
+  "LabelTranslators": {
+    "message": "翻訳者"
+  },
+  "DescriptionTranslators": {
+    "message": "これらの人々は、Transifex上で「floccus」を自分たちの言語に翻訳しました"
   },
   "LabelSortcustom": {
     "message": "カスタム"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "API キー"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "APIキーには、以下のスコープが必要です：「ブックマーク：読み取り/書き込み」、「リスト：読み取り/書き込み」。それ以外の項目はすべて「なし」に設定できます。"
+  },
   "LabelKarakeepurl":  {
     "message": "Karakeep サーバーの URL"
   },
@@ -1070,5 +1125,152 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} 同期が必要"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} ブックマークは、この同期方式ではそのURLがサポートされていないため、前回の同期から除外されました。デバッグログには、これらが「サーバーが受け付けないローカルのブックマークを無視中…」という項目に一覧表示されています。URLを確認するには、非編集版のログをダウンロードしてください。"
+  },
+  "LabelNewProfile": {
+    "message": "新しいプロフィールを設定する"
+  },
+  "LabelQuickSetup": {
+    "message": "クイックセットアップ"
+  },
+  "DescriptionQuickSetup": {
+    "message": "floccus に、どのような操作を行いたいか、ブックマークをどこに保存したいかを指定してください。それ以外の設定については、floccus が適切な設定を選択します。プロファイルが作成される前に、それらの設定を確認することができます。"
+  },
+  "LabelAdvancedSetup": {
+    "message": "詳細設定"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "すべての同期方法から選択し、すべての設定を自分で設定してください。"
+  },
+  "LabelSetupImport": {
+    "message": "別の端末ではすでにfloccusを使っています"
+  },
+  "DescriptionSetupImport": {
+    "message": "別のデバイスでプロファイルをエクスポートし、こちらにインポートすることで、両方のデバイスで同じ設定を使用できるようになります。必要な作業は、ローカルフォルダを再度選択すること、およびGoogleドライブやDropboxの場合は再度ログインすることだけです。"
+  },
+  "LabelQuickUseCase": {
+    "message": "何をしたいですか？"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "ブックマークを同期する"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "すべてのブラウザやデバイスで、ブックマークフォルダの内容を統一しておきましょう。"
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "デバイス間でタブを同期する"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "すべてのブラウザで、開いているタブは共通です。あるデバイスでタブを開いたり閉じたりすると、他のデバイスでもそのタブが開いたり閉じたりします。一度に1台のデバイスだけを使用する場合に、最も快適に動作します。"
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "このブラウザのタブをバックアップする"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "このブラウザで開いているタブを、定期的にサーバー上の専用のフォルダにアップロードします。この設定を行った各デバイスにはそれぞれ独自のフォルダが作成され、「他のデバイスのタブを表示」を選択することで、それらすべてを確認することができます。"
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "タブを手動で移動する"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccusは、自動的にタブを同期することはありません。デバイスを切り替える際は、切り替える前のデバイスで「1回上にスワイプ」、切り替える先のデバイスで「1回下にスワイプ」を選択してください。"
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "他のデバイスからのタブを表示する"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "「このブラウザのタブをバックアップ」機能で他のデバイスからバックアップされたタブを、変更を加えることなく、デバイスごとに1つのフォルダを作成して、ブックマークフォルダにダウンロードしてください。"
+  },
+  "LabelDeviceName": {
+    "message": "デバイス名"
+  },
+  "DescriptionDeviceName": {
+    "message": "このブラウザのタブが保存されている、サーバー上のフォルダの名前。"
+  },
+  "LabelTabsViewerFolder": {
+    "message": "他のデバイスからのタブ"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "このフォルダは空ではありません。その内容は、サーバー上の内容に置き換えられます。"
+  },
+  "LabelNewFolder": {
+    "message": "新しいフォルダ"
+  },
+  "LabelNewFolderName": {
+    "message": "フォルダ名"
+  },
+  "DescriptionNewFolder": {
+    "message": "選択したフォルダ内に新しいフォルダが作成されます。"
+  },
+  "DescriptionNewFolderError": {
+    "message": "この場所にフォルダを作成できませんでした。別のフォルダを選択してください。"
+  },
+  "LabelEncrypt": {
+    "message": "ブックマークを暗号化する"
+  },
+  "DescriptionEncrypt": {
+    "message": "ブックマークをアップロードする前にパスフレーズで暗号化しておけば、自分のデバイスだけがそれを読み取れるようになります。"
+  },
+  "LabelQuickSummary": {
+    "message": "プロフィールを作成する準備はできましたか"
+  },
+  "DescriptionQuickSummary": {
+    "message": "これらはすべて、後でプロフィール設定から変更することもできますし、「カスタマイズ」を使ってすぐに変更することもできます。"
+  },
+  "LabelQuickSummaryService": {
+    "message": "同期の方法"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "アカウント"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "同期"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "それを起動したときだけ"
+  },
+  "LabelCustomize": {
+    "message": "カスタマイズ"
+  },
+  "LabelCreate": {
+    "message": "作成"
+  },
+  "LabelYes": {
+    "message": "はい"
+  },
+  "LabelNo": {
+    "message": "いいえ"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "ブックマーク"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "タブ"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "タブのバックアップ ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "タブ"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "他のデバイスからのタブ"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "どのブックマークフォルダを同期しますか？"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "この機器は何という名前ですか？"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "ブックマークを暗号化しますか？"
+  },
+  "LabelFileFolder": {
+    "message": "ブックマークファイル内のフォルダ"
+  },
+  "DescriptionFileFolder": {
+    "message": "ブックマークファイルのうち、このフォルダ（例：/Device tabs/Laptop）のみを同期し、ファイルの残りの部分は変更しないでください。まだ存在しないフォルダは自動的に作成されます。空欄のままにすると、ファイル全体が同期されます。"
   }
 }
