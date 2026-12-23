@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: Toinen laite muutti palvelimella olevaa kirjanmerkkitiedostoa tämän synkronoinnin aikana. Floccus suorittaa synkronoinnin uudelleen, jotta muutokset otetaan huomioon."
   },
+  "Error062": {
+    "message": "E062: Palvelimella oleva kirjanmerkkitiedosto ei ole enää salattu, vaikka tämä profiili on aiemmin synkronoinut sen salattuna. Joku, jolla ei ole salasanaasi, on saattanut korvata sen. Jos olet poistanut salauksen tarkoituksella, poista salasana myös tästä profiilista."
+  },
   "Error061": {
     "message": "E061: S3-säilytyspaikkaa `{0}` ei ole olemassa. Tarkista säilytyspaikan nimi, päätepisteen URL-osoite ja alue."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Tämän kirjanmerkkikansion linkit tallennetaan palvelimelle linkkeinä ja palvelimen linkit tallennetaan kirjanmerkikeiksi tähän kansioon."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Tämä selain ei salli laajennusten käyttää kirjanmerkkejään, joten floccus ei voi synkronoida kirjanmerkki-kansiota tässä selaimessa. Voit sen sijaan synkronoida selaimen välilehdet tai käyttää floccus-sovellusta Androidille tai iOS:lle kirjanmerkkien synkronointiin tällä laitteella."
   },
   "LabelRootfolder": {
     "message": "Juurikansio"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Poista tämä profiili (tämä ei poista kirjanmerkkejäsi)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Poista tämä profiili ja sen kirjanmerkit. Kirjanmerkit poistetaan tästä laitteesta, ja jäljelle jää vain palvelimellasi oleva kopio. Käytä ensin yllä olevaa ”Vie kirjanmerkit” -toimintoa, jos haluat säilyttää ne."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Haluatko todella poistaa tämän profiilin? Kirjanmerkkisi eivät poistu."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Haluatko todella poistaa tämän profiilin? Kaikki tämän profiilin kirjanmerkit poistetaan tästä laitteesta. Ainoastaan palvelimellasi oleva kopio, jos sellainen on, säilyy."
   },
   "LabelSyncfromscratch": {
     "message": "Aloita synkronointi alusta"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Tue projektia kertaluontoisella tai toistuvalla lahjoituksella Ko-fin välityksellä."
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Tee kertaluonteinen lahjoitus Weron kautta hankkeen tukemiseksi"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Voit skannata tämän QR-koodin Wero-sovelluksellasi ja tehdä lahjoituksen."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Vaihtoehtoisesti voit etsiä Wero-sovelluksesta hakusanalla ” {0} ”, jolloin löydät profiilini ja voit tehdä lahjoituksen tällä tavalla.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Pankkisiirto"
+  },
+  "DescriptionBankwire": {
+    "message": "Tue hanketta tekemällä kertaluonteinen tai säännöllinen lahjoitus pankkisiirrolla"
+  },
+  "LabelAccountholder": {
+    "message": "Tilin haltija"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Tätä vanha profiilityyppiä ei enää tueta ja se poistetaan pian kokonaan. Vaihda uutee Nexcloud-synkronointiin, joka tarjoaa suorituskykyä ja tarkkuutta."
   },
@@ -520,7 +557,7 @@
     "message": "Sisäkkäiset profiilit"
   },
   "DescriptionNestedSync": {
-    "message": "Voit määrittää sisäkkäisiä profiileja niin, että yläkansio kuuluu profiiliin A, ja alikansio profiiliin A ja B. Haluatko sallia muiden profiilien synkronoida tämän profiilin kansion."
+    "message": "Tämän profiilin kansio saattaa sijaita kansiossa, jota toinen profiili synkronoi. Oletusasetuksena kyseinen toinen profiili ohittaa tämän kansion, joten sen sisältö synkronoidaan vain tämän profiilin toimesta. Jos sallit sen, kansio synkronoidaan molempien profiilien toimesta."
   },
   "LabelNestedSyncNo": {
     "message": "En. Ohita tämän profiilin kansio muissa profiileissa."
@@ -538,7 +575,7 @@
     "message": "Tuo profiilit"
   },
   "DescriptionExport": {
-    "message": "Valitse tiedostoon vietävät profiilit. Tiedoston avulla voit helposti tuoda profiilisi muihin selaimiin ja laitteisiin."
+    "message": "Valitse alla ne profiilit, jotka haluat viedä tiedostoon, jotta voit helposti luoda samat profiilit uudelleen toisella laitteella tai selaimella. Tiedosto sisältää vain profiilien asetukset, ei kirjanmerkkejäsi."
   },
   "DescriptionImport": {
     "message": "Palauta muissa selaimissa tai laitteissa aiemmin luodut profiilit tuomalla viedyt profiilit siältävä tiedosto. Huomioi, että oikeat synkronointikansiot on määritettävä tuonnin jälkeen uudelleen."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "Palvelimelle tallennetut linkit avataan selaimen välilehtinä ja selaimen nykyiset välilehdet tallennetaan palvelimelle linkkeinä. Huomioi, että palvelimelle tallennettujen linkkien suuri määrä voi seuraavan synkronoinnin yhteydessä ylikuormittaa selaimesi."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Ohita kiinnitetyt välilehdet"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Kiinnitettyjä välilehtiä ei ladata palvelimelle, eikä niitä suljeta tai siirretä synkronoinnin yhteydessä. Jos otat tämän toiminnon käyttöön profiilissa, jonka kiinnitetyt välilehdet on jo synkronoitu, ne poistetaan palvelimelta, minkä seurauksena niiden kopiot sulkeutuvat muilla laitteillasi."
   },
   "LabelTabs": {
     "message": "Välilehdet"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Kansiota ei voida siirtää itseensä"
   },
+  "ErrorInvalidurl": {
+    "message": "Virheellinen URL-osoite"
+  },
   "ErrorNofolderselected": {
     "message": "Kansiota ei ole valittu"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Nämä henkilöt ovat mahdollistaneet Floccuksen"
+  },
+  "LabelTranslators": {
+    "message": "Kääntäjät"
+  },
+  "DescriptionTranslators": {
+    "message": "Nämä henkilöt ovat kääntäneet sanan ”floccus” omalle kielelleen Transifex-palvelussa"
   },
   "LabelSortcustom": {
     "message": "Mukautettu"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "API-avain"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "API-avaimelle tarvitaan seuraavat käyttöoikeusalueet: Kirjanmerkit: Luku/kirjoitus, Luettelot: Luku/kirjoitus. Kaikki muut asetukset voidaan jättää arvoon ”Ei mitään”."
+  },
   "LabelKarakeepurl":  {
     "message": "Karakeep-palvelimen URL-osoite"
   },
@@ -1070,5 +1125,152 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} vaatii synkronoinnin"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Kirjanmerkit jäivät pois viimeisimmästä synkronoinnista, koska tämän synkronointimenetelmän avulla niiden URL-osoitteita ei tueta. Virhelokissa ne on lueteltu kohdassa ”Ohitetaan … paikalliset kirjanmerkit, joita palvelin ei hyväksy”. Lataa sensuroimaton loki, jotta voit tarkastella niiden URL-osoitteita."
+  },
+  "LabelNewProfile": {
+    "message": "Luo uusi profiili"
+  },
+  "LabelQuickSetup": {
+    "message": "Pika-asennus"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Kerro Floccusille, mitä haluat tehdä ja mihin kirjanmerkkisi tallennetaan. Floccus valitsee järkevät asetukset kaikkeen muuhun; voit tarkistaa ne ennen profiilin luomista."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Lisäasetukset"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Valitse haluamasi synkronointitapa ja määritä kaikki asetukset itse."
+  },
+  "LabelSetupImport": {
+    "message": "Käytän floccula jo toisella laitteella"
+  },
+  "DescriptionSetupImport": {
+    "message": "Vie profiilisi toiselle laitteellesi ja tuo ne tänne, jotta molemmissa laitteissa on samat asetukset. Sinun tarvitsee vain valita paikallinen kansio uudelleen ja, jos käytät Google Drivea tai Dropboxia, kirjautua sisään uudelleen."
+  },
+  "LabelQuickUseCase": {
+    "message": "Mitä haluat tehdä?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Synkronoi kirjanmerkkini"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Pidä kirjanmerkki-kansio samana kaikissa selaimissasi ja laitteissasi."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Synkronoi välilehteni laitteiden välillä"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Kaikilla selaimillasi on yhteinen avoimien välilehtien joukko: kun avaat tai suljet välilehden yhdellä laitteella, se avautuu tai sulkeutuu myös muilla laitteilla. Toimii parhaiten, jos käytät yhtä laitetta kerrallaan."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Varmuuskopioi tämän selaimen välilehdet"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Lataa tämän selaimen avoimet välilehdet säännöllisesti omalle kansiolleen palvelimelle. Jokaisella tällä tavalla määritetyllä laitteella on oma kansionsa, ja voit tarkastella niitä kaikkia valitsemalla ”Näytä muiden laitteiden välilehdet”."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Siirrä välilehteni manuaalisesti"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus ei koskaan synkronoi välilehtiäsi automaattisesti. Kun vaihdat laitetta, valitse ”Työnnä kerran ylös” laitteella, josta poistut, ja ”Vedä kerran alas” laitteella, johon siirryt."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Näytä välilehdet muilta laitteilta"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Lataa välilehdet, jotka muut laitteesi varmuuskopioivat valinnalla ”Varmuuskopioi tämän selaimen välilehdet”, kirjanmerkki-kansioon – yksi kansio kutakin laitetta kohti – muuttamatta niitä."
+  },
+  "LabelDeviceName": {
+    "message": "Laitteen nimi"
+  },
+  "DescriptionDeviceName": {
+    "message": "Sen palvelimella sijaitsevan kansion nimi, jossa tämän selaimen välilehdet on tallennettu."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Välilehdet muista laitteista"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Tämä kansio ei ole tyhjä. Sen sisältö korvataan palvelimella olevalla sisällöllä."
+  },
+  "LabelNewFolder": {
+    "message": "Uusi kansio"
+  },
+  "LabelNewFolderName": {
+    "message": "Kansion nimi"
+  },
+  "DescriptionNewFolder": {
+    "message": "Uusi kansio luodaan valitun kansion sisään."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Kansiota ei voitu luoda tähän. Valitse toinen kansio."
+  },
+  "LabelEncrypt": {
+    "message": "Salaa kirjanmerkkini"
+  },
+  "DescriptionEncrypt": {
+    "message": "Salaa kirjanmerkkisi salasanalla ennen niiden lataamista, jotta vain omat laitteesi voivat lukea niitä."
+  },
+  "LabelQuickSummary": {
+    "message": "Oletko valmis luomaan profiilisi?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Voit muuttaa näitä kaikkia myöhemmin profiilin asetuksissa tai heti ”Mukauta”-toiminnolla."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Synkronointitapa"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Tili"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Synkronoinnit"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Vasta kun käynnistät sen"
+  },
+  "LabelCustomize": {
+    "message": "Mukauta"
+  },
+  "LabelCreate": {
+    "message": "Luo"
+  },
+  "LabelYes": {
+    "message": "Kyllä"
+  },
+  "LabelNo": {
+    "message": "Ei"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Kirjanmerkit"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Välilehdet"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Välilehtien varmuuskopiointi ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Välilehdet"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Välilehdet muista laitteista"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Minkä kirjanmerkki-kansion haluat synkronoida?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Mikä tämän laitteen nimi on?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Haluatko salata kirjanmerkkisi?"
+  },
+  "LabelFileFolder": {
+    "message": "Kansio kirjanmerkkitiedostossa"
+  },
+  "DescriptionFileFolder": {
+    "message": "Synkronoi vain tämä kirjanmerkkitiedoston kansio, esim. /Device tabs/Laptop, ja jätä tiedoston muut osat synkronoimatta. Vielä olemattomat kansiot luodaan. Jätä kenttä tyhjäksi, jos haluat synkronoida koko tiedoston."
   }
 }
