@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: Fișierul cu marcaje de pe server a fost modificat de un alt dispozitiv în timpul acestei sincronizări. Floccus va efectua din nou sincronizarea pentru a include aceste modificări."
   },
+  "Error062": {
+    "message": "E062: Fișierul cu marcaje de pe server nu mai este criptat, deși acest profil l-a sincronizat anterior în format criptat. Este posibil ca cineva care nu cunoaște fraza de acces să-l fi înlocuit. Dacă ați dezactivat criptarea în mod intenționat, eliminați fraza de acces și din acest profil."
+  },
   "Error061": {
     "message": "E061: Bucket-ul S3 `{0}` nu există. Vă rugăm să verificați numele bucket-ului, adresa URL a punctului de acces și regiunea."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Marcajele din acest dosar de marcaje vor fi stocate ca link-uri pe server, iar link-urile de pe server vor fi stocate ca marcaje în acest dosar de marcaje din acest browser."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Acest browser nu permite extensiilor să acceseze marcajele sale, așa că floccus nu poate sincroniza un dosar de marcaje aici. În schimb, poți sincroniza filele browserului sau poți folosi aplicația floccus pentru Android sau iOS pentru a-ți sincroniza marcajele pe acest dispozitiv."
   },
   "LabelRootfolder": {
     "message": "Dosar rădăcină"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Ștergeți acest profil (acest lucru nu vă va șterge marcajele)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Ștergeți acest profil împreună cu marcajele sale. Marcajele vor fi șterse de pe acest dispozitiv, rămânând doar o copie pe serverul dumneavoastră. Dacă doriți să le păstrați, utilizați mai întâi opțiunea „Exportați marcajele” de mai sus."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Chiar vrei să ștergi acest profil? Marcajele tale nu vor fi șterse."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Chiar doriți să ștergeți acest profil? Toate marcajele din acest profil vor fi șterse de pe acest dispozitiv. Va rămâne doar o copie pe serverul dvs., dacă există."
   },
   "LabelSyncfromscratch": {
     "message": "Trigger sync de la zero"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Faceți o donație periodică sau unică prin Ko-fi pentru a sprijini proiectul"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Fă o donație unică prin Wero pentru a susține proiectul"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Poți scana acest cod QR cu aplicația Wero pentru a face o donație."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Alternativ, poți căuta „ {0} ” în aplicația Wero pentru a-mi găsi profilul și a face o donație în acest fel.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Transfer bancar"
+  },
+  "DescriptionBankwire": {
+    "message": "Faceți o donație unică sau periodică prin transfer bancar pentru a sprijini proiectul"
+  },
+  "LabelAccountholder": {
+    "message": "Titularul contului"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Acest tip de profil moștenit este depreciat și va fi eliminat în curând. Vă rugăm să treceți la noua metodă de sincronizare nextcloud. Vă așteaptă performanțe și acuratețe îmbunătățite."
   },
@@ -520,7 +557,7 @@
     "message": "Profiluri imbricate"
   },
   "DescriptionNestedSync": {
-    "message": "Puteți anida profiluri astfel încât un dosar părinte să aparțină profilului A și un subdosar profilurilor A și B. Doriți să permiteți și altor profiluri să sincronizeze dosarul acestui profil?"
+    "message": "Este posibil ca folderul acestui profil să se afle într-un folder sincronizat de un alt profil. În mod implicit, celălalt profil omite acest folder, astfel încât conținutul său este sincronizat doar de acest profil. Dacă permiteți acest lucru, folderul va fi sincronizat de ambele profiluri."
   },
   "LabelNestedSyncNo": {
     "message": "Nu, ignorați folderul acestui profil în alte profiluri"
@@ -538,7 +575,7 @@
     "message": "Profiluri de import"
   },
   "DescriptionExport": {
-    "message": "Selectați mai jos profilurile pe care doriți să le exportați într-un fișier, astfel încât să puteți recrea cu ușurință aceleași profiluri pe un alt dispozitiv sau browser."
+    "message": "Selectați mai jos profilurile pe care doriți să le exportați într-un fișier, astfel încât să le puteți recrea cu ușurință pe un alt dispozitiv sau într-un alt browser. Fișierul conține doar setările profilurilor, nu și marcajele dvs."
   },
   "DescriptionImport": {
     "message": "Importați aici un fișier cu profiluri exportate pentru a recrea din nou profilurile exportate pe un alt dispozitiv sau browser. Vă rugăm să vă asigurați că setați din nou folderele de sincronizare corecte după import."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "Link-urile care sunt stocate pe server vor fi deschise ca file de browser în browserul dvs., iar filele de browser deschise existente sunt stocate ca link-uri pe serverul dvs. Rețineți că, în funcție de câte linkuri sunt stocate pe server, deoarece toate vor fi deschise ca file la următoarea execuție de sincronizare, este posibil ca browserul dvs. să fie copleșit."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Ignoră filele fixate"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Filele fixate nu sunt încărcate pe server și nu sunt închise sau mutate în urma unei sincronizări. Activarea acestei opțiuni pentru un profil care a sincronizat deja filele fixate le elimină de pe server, ceea ce duce la închiderea copiilor acestora de pe celelalte dispozitive ale tale."
   },
   "LabelTabs": {
     "message": "File"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Nu se poate muta un folder în el însuși"
   },
+  "ErrorInvalidurl": {
+    "message": "Adresă URL nevalidă"
+  },
   "ErrorNofolderselected": {
     "message": "Niciun dosar selectat"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Aceste persoane au contribuit la realizarea floccus"
+  },
+  "LabelTranslators": {
+    "message": "Traducători"
+  },
+  "DescriptionTranslators": {
+    "message": "Aceste persoane au tradus cuvântul „floccus” în limba lor pe Transifex"
   },
   "LabelSortcustom": {
     "message": "Personalizat"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "Cheie API"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "Cheia API trebuie să aibă următoarele domenii de aplicare: Marcaje: citire/scriere, Liste: citire/scriere. Toate celelalte pot fi setate la „Niciunul”."
+  },
   "LabelKarakeepurl":  {
     "message": "Adresa URL a serverului Karakeep"
   },
@@ -1070,5 +1125,155 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} trebuie sincronizat"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Marcajele nu au fost incluse în ultima sincronizare, deoarece adresele URL ale acestora nu sunt acceptate de această metodă de sincronizare. Jurnalele de depanare le enumeră la secțiunea „Se ignoră … marcajele locale pe care serverul nu le acceptă”. Descărcați jurnalul neexpurgat pentru a vedea adresele URL ale acestora."
+  },
+  "LabelNewProfile": {
+    "message": "Configurează un profil nou"
+  },
+  "LabelQuickSetup": {
+    "message": "Configurare rapidă"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Spune-i aplicației Floccus ce vrei să faci și unde să-ți păstreze marcajele. Floccus alege setări adecvate pentru toate celelalte aspecte; le poți verifica înainte ca profilul să fie creat."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Setări avansate"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Alege dintre toate metodele de sincronizare și configurează tu însuți fiecare setare."
+  },
+  "LabelSetupImport": {
+    "message": "Folosesc deja Floccus pe un alt dispozitiv"
+  },
+  "DescriptionSetupImport": {
+    "message": "Exportați profilurile pe celălalt dispozitiv și importați-le aici, astfel încât ambele să utilizeze aceleași setări. Va trebui doar să selectați din nou folderul local și, în cazul Google Drive și Dropbox, să vă autentificați din nou."
+  },
+  "LabelQuickUseCase": {
+    "message": "Ce vrei să faci?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Sincronizează marcajele mele"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Asigură-te că ai același dosar de marcaje pe toate browserele și dispozitivele tale."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Sincronizează filele mele între dispozitive"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Toate browserele tale au în comun același set de file deschise: deschiderea sau închiderea unei file pe un dispozitiv duce la deschiderea sau închiderea acesteia și pe celelalte dispozitive. Funcționează cel mai bine dacă folosești un singur dispozitiv la un moment dat."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Fă o copie de rezervă a filelor acestui browser"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Încarcă periodic filele deschise în acest browser într-un dosar separat pe server. Fiecare dispozitiv pe care îl configurezi astfel are propriul dosar, iar tu le poți vizualiza pe toate folosind opțiunea „Afișează filele de pe alte dispozitive”."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Mută-mi filele manual"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus nu îți sincronizează niciodată filele în mod automat. Când schimbi dispozitivul, selectează „Împinge în sus o dată” pe dispozitivul pe care îl părăsești și „Trage în jos o dată” pe cel pe care treci."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Afișează filele de pe alte dispozitive"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Descărcați filele pe care celelalte dispozitive ale dvs. le salvează prin opțiunea „Salvați filele acestui browser” într-un dosar de marcaje, câte un dosar pentru fiecare dispozitiv, fără a le modifica."
+  },
+  "LabelDeviceName": {
+    "message": "Numele dispozitivului"
+  },
+  "DescriptionDeviceName": {
+    "message": "Numele folderului de pe server care conține filele acestui browser."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "File de pe alte dispozitive"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Acest dosar nu este gol. Conținutul său va fi înlocuit cu cel de pe server."
+  },
+  "DescriptionLocalfolderBrowserSync": {
+    "message": "Funcția de sincronizare a marcajelor din browserul tău sincronizează și acest folder. Dacă îl sincronizezi și cu Floccus, pot apărea duplicate sau pot fi recuperate marcajele pe care le-ai șters. Alege un folder care este stocat doar pe acest dispozitiv sau dezactivează sincronizarea marcajelor din setările browserului tău."
+  },
+  "LabelNewFolder": {
+    "message": "Dosar nou"
+  },
+  "LabelNewFolderName": {
+    "message": "Numele dosarului"
+  },
+  "DescriptionNewFolder": {
+    "message": "Noul dosar este creat în interiorul dosarului selectat."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Nu s-a putut crea un dosar aici. Selectați un alt dosar."
+  },
+  "LabelEncrypt": {
+    "message": "Criptează marcajele mele"
+  },
+  "DescriptionEncrypt": {
+    "message": "Criptați-vă marcajele cu o frază de acces înainte de a le încărca, astfel încât numai dispozitivele dvs. să le poată citi."
+  },
+  "LabelQuickSummary": {
+    "message": "Ești gata să-ți creezi profilul?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Poți modifica toate aceste setări mai târziu, din setările profilului, sau chiar acum, folosind opțiunea „Personalizează”."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Metoda de sincronizare"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Cont"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Sincronizări"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Abia când îl pornești"
+  },
+  "LabelCustomize": {
+    "message": "Personalizează"
+  },
+  "LabelCreate": {
+    "message": "Creează"
+  },
+  "LabelYes": {
+    "message": "Da"
+  },
+  "LabelNo": {
+    "message": "Nu"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Marcaje"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "File"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Copie de rezervă a filelor ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "File"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "File de pe alte dispozitive"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Ce dosar de marcaje doriți să sincronizați?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Cum se numește acest dispozitiv?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Vrei să-ți criptezi marcajele?"
+  },
+  "LabelFileFolder": {
+    "message": "Dosar din fișierul cu marcaje"
+  },
+  "DescriptionFileFolder": {
+    "message": "Sincronizați doar acest dosar din fișierul cu marcaje, de exemplu /Device tabs/Laptop, și lăsați restul fișierului așa cum este. Dosarele care nu există încă vor fi create. Lăsați câmpul gol pentru a sincroniza întregul fișier."
   }
 }
