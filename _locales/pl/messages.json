@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: Plik zakładek na serwerze został zmodyfikowany przez inne urządzenie podczas tej synchronizacji. Floccus przeprowadzi ponowną synchronizację, aby uwzględnić te zmiany."
   },
+  "Error062": {
+    "message": "E062: Plik zakładek na serwerze nie jest już zaszyfrowany, mimo że ten profil wcześniej synchronizował go w postaci zaszyfrowanej. Być może ktoś, kto nie zna Twojego hasła, zastąpił ten plik. Jeśli celowo wyłączyłeś szyfrowanie, usuń hasło również z tego profilu."
+  },
   "Error061": {
     "message": "E061: Zbiornik S3 `{0}` nie istnieje. Sprawdź nazwę zbiornika, adres URL punktu końcowego oraz region."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Zakładki w tym folderze zakładek będą przechowywane jako linki na serwerze oraz linki na serwerze będą przechowywane jako zakładki w tym folderze zakładek w tej przeglądarce."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Ta przeglądarka nie udostępnia rozszerzeniom dostępu do swoich zakładek, więc floccus nie może zsynchronizować tutaj folderu zakładek. Możesz zamiast tego zsynchronizować karty przeglądarki lub skorzystać z aplikacji floccus na Androida lub iOS, aby zsynchronizować zakładki na tym urządzeniu."
   },
   "LabelRootfolder": {
     "message": "Folder główny"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Skasuj ten profil (to nie usunie zakładek)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Usuń ten profil wraz z zakładkami. Zakładki zostaną usunięte z tego urządzenia, a zachowana zostanie jedynie ich kopia na serwerze. Jeśli chcesz je zachować, skorzystaj najpierw z opcji „Eksportuj zakładki” znajdującej się powyżej."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Czy na pewno chcesz usunąć ten profil? Twoje zakładki nie zostaną usunięte."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Czy na pewno chcesz usunąć ten profil? Wszystkie zakładki z tego profilu zostaną usunięte z tego urządzenia. Pozostanie jedynie kopia na serwerze, o ile taka istnieje."
   },
   "LabelSyncfromscratch": {
     "message": "Wykonaj synchronizację od zera"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Zrób okresową lub jednorazową darowiznę przez Ko-fi aby wspierać projekt"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Wpłać jednorazową darowiznę za pośrednictwem serwisu Wero, aby wesprzeć ten projekt"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Możesz zeskanować ten kod QR za pomocą aplikacji Wero, aby przekazać darowiznę."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Możesz też wyszukać „ {0} ” w aplikacji Wero, aby znaleźć mój profil i przekazać darowiznę w ten sposób.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Przelew bankowy"
+  },
+  "DescriptionBankwire": {
+    "message": "Wpłać jednorazową lub regularną darowiznę przelewem bankowym, aby wesprzeć ten projekt"
+  },
+  "LabelAccountholder": {
+    "message": "Właściciel rachunku"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Ten przestarzały typ profilu zostanie niebawem usunięty. Przełącz się jak najszybciej na nową metodę synchronizacji z Nextcloud, która jest szybsza i pewniejsza."
   },
@@ -520,7 +557,7 @@
     "message": "Zagnieżdżone profile"
   },
   "DescriptionNestedSync": {
-    "message": "Możesz wskazać, że folder nadrzędny należy do profilu A a subfolder do profili A oraz B. Czy chcesz zezwolić innym profilom również na synchronizację folderu tego profilu?"
+    "message": "Folder tego profilu może znajdować się w folderze, który synchronizuje inny profil. Domyślnie ten drugi profil pomija ten folder, więc jego zawartość jest synchronizowana wyłącznie przez ten profil. Jeśli zezwolisz na to, folder będzie synchronizowany przez oba profile."
   },
   "LabelNestedSyncNo": {
     "message": "Nie, ignoruj folder tego profilu w innych profilach"
@@ -538,7 +575,7 @@
     "message": "Import profili"
   },
   "DescriptionExport": {
-    "message": "Zaznacz poniżej profile, które zostaną zapisane do pliku. Dzięki temu łatwo odtworzysz te same profile na innym urządzeniu lub przeglądarce. "
+    "message": "Wybierz poniżej profile, które chcesz wyeksportować do pliku, aby móc łatwo odtworzyć te same profile na innym urządzeniu lub w innej przeglądarce. Plik zawiera wyłącznie ustawienia profili, a nie Twoje zakładki."
   },
   "DescriptionImport": {
     "message": "Wczytaj plik z wyeksportowanymi profilami z innego urządzenia lub przeglądarki. Następnie upewnij się, że wybrałeś na nowo właściwe foldery do synchronizacji. "
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "Linki przechowywane na serwerze będą otwierane jako karty w twojej przeglądarce oraz istniejące otwarte karty przeglądarki będą zapisywane jako linki na serwerze. W zależności od tego, ile linków jest przechowywanych na serwerze, może to przeciążyć przeglądarkę, gdyż wszystkie zostaną otwarte jako karty przy następnym uruchomieniu synchronizacji."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Ignoruj przypięte karty"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Przypięte karty nie są przesyłane na serwer, ani nie są zamykane ani przenoszone w ramach synchronizacji. Włączenie tej opcji dla profilu, który wcześniej zsynchronizował przypięte karty, spowoduje ich usunięcie z serwera, co z kolei spowoduje zamknięcie ich kopii na pozostałych urządzeniach."
   },
   "LabelTabs": {
     "message": "Karty"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Nie można przenieść folderu do niego samego"
   },
+  "ErrorInvalidurl": {
+    "message": "Nieprawidłowy adres URL"
+  },
   "ErrorNofolderselected": {
     "message": "Nie zaznaczono folderu"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Dzięki tym ludziom Floccus może istnieć"
+  },
+  "LabelTranslators": {
+    "message": "Tłumacze"
+  },
+  "DescriptionTranslators": {
+    "message": "Osoby te przetłumaczyły słowo „floccus” na swój język w serwisie Transifex"
   },
   "LabelSortcustom": {
     "message": "Dostosuj"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "Klucz API"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "Klucz API musi mieć następujące zakresy: Zakładki: odczyt/zapis, Listy: odczyt/zapis. Wszystkie pozostałe opcje można ustawić na „Brak”."
+  },
   "LabelKarakeepurl":  {
     "message": "Adres URL serwera Karakeep"
   },
@@ -1070,5 +1125,155 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} wymaga synchronizacji"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Zakładki nie zostały uwzględnione w ostatniej synchronizacji, ponieważ ta metoda synchronizacji nie obsługuje ich adresów URL. W dziennikach debugowania są one wymienione w sekcji „Ignorowanie… lokalnych zakładek, których serwer nie akceptuje”. Pobierz nieocenzurowany dziennik, aby sprawdzić ich adresy URL."
+  },
+  "LabelNewProfile": {
+    "message": "Utwórz nowy profil"
+  },
+  "LabelQuickSetup": {
+    "message": "Szybka konfiguracja"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Powiedz programowi Floccus, co chcesz robić i gdzie chcesz przechowywać swoje zakładki. Floccus sam dobierze rozsądne ustawienia dla wszystkich pozostałych opcji; możesz je sprawdzić przed utworzeniem profilu."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Ustawienia zaawansowane"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Wybierz spośród wszystkich metod synchronizacji i samodzielnie skonfiguruj wszystkie ustawienia."
+  },
+  "LabelSetupImport": {
+    "message": "Korzystam już z aplikacji Floccus na innym urządzeniu"
+  },
+  "DescriptionSetupImport": {
+    "message": "Wyeksportuj swoje profile na inne urządzenie, a następnie zaimportuj je tutaj, aby na obu urządzeniach obowiązywały te same ustawienia. Wystarczy tylko ponownie wybrać folder lokalny oraz – w przypadku Google Drive i Dropbox – zalogować się ponownie."
+  },
+  "LabelQuickUseCase": {
+    "message": "Co chcesz zrobić?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Zsynchronizuj moje zakładki"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Ustaw ten sam folder zakładek we wszystkich przeglądarkach i na wszystkich urządzeniach."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Synchronizuj moje karty między urządzeniami"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Wszystkie przeglądarki mają wspólny zestaw otwartych kart: otwarcie lub zamknięcie karty na jednym urządzeniu powoduje jej otwarcie lub zamknięcie na pozostałych. Funkcja ta działa najlepiej, gdy korzystasz z jednego urządzenia na raz."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Utwórz kopię zapasową kart tej przeglądarki"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Regularnie zapisuj otwarte karty tej przeglądarki w osobnym folderze na serwerze. Każde urządzenie skonfigurowane w ten sposób ma swój własny folder, a wszystkie z nich można wyświetlić za pomocą opcji „Pokaż karty z innych urządzeń”."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Przesuń moje karty ręcznie"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Aplikacja Floccus nigdy nie synchronizuje kart z własnej inicjatywy. Przy zmianie urządzenia wybierz opcję „Przesuń w górę raz” na urządzeniu, z którego się rozłączasz, oraz „Przesuń w dół raz” na urządzeniu, na które przełączasz się."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Pokaż karty z innych urządzeń"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Pobierz karty, których kopie zapasowe są tworzone na innych urządzeniach za pomocą opcji „Utwórz kopię zapasową kart tej przeglądarki”, i umieść je w folderze zakładek – po jednym folderze na każde urządzenie – bez wprowadzania w nich żadnych zmian."
+  },
+  "LabelDeviceName": {
+    "message": "Nazwa urządzenia"
+  },
+  "DescriptionDeviceName": {
+    "message": "Nazwa folderu na serwerze, w którym przechowywane są karty tej przeglądarki."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Karty z innych urządzeń"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Ten folder nie jest pusty. Jego zawartość zostanie zastąpiona danymi znajdującymi się na serwerze."
+  },
+  "DescriptionLocalfolderBrowserSync": {
+    "message": "Własna funkcja synchronizacji zakładek w przeglądarce również synchronizuje ten folder. Dodatkowa synchronizacja z aplikacją floccus może spowodować powstanie duplikatów lub przywrócenie usuniętych zakładek. Wybierz folder przechowywany wyłącznie na tym urządzeniu lub wyłącz synchronizację zakładek w ustawieniach przeglądarki."
+  },
+  "LabelNewFolder": {
+    "message": "Nowy folder"
+  },
+  "LabelNewFolderName": {
+    "message": "Nazwa folderu"
+  },
+  "DescriptionNewFolder": {
+    "message": "Nowy folder zostanie utworzony w wybranym folderze."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Nie udało się utworzyć folderu w tej lokalizacji. Wybierz inny folder."
+  },
+  "LabelEncrypt": {
+    "message": "Szyfruj moje zakładki"
+  },
+  "DescriptionEncrypt": {
+    "message": "Zaszyfruj swoje zakładki hasłem przed ich przesłaniem, aby tylko Twoje urządzenia mogły je odczytać."
+  },
+  "LabelQuickSummary": {
+    "message": "Gotowy do utworzenia swojego profilu?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Wszystkie te ustawienia możesz zmienić później w ustawieniach profilu lub od razu, korzystając z opcji „Dostosuj”."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Metoda synchronizacji"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Konto"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Synchronizacja"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Dopiero po uruchomieniu"
+  },
+  "LabelCustomize": {
+    "message": "Dostosuj"
+  },
+  "LabelCreate": {
+    "message": "Utwórz"
+  },
+  "LabelYes": {
+    "message": "Tak"
+  },
+  "LabelNo": {
+    "message": "Nie"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Zakładki"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Karty"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Kopia zapasowa zakładek ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Karty"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Karty z innych urządzeń"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Który folder zakładek chcesz zsynchronizować?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Jak nazywa się to urządzenie?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Czy chcesz zaszyfrować swoje zakładki?"
+  },
+  "LabelFileFolder": {
+    "message": "Folder w pliku zakładek"
+  },
+  "DescriptionFileFolder": {
+    "message": "Zsynchronizuj tylko ten folder pliku zakładek, np. /Device tabs/Laptop, a pozostałą część pliku pozostaw bez zmian. Foldery, które jeszcze nie istnieją, zostaną utworzone. Pozostaw to pole puste, aby zsynchronizować cały plik."
   }
 }
