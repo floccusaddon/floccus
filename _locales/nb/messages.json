@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: Bokmerkfilen på serveren ble endret av en annen enhet under denne synkroniseringen. Floccus vil synkronisere på nytt for å inkludere disse endringene."
   },
+  "Error062": {
+    "message": "E062: Bokmerkfilen på serveren er ikke lenger kryptert, selv om denne profilen tidligere har synkronisert den i kryptert form. Det kan hende at noen uten passordfrasen din har erstattet den. Hvis du har fjernet krypteringen med vilje, må du også fjerne passordfrasen fra denne profilen."
+  },
   "Error061": {
     "message": "E061: S3-bucketet `{0}` finnes ikke. Kontroller navnet på bucketet, URL-adressen til endepunktet og regionen."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Bokmerker i denne bokmerkemappen lagres som lenker på serveren, og lenker på serveren lagres som bokmerker i denne bokmerkemappen i denne nettleseren."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Denne nettleseren gir ikke utvidelser tilgang til bokmerkene sine, så floccus kan ikke synkronisere en bokmerkemappe her. Du kan i stedet synkronisere nettleserfanene dine, eller bruke floccus-appen for Android eller iOS til å synkronisere bokmerkene dine på denne enheten."
   },
   "LabelRootfolder": {
     "message": "Rotmappe"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Slett denne profilen (dette vil ikke fjerne bokmerkene dine)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Slett denne profilen sammen med bokmerkene. Bokmerkene slettes fra denne enheten, og det vil kun være en kopi igjen på serveren din. Bruk først «Eksporter bokmerker» ovenfor hvis du ønsker å beholde dem."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Vil du virkelig slette denne profilen? Bokmerkene dine blir ikke slettet."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Vil du virkelig slette denne profilen? Alle bokmerker i denne profilen vil bli slettet fra denne enheten. Det vil kun være en kopi igjen på serveren din, hvis det finnes en slik."
   },
   "LabelSyncfromscratch": {
     "message": "Start en synkronisering fra bunnen av"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Gi en regelmessig donasjon eller en engangsdonasjon via Ko-fi for å støtte prosjektet"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Gi et engangsbidrag via Wero for å støtte prosjektet"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Du kan skanne denne QR-koden med Wero-appen din for å gi et bidrag."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Du kan også søke etter « {0} » i Wero-appen for å finne profilen min og donere på denne måten.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Bankoverføring"
+  },
+  "DescriptionBankwire": {
+    "message": "Gi et engangsbidrag eller et fast bidrag via bankoverføring for å støtte prosjektet"
+  },
+  "LabelAccountholder": {
+    "message": "Kontoinnehaver"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Denne gamle profiltypen er utdatert og vil snart bli fjernet. Vennligst bytt til den nye nextcloud-synkroniseringsmetoden. Forbedret ytelse og nøyaktighet venter på deg."
   },
@@ -520,7 +557,7 @@
     "message": "Nestede profiler"
   },
   "DescriptionNestedSync": {
-    "message": "Du kan hekke profiler slik at en overordnet mappe tilhører profil A og en undermappe tilhører profil A og B. Ønsker du å tillate andre profiler å synkronisere denne profilens mappe også?"
+    "message": "Mappen til denne profilen kan ligge i en mappe som en annen profil synkroniserer. Som standard hopper den andre profilen over denne mappen, slik at innholdet kun synkroniseres av denne profilen. Hvis du tillater det, synkroniseres mappen av begge profilene."
   },
   "LabelNestedSyncNo": {
     "message": "Nei, ignorer denne profilens mappe i andre profiler"
@@ -538,7 +575,7 @@
     "message": "Importer profiler"
   },
   "DescriptionExport": {
-    "message": "Velg profilene nedenfor som du vil eksportere til en fil, slik at du enkelt kan gjenskape de samme profilene på en annen enhet eller i en annen nettleser."
+    "message": "Velg profilene nedenfor som du ønsker å eksportere til en fil, slik at du enkelt kan gjenopprette de samme profilene på en annen enhet eller i en annen nettleser. Filen inneholder kun profilinnstillingene, ikke bokmerkene dine."
   },
   "DescriptionImport": {
     "message": "Importer en fil med eksporterte profiler her for å gjenskape profiler som er eksportert på en annen enhet eller nettleser. Sørg for å angi de riktige synkroniseringsmappene på nytt etter import."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "Lenker som er lagret på serveren, åpnes som faner i nettleseren din, og eksisterende åpne faner lagres som lenker på serveren. Vær oppmerksom på at avhengig av hvor mange lenker som er lagret på serveren, kan dette føre til at nettleseren din blir overbelastet, siden alle blir åpnet som faner ved neste synkronisering."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Ignorer festede faner"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Feste faner blir verken lastet opp til serveren, lukket eller flyttet ved synkronisering. Hvis du aktiverer denne funksjonen for en profil der faste faner allerede er synkronisert, fjernes de fra serveren, noe som fører til at kopiene av dem på de andre enhetene dine lukkes."
   },
   "LabelTabs": {
     "message": "Faner"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Kan ikke flytte en mappe inn i seg selv"
   },
+  "ErrorInvalidurl": {
+    "message": "Ugyldig nettadresse"
+  },
   "ErrorNofolderselected": {
     "message": "Ingen mappe valgt"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Disse menneskene har bidratt til å gjøre floccus mulig"
+  },
+  "LabelTranslators": {
+    "message": "Oversettere"
+  },
+  "DescriptionTranslators": {
+    "message": "Disse personene har oversatt «floccus» til sitt språk på Transifex"
   },
   "LabelSortcustom": {
     "message": "Tilpasset"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "API-nøkkel"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "API-nøkkelen må ha følgende omfang: Bokmerker: Lese/skrive, Lister: Lese/skrive. Alt annet kan settes til «Ingen»."
+  },
   "LabelKarakeepurl":  {
     "message": "URL-adressen til Karakeep-serveren din"
   },
@@ -1070,5 +1125,152 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} må synkroniseres"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Bokmerkene ble utelatt fra den siste synkroniseringen, fordi URL-adressene deres ikke støttes av denne synkroniseringsmetoden. Feilsøkingsloggene viser dem under «Ignorerer … lokale bokmerker som serveren ikke godtar». Last ned den uredigerte loggen for å se URL-adressene deres."
+  },
+  "LabelNewProfile": {
+    "message": "Opprett en ny profil"
+  },
+  "LabelQuickSetup": {
+    "message": "Rask oppsett"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Fortell Floccus hva du ønsker å gjøre og hvor bokmerkene dine skal lagres. Floccus velger fornuftige innstillinger for alt annet; du kan gå gjennom dem før profilen opprettes."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Avansert konfigurasjon"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Velg mellom alle synkroniseringsmetoder og konfigurer alle innstillingene selv."
+  },
+  "LabelSetupImport": {
+    "message": "Jeg bruker allerede Floccus på en annen enhet"
+  },
+  "DescriptionSetupImport": {
+    "message": "Eksporter profilene dine fra den andre enheten din og importer dem hit, slik at begge enhetene bruker de samme innstillingene. Du trenger bare å velge den lokale mappen på nytt og, for Google Drive og Dropbox, logge inn på nytt."
+  },
+  "LabelQuickUseCase": {
+    "message": "Hva vil du gjøre?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Synkroniser bokmerkene mine"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Sørg for at mappen med bokmerker er den samme i alle nettlesere og på alle enheter."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Synkroniser fanene mine mellom enhetene"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Alle nettleserne dine deler ett sett med åpne faner: når du åpner eller lukker en fane på én enhet, åpnes eller lukkes den også på de andre. Dette fungerer best hvis du bruker én enhet om gangen."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Ta sikkerhetskopi av fanene i denne nettleseren"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Last opp de åpne fanene i denne nettleseren regelmessig til en egen mappe på serveren. Hver enhet du konfigurerer på denne måten, har sin egen mappe, og du kan se dem alle ved å velge «Vis faner fra andre enheter»."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Flytt fanene mine manuelt"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus synkroniserer aldri fanene dine automatisk. Når du bytter enhet, velger du «Skyv opp én gang» på enheten du forlater, og «Trekk ned én gang» på den du bytter til."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Vis faner fra andre enheter"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Last ned fanene som de andre enhetene dine sikkerhetskopierer ved hjelp av «Sikkerhetskopier fanene i denne nettleseren» til en bokmerkemappe – én mappe per enhet – uten å endre dem."
+  },
+  "LabelDeviceName": {
+    "message": "Enhetsnavn"
+  },
+  "DescriptionDeviceName": {
+    "message": "Navnet på mappen på serveren som inneholder fanene i denne nettleseren."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Faner fra andre enheter"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Denne mappen er ikke tom. Innholdet i den vil bli erstattet av det som finnes på serveren."
+  },
+  "LabelNewFolder": {
+    "message": "Ny mappe"
+  },
+  "LabelNewFolderName": {
+    "message": "Mappenavn"
+  },
+  "DescriptionNewFolder": {
+    "message": "Den nye mappen opprettes inne i den valgte mappen."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Det var ikke mulig å opprette en mappe her. Velg en annen mappe."
+  },
+  "LabelEncrypt": {
+    "message": "Krypter bokmerkene mine"
+  },
+  "DescriptionEncrypt": {
+    "message": "Krypter bokmerkene dine med en passordfrase før de lastes opp, slik at bare dine enheter kan lese dem."
+  },
+  "LabelQuickSummary": {
+    "message": "Er du klar til å opprette profilen din?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Du kan endre alt dette senere i profilinnstillingene, eller med en gang ved å velge «Tilpass»."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Synkroniseringsmetode"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Konto"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Synkroniseringer"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Bare når du starter den"
+  },
+  "LabelCustomize": {
+    "message": "Tilpass"
+  },
+  "LabelCreate": {
+    "message": "Opprett"
+  },
+  "LabelYes": {
+    "message": "Ja"
+  },
+  "LabelNo": {
+    "message": "Nei"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Bokmerker"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Faner"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Sikkerhetskopiering av faner ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Faner"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Faner fra andre enheter"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Hvilken bokmerkemappe ønsker du å synkronisere?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Hva heter denne enheten?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Vil du kryptere bokmerkene dine?"
+  },
+  "LabelFileFolder": {
+    "message": "Mappe i bokmerkfilen"
+  },
+  "DescriptionFileFolder": {
+    "message": "Synkroniser kun denne mappen i bokmerkfilen, f.eks. /Device tabs/Laptop, og la resten av filen være uendret. Mapper som ikke finnes ennå, opprettes. La feltet stå tomt for å synkronisere hele filen."
   }
 }
