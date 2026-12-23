@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: Il file dei segnalibri sul server è stato modificato da un altro dispositivo durante questa sincronizzazione. Floccus eseguirà una nuova sincronizzazione per includere tali modifiche."
   },
+  "Error062": {
+    "message": "E062: Il file dei segnalibri sul server non è più crittografato, sebbene in precedenza questo profilo lo avesse sincronizzato in forma crittografata. È possibile che qualcuno, non conoscendo la tua passphrase, lo abbia sostituito. Se hai disattivato la crittografia intenzionalmente, rimuovi la passphrase anche da questo profilo."
+  },
   "Error061": {
     "message": "E061: Il bucket S3 `{0}` non esiste. Verificare il nome del bucket, l'URL dell'endpoint e la regione."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "I segnalibri in questa cartella di segnalibri saranno memorizzati come link sul server e i link sul server saranno memorizzati come segnalibri in questa cartella di segnalibri in questo browser."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Questo browser non consente alle estensioni di accedere ai propri segnalibri, pertanto Floccus non può sincronizzare una cartella di segnalibri su questo dispositivo. Puoi invece sincronizzare le schede del browser oppure utilizzare l'app Floccus per Android o iOS per sincronizzare i tuoi segnalibri su questo dispositivo."
   },
   "LabelRootfolder": {
     "message": "Cartella principale"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Elimina questo profilo (questo non rimuoverà i tuoi segnalibri)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Elimina questo profilo insieme ai relativi segnalibri. I segnalibri verranno eliminati da questo dispositivo e ne rimarrà solo una copia sul tuo server. Se desideri conservarli, utilizza prima l'opzione \"Esporta segnalibri\" riportata sopra."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Vuoi davvero eliminare questo profilo? I tuoi segnalibri non verranno eliminati."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Vuoi davvero eliminare questo profilo? Tutti i segnalibri presenti in questo profilo verranno eliminati da questo dispositivo. Rimarrà solo una copia sul tuo server, se presente."
   },
   "LabelSyncfromscratch": {
     "message": "Innescare la sincronizzazione da zero"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Fai una donazione regolare o una tantum tramite Ko-fi per sostenere il progetto"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Effettua una donazione una tantum tramite Wero per sostenere il progetto"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Puoi scansionare questo codice QR con l'app Wero per effettuare una donazione."
+  },
+  "DescriptionWeroSearch": {
+    "message": "In alternativa, cerca “ {0} ” nell’app Wero per trovare il mio profilo e fare una donazione in questo modo.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Bonifico bancario"
+  },
+  "DescriptionBankwire": {
+    "message": "Effettua una donazione una tantum o periodica tramite bonifico bancario per sostenere il progetto"
+  },
+  "LabelAccountholder": {
+    "message": "Titolare del conto"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Questo tipo di profilo legacy è obsoleto e verrà presto rimosso. Passa al nuovo metodo di sincronizzazione Nextcloud. Ti aspettano prestazioni e accuratezza migliorate."
   },
@@ -520,7 +557,7 @@
     "message": "Profili nidificati"
   },
   "DescriptionNestedSync": {
-    "message": "È possibile annidare i profili in modo che una cartella principale appartenga al profilo A e una cartella secondaria ai profili A e B. Si vuole consentire anche ad altri profili di sincronizzare la cartella di questo profilo?"
+    "message": "La cartella di questo profilo potrebbe trovarsi all'interno di una cartella sincronizzata da un altro profilo. Per impostazione predefinita, quell'altro profilo ignora questa cartella, quindi il suo contenuto viene sincronizzato solo da questo profilo. Se lo consenti, la cartella verrà sincronizzata da entrambi i profili."
   },
   "LabelNestedSyncNo": {
     "message": "No, ignora la cartella di questo profilo in altri profili"
@@ -538,7 +575,7 @@
     "message": "Importa profili"
   },
   "DescriptionExport": {
-    "message": "Seleziona di seguito i profili che desideri esportare in un file, in modo da poter ricreare facilmente gli stessi profili su un altro dispositivo o browser."
+    "message": "Seleziona qui sotto i profili che desideri esportare in un file, in modo da poterli ricreare facilmente su un altro dispositivo o browser. Il file contiene solo le impostazioni dei profili, non i tuoi segnalibri."
   },
   "DescriptionImport": {
     "message": "Importare qui un file con i profili esportati per ricreare i profili esportati su un altro dispositivo o browser. Assicurarsi di impostare nuovamente le cartelle di sincronizzazione corrette dopo l'importazione."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "I link memorizzati sul server vengono aperti come schede del browser e le schede aperte del browser vengono memorizzati come link sul server. Si noti che, a seconda del numero di collegamenti memorizzati sul server, poiché verranno tutti aperti come schede alla successiva esecuzione della sincronizzazione, è possibile che il browser risulti sovraccarico."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Ignora le schede fissate"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Le schede fissate non vengono né caricate sul server né chiuse o spostate durante la sincronizzazione. Se si attiva questa opzione per un profilo che ha già sincronizzato le schede fissate, queste verranno rimosse dal server, il che comporterà la chiusura delle relative copie sugli altri dispositivi."
   },
   "LabelTabs": {
     "message": "Schede"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Non è possibile spostare una cartella in se stessa"
   },
+  "ErrorInvalidurl": {
+    "message": "URL non valido"
+  },
   "ErrorNofolderselected": {
     "message": "Nessuna cartella selezionata"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Queste persone hanno contribuito a rendere possibile floccus"
+  },
+  "LabelTranslators": {
+    "message": "Traduttori"
+  },
+  "DescriptionTranslators": {
+    "message": "Queste persone hanno tradotto \"floccus\" nella loro lingua su Transifex"
   },
   "LabelSortcustom": {
     "message": "Personalizzato"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "Chiave API"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "La chiave API richiede i seguenti ambiti: Segnalibri: lettura/scrittura, Elenchi: lettura/scrittura. Per tutto il resto è possibile impostare \"Nessuno\"."
+  },
   "LabelKarakeepurl":  {
     "message": "L'URL del vostro server Karakeep"
   },
@@ -1070,5 +1125,152 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} richiede una sincronizzazione"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} I segnalibri non sono stati inclusi nell'ultima sincronizzazione, poiché i loro URL non sono supportati da questo metodo di sincronizzazione. I log di debug li elencano alla voce \"Ignorando … segnalibri locali non accettati dal server\". Scarica il log non censurato per visualizzarne gli URL."
+  },
+  "LabelNewProfile": {
+    "message": "Crea un nuovo profilo"
+  },
+  "LabelQuickSetup": {
+    "message": "Configurazione rapida"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Indica a Floccus cosa vuoi fare e dove salvare i tuoi segnalibri. Floccus sceglie impostazioni adeguate per tutto il resto; potrai verificarle prima che il profilo venga creato."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Impostazioni avanzate"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Scegli tra tutti i metodi di sincronizzazione e configura tu stesso ogni impostazione."
+  },
+  "LabelSetupImport": {
+    "message": "Uso già Floccus su un altro dispositivo"
+  },
+  "DescriptionSetupImport": {
+    "message": "Esporta i tuoi profili sull'altro dispositivo e importali qui, in modo che entrambi utilizzino le stesse impostazioni. Dovrai solo selezionare nuovamente la cartella locale e, per Google Drive e Dropbox, effettuare nuovamente l'accesso."
+  },
+  "LabelQuickUseCase": {
+    "message": "Cosa vuoi fare?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Sincronizza i miei segnalibri"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Mantieni la stessa cartella dei segnalibri su tutti i tuoi browser e dispositivi."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Sincronizza le mie schede tra i dispositivi"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Tutti i tuoi browser condividono lo stesso insieme di schede aperte: aprendo o chiudendo una scheda su un dispositivo, questa si aprirà o si chiuderà anche sugli altri. Funziona al meglio se utilizzi un solo dispositivo alla volta."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Esegui il backup delle schede di questo browser"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Carica regolarmente le schede aperte di questo browser in una cartella dedicata sul server. Ogni dispositivo configurato in questo modo dispone di una propria cartella e puoi visualizzarle tutte tramite l'opzione \"Mostra schede da altri dispositivi\"."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Spostare le schede manualmente"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus non sincronizza mai le schede in modo automatico. Quando cambi dispositivo, seleziona \"Spingi verso l'alto una volta\" sul dispositivo che stai lasciando e \"Tira verso il basso una volta\" su quello su cui stai passando."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Mostra le schede da altri dispositivi"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Scarica le schede di cui hai eseguito il backup dagli altri dispositivi tramite l'opzione \"Esegui il backup delle schede di questo browser\" in una cartella dei segnalibri, una cartella per ogni dispositivo, senza modificarle."
+  },
+  "LabelDeviceName": {
+    "message": "Nome del dispositivo"
+  },
+  "DescriptionDeviceName": {
+    "message": "Il nome della cartella sul server che contiene le schede di questo browser."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Schede da altri dispositivi"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Questa cartella non è vuota. Il suo contenuto verrà sostituito con quello presente sul server."
+  },
+  "LabelNewFolder": {
+    "message": "Nuova cartella"
+  },
+  "LabelNewFolderName": {
+    "message": "Nome della cartella"
+  },
+  "DescriptionNewFolder": {
+    "message": "La nuova cartella viene creata all'interno della cartella selezionata."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Impossibile creare una cartella in questa posizione. Selezionare una cartella diversa."
+  },
+  "LabelEncrypt": {
+    "message": "Crittografa i miei segnalibri"
+  },
+  "DescriptionEncrypt": {
+    "message": "Crittografa i tuoi segnalibri con una passphrase prima che vengano caricati, in modo che solo i tuoi dispositivi possano leggerli."
+  },
+  "LabelQuickSummary": {
+    "message": "Sei pronto a creare il tuo profilo?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Puoi modificare tutte queste impostazioni in un secondo momento nelle impostazioni del profilo, oppure subito cliccando su \"Personalizza\"."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Metodo di sincronizzazione"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Account"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Sincronizzazioni"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Solo quando lo avvii"
+  },
+  "LabelCustomize": {
+    "message": "Personalizza"
+  },
+  "LabelCreate": {
+    "message": "Crea"
+  },
+  "LabelYes": {
+    "message": "Sì"
+  },
+  "LabelNo": {
+    "message": "No"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Segnalibri"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Schede"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Backup delle schede ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Schede"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Schede da altri dispositivi"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Quale cartella dei segnalibri desideri sincronizzare?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Come si chiama questo dispositivo?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Vuoi crittografare i tuoi segnalibri?"
+  },
+  "LabelFileFolder": {
+    "message": "Cartella nel file dei segnalibri"
+  },
+  "DescriptionFileFolder": {
+    "message": "Sincronizza solo questa cartella del file dei segnalibri, ad esempio /Device tabs/Laptop, e lascia invariato il resto del file. Le cartelle che non esistono ancora verranno create. Lascia il campo vuoto per sincronizzare l'intero file."
   }
 }
