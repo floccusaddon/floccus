@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: 此次同步期间另一台设备更改了该服务器上的书签文件。Floccus 会再次同步来包含这些更改。"
   },
+  "Error062": {
+    "message": "E062：服务器上的书签文件不再加密，尽管该配置文件之前曾以加密形式同步过该文件。可能有人在未获得您的密码短语的情况下替换了该文件。如果您是故意取消了加密，请也从该配置文件中删除密码短语。"
+  },
   "Error061": {
     "message": "E061: S3 存储桶 `{0}` 不存在。请检查存储桶名称、端点 URL 和区域。"
   },
@@ -310,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "删除此个人资料（这不会删除您的书签）"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "删除此个人资料及其书签。书签将从本设备中删除，仅保留服务器上的副本。若要保留书签，请先使用上方的“导出书签”功能。"
+  },
+  "ConfirmRemoveaccount": {
+    "message": "您真的要删除此个人资料吗？您的书签不会被删除。"
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "您真的要删除此配置文件吗？该配置文件中的所有书签都将从本设备中删除。只有服务器上的副本（如有）才会保留。"
   },
   "LabelSyncfromscratch": {
     "message": "从头开始触发同步"
@@ -545,7 +557,7 @@
     "message": "嵌套的配置"
   },
   "DescriptionNestedSync": {
-    "message": "你可以嵌套配置，以便主文件夹属于配置 A，而子文件夹属于配置 A 和 配置B。你想允许其他配置也同步此配置的文件夹吗？"
+    "message": "该配置文件的文件夹可能位于另一个配置文件同步的文件夹内。默认情况下，该另一个配置文件会跳过此文件夹，因此其内容仅由该配置文件同步。如果您允许，则该文件夹将由两个配置文件同时同步。"
   },
   "LabelNestedSyncNo": {
     "message": "否，在其他配置中忽略此配置的文件夹"
@@ -563,7 +575,7 @@
     "message": "导入配置"
   },
   "DescriptionExport": {
-    "message": "请在下面选择想要导出到文件的配置，以便你可以轻松地在不同设备或浏览器中重新创建相同的配置。"
+    "message": "请在下方选择您想要导出到文件中的配置文件，这样您就可以在其他设备或浏览器上轻松重建相同的配置文件。该文件仅包含配置文件的设置，不包含您的书签。"
   },
   "DescriptionImport": {
     "message": "在此处导入一个带有已导出配置的文件在不同设备或浏览器中重新创建导出的配置文件。请确保导入后再次设置正确的同步文件夹"
@@ -765,6 +777,9 @@
   },
   "ErrorFolderloopselected": {
     "message": "无法将文件夹移动到自身中"
+  },
+  "ErrorInvalidurl": {
+    "message": "URL 无效"
   },
   "ErrorNofolderselected": {
     "message": "没有选择文件夹"
@@ -1113,5 +1128,149 @@
   },
   "DescriptionIgnoredBookmarks": {
     "message": "上次同步未同步 {0} 个书签，因为这种同步方式不支持它们的 URL。调试日志将这些书签列在 \"Ignoring … local bookmarks the server does not accept' 下。请下载未掩藏信息的日志来查看它们的 URL。"
+  },
+  "LabelNewProfile": {
+    "message": "创建新个人资料"
+  },
+  "LabelQuickSetup": {
+    "message": "快速设置"
+  },
+  "DescriptionQuickSetup": {
+    "message": "告诉 Floccus 您想做什么以及将书签保存在哪里。Floccus 会为其他所有选项选择合理的设置；您可以在创建配置文件之前查看这些设置。"
+  },
+  "LabelAdvancedSetup": {
+    "message": "高级设置"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "从所有同步方法中进行选择，并自行配置每一项设置。"
+  },
+  "LabelSetupImport": {
+    "message": "我已经在另一台设备上使用 floccus 了"
+  },
+  "DescriptionSetupImport": {
+    "message": "将您在另一台设备上的配置文件导出并导入到此处，以便两台设备使用相同的设置。您只需重新选择本地文件夹，对于 Google 云端硬盘和 Dropbox，则需重新登录。"
+  },
+  "LabelQuickUseCase": {
+    "message": "你想做什么？"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "同步我的书签"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "在所有浏览器和设备上保持书签文件夹内容一致。"
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "在不同设备之间同步我的标签页"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "您所有设备上的浏览器共享同一组已打开的标签页：在某一台设备上打开或关闭标签页，其他设备上的该标签页也会随之打开或关闭。若每次仅使用一台设备，该功能效果最佳。"
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "备份此浏览器的标签页"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "定期将此浏览器的打开标签页上传到服务器上的一个独立文件夹中。每个按此方式设置的设备都会拥有自己的文件夹，您可以通过“显示其他设备的标签页”查看所有这些文件夹。"
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "手动移动我的标签页"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus 绝不会自动同步您的标签页。当您切换设备时，请在离开的设备上选择“向上滑动一次”，在切换到的设备上选择“向下滑动一次”。"
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "显示其他设备上的标签页"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "将其他设备通过“备份此浏览器的标签页”功能备份的标签页下载到书签文件夹中，每个设备一个文件夹，且不要对其进行任何修改。"
+  },
+  "LabelDeviceName": {
+    "message": "设备名称"
+  },
+  "DescriptionDeviceName": {
+    "message": "服务器上存放此浏览器标签页的文件夹名称。"
+  },
+  "LabelTabsViewerFolder": {
+    "message": "其他设备的标签页"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "该文件夹并非空文件夹。其内容将被服务器上的内容替换。"
+  },
+  "LabelNewFolder": {
+    "message": "新建文件夹"
+  },
+  "LabelNewFolderName": {
+    "message": "文件夹名称"
+  },
+  "DescriptionNewFolder": {
+    "message": "新文件夹将在所选文件夹内创建。"
+  },
+  "DescriptionNewFolderError": {
+    "message": "无法在此处创建文件夹。请选择另一个文件夹。"
+  },
+  "LabelEncrypt": {
+    "message": "加密我的书签"
+  },
+  "DescriptionEncrypt": {
+    "message": "在上传书签之前，请使用密码短语对其进行加密，这样只有您的设备才能读取它们。"
+  },
+  "LabelQuickSummary": {
+    "message": "准备好创建您的个人资料了吗"
+  },
+  "DescriptionQuickSummary": {
+    "message": "您稍后可以在个人资料设置中更改所有这些内容，或者立即通过“自定义”进行更改。"
+  },
+  "LabelQuickSummaryService": {
+    "message": "同步方法"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "账户"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "同步"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "只有当你启动它时"
+  },
+  "LabelCustomize": {
+    "message": "自定义"
+  },
+  "LabelCreate": {
+    "message": "创建"
+  },
+  "LabelYes": {
+    "message": "是的"
+  },
+  "LabelNo": {
+    "message": "不"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "书签"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "选项卡"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Tabs 备份 ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "选项卡"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "其他设备的标签页"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "您想同步哪个书签文件夹？"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "这个设备叫什么？"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "您想对书签进行加密吗？"
+  },
+  "LabelFileFolder": {
+    "message": "书签文件中的文件夹"
+  },
+  "DescriptionFileFolder": {
+    "message": "仅同步书签文件中的此文件夹（例如 /Device tabs/Laptop），其余部分保持不变。尚未存在的文件夹将自动创建。若留空，则同步整个文件。"
   }
 }
