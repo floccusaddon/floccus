@@ -170,6 +170,15 @@
   "Error058": {
     "message": "E058: ملف الإشارات المرجعية ليس في المستوى الأعلى من Dropbox، وهناك عدة ملفات تحمل نفس الاسم في Dropbox: {0}. لا يستطيع Floccus تحديد الملف المناسب. انقل الملف الصحيح إلى المستوى الأعلى من Dropbox أو أعد تسمية الملفات الأخرى."
   },
+  "Error060": {
+    "message": "E060: تم تغيير ملف الإشارات المرجعية على الخادم بواسطة جهاز آخر أثناء هذه المزامنة. سيقوم Floccus بالمزامنة مرة أخرى لتضمين هذه التغييرات."
+  },
+  "Error062": {
+    "message": "E062: لم يعد ملف الإشارات المرجعية على الخادم مشفرًا، على الرغم من أن هذا الملف الشخصي كان قد قام بمزامنته مشفرًا من قبل. ربما قام شخص ما لا يملك عبارة المرور الخاصة بك باستبداله. إذا كنت قد ألغيت التشفير عن قصد، فقم بإزالة عبارة المرور من هذا الملف الشخصي أيضًا."
+  },
+  "Error061": {
+    "message": "E061: سلة `S3 `{0} غير موجودة. الرجاء التحقق من اسم السلة، عنوان URL لنقطة النهاية والمنطقة."
+  },
   "LabelWebdavurl": {
     "message": "عنوان URL لـ WebDAV"
   },
@@ -223,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "المجلد المحلي الذي ستتم مزامنته."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "لا يسمح هذا المتصفح للإضافات بالوصول إلى إشاراته المرجعية، لذا لا يمكن لـ floccus مزامنة مجلد الإشارات المرجعية هنا. يمكنك بدلاً من ذلك مزامنة علامات تبويب المتصفح، أو استخدام تطبيق floccus لنظامي Android أو iOS لمزامنة إشاراتك المرجعية على هذا الجهاز."
   },
   "LabelRootfolder": {
     "message": "مجلد الإشارات المرجعية الرئيسي"
@@ -301,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "حذف هذا الملف الشخصي وجميع بيانات المزامنة المرتبطة به من هذا الجهاز."
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "احذف هذا الملف الشخصي مع الإشارات المرجعية المرتبطة به. سيتم حذف الإشارات المرجعية من هذا الجهاز، ولن يتبقى سوى نسخة منها على الخادم الخاص بك. استخدم خيار «تصدير الإشارات المرجعية» الموجود أعلاه أولاً إذا كنت ترغب في الاحتفاظ بها."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "هل تريد حقًا حذف هذا الملف الشخصي؟ لن يتم حذف إشاراتك المرجعية."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "هل تريد حقًا حذف هذا الملف الشخصي؟ سيتم حذف جميع الإشارات المرجعية الموجودة في هذا الملف الشخصي من هذا الجهاز. ولن يتبقى سوى نسخة على الخادم الخاص بك، إن وجدت."
   },
   "LabelSyncfromscratch": {
     "message": "المزامنة من البداية"
@@ -459,6 +480,28 @@
   "DescriptionKofi": {
     "message": "شراء فنجان قهوة للمطور عبر Ko-fi."
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "تبرع لمرة واحدة عبر Wero لدعم المشروع."
+  },
+  "DescriptionWeroQrcode": {
+    "message": "يمكنك مسح رمز الاستجابة السريعة هذا باستخدام تطبيق Wero الخاص بك للتبرع."
+  },
+  "DescriptionWeroSearch": {
+    "message": "بدلاً من ذلك، ابحث عن {0} في تطبيق Wero للعثور على ملفي الشخصي والتبرع بهذه الطريقة.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "التحويل المصرفي"
+  },
+  "DescriptionBankwire": {
+    "message": "تبرع مرة واحدة أو بشكل منتظم عبر التحويل المصرفي لدعم المشروع."
+  },
+  "LabelAccountholder": {
+    "message": "صاحب الحساب"
+  },
   "LegacyAdapterDeprecation": {
     "message": "نوع الملف الشخصي القديم هذا تم إهماله وستتم إزالته قريباً. يُرجى التبديل إلى طريقة مزامنة nextcloud الجديدة، حيث تنتظرك سرعة ودقة أفضل."
   },
@@ -514,7 +557,7 @@
     "message": "ملفات تعريف متداخلة"
   },
   "DescriptionNestedSync": {
-    "message": "السماح بالمزامنة المتداخلة للمجلدات بين ملفات تعريف مختلفة."
+    "message": "قد يكون مجلد ملف التعريف هذا موجودًا داخل مجلد يقوم ملف تعريف آخر بمزامنته. بشكل افتراضي، يتجاهل ملف التعريف الآخر هذا المجلد، لذا لا تتم مزامنة محتوياته إلا بواسطة ملف التعريف هذا. إذا سمحت بذلك، فسيتم مزامنة المجلد بواسطة كلا ملفَي التعريف."
   },
   "LabelNestedSyncNo": {
     "message": "لا، تجاهل مجلد هذا الملف الشخصي في ملفات التعريف الأخرى"
@@ -532,7 +575,7 @@
     "message": "استيراد الملفات الشخصية"
   },
   "DescriptionExport": {
-    "message": "تصدير إعدادات جميع الحسابات كملف JSON لنسخها احتياطياً أو استيرادها على جهاز آخر."
+    "message": "حدد أدناه ملفات التعريف التي ترغب في تصديرها إلى ملف، حتى تتمكن من إعادة إنشاء ملفات التعريف نفسها بسهولة على جهاز أو متصفح آخر. لا يحتوي الملف سوى على إعدادات ملفات التعريف، ولا يتضمن إشاراتك المرجعية."
   },
   "DescriptionImport": {
     "message": "استيراد إعدادات الحسابات من ملف تصدير JSON سابق."
@@ -545,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "مزامنة علامات التبويب المفتوحة في المتصفح تلقائياً بدلاً من الإشارات المرجعية."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "تجاهل علامات التبويب المثبتة"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "لا يتم تحميل علامات التبويب المثبتة إلى الخادم، ولا يتم إغلاقها أو نقلها أثناء عملية المزامنة. وعند تمكين هذه الميزة لملف تعريف سبق له مزامنة علامات التبويب المثبتة، يتم حذفها من الخادم، مما يؤدي إلى إغلاق نسخها الموجودة على أجهزتك الأخرى."
   },
   "LabelTabs": {
     "message": "علامات التبويب"
@@ -614,6 +663,45 @@
   },
   "DescriptionAdapterdropbox": {
     "message": "مزامنة ملف الإشارات المرجعية باستخدام حسابك الشخصي على Dropbox."
+  },
+  "LabelAdapters3": {
+    "message": "حاوية S3"
+  },
+  "DescriptionAdapters3": {
+    "message": "قم بمزامنة إشاراتك المرجعية عن طريق تخزينها في ملف في S3 bucket. يعمل مع Amazon S3 ووحدات تخزين متوافقة مع S3، سواء مستضافة ذاتيًا أو في السحابة. يمكنه مزامنة إشارات http و ftp و data و file و javascript المرجعية. يمكنك اختيار استخدام التشفير الشامل عند استخدام هذا الخيار."
+  },
+  "DescriptionAdapters3examples": {
+    "message": "على سبيل المثال: Amazon S3، Cloudflare R2، Backblaze B2، Wasabi، Hetzner Object Storage، MinIO، Garage"
+  },
+  "LabelS3endpoint": {
+    "message": "عنوان URL لنقطة نهاية S3"
+  },
+  "DescriptionS3endpoint": {
+    "message": "عنوان URL لخدمة S3 الخاصة بك بدون اسم التخزين، على سبيل المثال https://s3.eu-central-1.amazonaws.com أو https://ACCOUNT_ID.r2.cloudflarestorage.com"
+  },
+  "LabelS3region": {
+    "message": "منطقة"
+  },
+  "DescriptionS3region": {
+    "message": "المنطقة التي توجد بها مجموعتك، مثل eu-central-1. استخدم \"auto\" لـ Cloudflare R2 و \"us-east-1\" إذا كان مزودك لا يستخدم المناطق."
+  },
+  "LabelS3bucket": {
+    "message": "سله"
+  },
+  "LabelS3pathstyle": {
+    "message": "استخدام عناوين URL بنمط المسار"
+  },
+  "DescriptionS3pathstyle": {
+    "message": "بدلاً من BUCKET.ENDPOINT، اذكر عنوان URL على النحو التالي ENDPOINT/BUCKET. تحتاج معظم خوادم S3 المستضافة ذاتيًا إلى ذلك."
+  },
+  "LabelS3accesskey": {
+    "message": "مُعرّف مفتاح الوصول"
+  },
+  "LabelS3secretkey": {
+    "message": "مفتاح الوصول السري"
+  },
+  "DescriptionBookmarksfiles3": {
+    "message": "مفتاح ملف الإشارات المرجعية في مجموعتك، مثل personal_stuff/bookmarks.xbel"
   },
   "LabelLogindropbox": {
     "message": "تسجيل الدخول باستخدام Dropbox"
@@ -690,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "لا يمكن نقل المجلد إلى داخل نفسه"
   },
+  "ErrorInvalidurl": {
+    "message": "عنوان URL غير صالح"
+  },
   "ErrorNofolderselected": {
     "message": "لم يتم تحديد أي مجلد"
   },
@@ -719,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "شكراً جزيلاً لجميع المساهمين الرائعين في هذا المشروع مفتوح المصدر!"
+  },
+  "LabelTranslators": {
+    "message": "المترجمون"
+  },
+  "DescriptionTranslators": {
+    "message": "لقد ترجم هؤلاء الأشخاص floccus إلى لغتهم على Transifex."
   },
   "LabelSortcustom": {
     "message": "مخصص"
@@ -888,6 +985,9 @@
   "LabelApiKey":  {
     "message": "مفتاح API"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "يحتاج مفتاح واجهة برمجة التطبيقات (API) إلى النطاقات التالية: الإشارات المرجعية: قراءة/كتابة، القوائم: قراءة/كتابة. أما باقي الخيارات فيمكن ضبطها على «لا شيء»."
+  },
   "LabelKarakeepurl":  {
     "message": "عنوان URL لخادم Karakeep"
   },
@@ -898,7 +998,13 @@
     "message": "Linkwarden"
   },
   "DescriptionAdapterlinkwarden":  {
-    "message": "المزامنة مع منصة Linkwarden لحفظ الروابط وصفحات الويب وأرشفتها."
+    "message": "مزامنة الإشارات المرجعية الخاصة بك مع تطبيق Linkwarden مفتوح المصدر، سواء كان مستضافًا على الخادم الخاص بك أو في السحابة على cloud.linkwarden.app. يمكنه فقط مزامنة إشارات http و ftp و javascript المرجعية. لا يمكن لهذا الخيار الاستفادة من التشفير من طرف إلى طرف. يحافظ على ترتيب الإشارات المرجعية الخاصة بك مع Linkwarden 2.17 أو أحدث، مع وجود المجلدات دائمًا فوق الإشارات المرجعية."
+  },
+  "LabelSyncOrderLinkwarden": {
+    "message": "مزامنة ترتيب الإشارات المرجعية"
+  },
+  "DescriptionSyncOrderLinkwarden": {
+    "message": "يتطلب Linkwarden 2.17 أو أحدث. لا يمكن لـ Linkwarden وضع المجموعات بين الروابط، لذلك تبقى المجلدات دائمًا فوق الإشارات المرجعية، بترتيب الشريط الجانبي لـ Linkwarden. لتشغيل هذا لملف تعريف موجود، قم بالمزامنة مرة أخرى وهو متوقف، ثم قم بتشغيله واستخدم \"Push up once\" للمزامنة التالية. وإلا فإن الترتيب الذي يمتلكه Linkwarden (الأحدث أولاً) يحل محل ترتيب الإشارات المرجعية المحلية الخاصة بك. هذا مطلوب فقط على الجهاز الأول الذي تقوم بتشغيله عليه."
   },
   "LabelLinkwardenurl":  {
     "message": "عنوان URL لخادم Linkwarden"
@@ -995,5 +1101,176 @@
   },
   "DescriptionSynconstartup": {
     "message": "بدء مزامنة هذا الحساب تلقائياً في كل مرة يفتح فيها المتصفح أو التطبيق."
+  },
+  "LabelNotifyonly": {
+    "message": "أبلغني بالتغييرات فقط"
+  },
+  "DescriptionNotifyonly": {
+    "message": "إذا تم تمكينها، فإن المشغلات أعلاه (التغييرات المحلية، بدء التشغيل، الفاصل الزمني) تتحقق فقط مما إذا كان هناك أي شيء للمزامنة، بدلاً من المزامنة. يعرض الملف الشخصي بعد ذلك عدد التغييرات المنتظرة، وتحصل أيقونة floccus على شارة حمراء، وتقرر أنت متى تتم المزامنة."
+  },
+  "LabelNotifyonlynotifications": {
+    "message": "إظهار إشعار"
+  },
+  "DescriptionNotifyonlynotifications": {
+    "message": "إذا كانت هذه الميزة ممكّنة، فستُعلمك إشعارات النظام عند وجود تغييرات في هذا الملف الشخصي يلزم مزامنتها. سيطلب متصفحك إذنًا لعرض الإشعارات."
+  },
+  "StatusNeedssync": {
+    "message": "يحتاج إلى مزامنة"
+  },
+  "DescriptionPendingChanges": {
+    "message": "تغييرات بانتظار المزامنة: {0} من الخادم، {1} إلى الخادم"
+  },
+  "DescriptionPendingInitialSync": {
+    "message": "لم تتم مزامنة هذا الملف الشخصي بعد. قم بالمزامنة للبدء."
+  },
+  "NotificationPendingChangesTitle": {
+    "message": "يحتاج {0} إلى المزامنة"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} لم يتم تضمين الإشارات المرجعية في عملية المزامنة الأخيرة، لأن عناوين URL الخاصة بها غير مدعومة في طريقة المزامنة هذه. وترد هذه الإشارات في سجلات التصحيح تحت عنوان «تجاهل … الإشارات المرجعية المحلية التي لا يقبلها الخادم». قم بتنزيل السجل الكامل (غير المحجوب) للاطلاع على عناوين URL الخاصة بها."
+  },
+  "LabelNewProfile": {
+    "message": "إنشاء ملف تعريف جديد"
+  },
+  "LabelQuickSetup": {
+    "message": "الإعداد السريع"
+  },
+  "DescriptionQuickSetup": {
+    "message": "أخبر Floccus بما تريد القيام به وأين تريد حفظ إشاراتك المرجعية. يقوم Floccus باختيار إعدادات مناسبة لكل ما عدا ذلك؛ ويمكنك مراجعتها قبل إنشاء ملف التعريف."
+  },
+  "LabelAdvancedSetup": {
+    "message": "الإعدادات المتقدمة"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "اختر من بين جميع طرق المزامنة وقم بتكوين كل إعداد بنفسك."
+  },
+  "LabelSetupImport": {
+    "message": "أنا أستخدم تطبيق Floccus بالفعل على جهاز آخر"
+  },
+  "DescriptionSetupImport": {
+    "message": "قم بتصدير ملفات تعريفك الموجودة على جهازك الآخر واستيرادها إلى هنا، حتى يستخدم كلا الجهازين نفس الإعدادات. لن تحتاج سوى إلى اختيار المجلد المحلي مرة أخرى، وبالنسبة إلى Google Drive وDropbox، سيتعين عليك تسجيل الدخول مرة أخرى."
+  },
+  "LabelQuickUseCase": {
+    "message": "ماذا تريد أن تفعل؟"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "مزامنة إشاراتي المرجعية"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "احرص على أن يكون مجلد الإشارات المرجعية متطابقًا في جميع متصفحاتك وأجهزتك."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "مزامنة علامات التبويب الخاصة بي بين الأجهزة"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "تشترك جميع متصفحاتك في مجموعة واحدة من علامات التبويب المفتوحة: ففتح أو إغلاق علامة تبويب على أحد الأجهزة يؤدي إلى فتحها أو إغلاقها على الأجهزة الأخرى. تعمل هذه الميزة بشكل أفضل إذا كنت تستخدم جهازًا واحدًا في كل مرة."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "النسخ الاحتياطي لعلامات تبويب هذا المتصفح"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "قم بانتظام بتحميل علامات التبويب المفتوحة في هذا المتصفح إلى مجلد خاص بها على الخادم. ويحتفظ كل جهاز تقوم بإعداده بهذه الطريقة بمجلده الخاص، ويمكنك عرضها جميعًا باستخدام خيار «إظهار علامات التبويب من الأجهزة الأخرى»."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "نقل علامات التبويب يدويًّا"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "لا يقوم تطبيق Floccus أبدًا بمزامنة علامات التبويب الخاصة بك تلقائيًّا. عند التبديل بين الأجهزة، اختر خيار «الدفع لأعلى مرة واحدة» على الجهاز الذي تتركه، وخيار «السحب لأسفل مرة واحدة» على الجهاز الذي تنتقل إليه."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "إظهار علامات التبويب من الأجهزة الأخرى"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "قم بتنزيل علامات التبويب التي تم نسخها احتياطيًا من أجهزتك الأخرى باستخدام خيار «نسخ علامات التبويب في هذا المتصفح احتياطيًا» إلى مجلد «الإشارات المرجعية»، بحيث يكون هناك مجلد واحد لكل جهاز، دون إجراء أي تغييرات عليها."
+  },
+  "LabelDeviceName": {
+    "message": "اسم الجهاز"
+  },
+  "DescriptionDeviceName": {
+    "message": "اسم المجلد الموجود على الخادم الذي يحتوي على علامات التبويب الخاصة بهذا المتصفح."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "علامات التبويب من أجهزة أخرى"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "هذا المجلد ليس فارغًا. سيتم استبدال محتوياته بما هو موجود على الخادم."
+  },
+  "LabelNewFolder": {
+    "message": "مجلد جديد"
+  },
+  "LabelNewFolderName": {
+    "message": "اسم المجلد"
+  },
+  "DescriptionNewFolder": {
+    "message": "يتم إنشاء المجلد الجديد داخل المجلد المحدد."
+  },
+  "DescriptionNewFolderError": {
+    "message": "تعذر إنشاء مجلد هنا. يرجى اختيار مجلد آخر."
+  },
+  "LabelEncrypt": {
+    "message": "تشفير إشاراتي المرجعية"
+  },
+  "DescriptionEncrypt": {
+    "message": "قم بتشفير إشاراتك المرجعية باستخدام عبارة مرور قبل تحميلها، بحيث لا تتمكن سوى أجهزتك من قراءتها."
+  },
+  "LabelQuickSummary": {
+    "message": "هل أنت مستعد لإنشاء ملفك الشخصي؟"
+  },
+  "DescriptionQuickSummary": {
+    "message": "يمكنك تغيير كل هذه الإعدادات لاحقًا من خلال إعدادات الملف الشخصي، أو على الفور باستخدام خيار «تخصيص»."
+  },
+  "LabelQuickSummaryService": {
+    "message": "طريقة المزامنة"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "الحساب"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "عمليات المزامنة"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "فقط عندما تبدأ تشغيله"
+  },
+  "LabelCustomize": {
+    "message": "تخصيص"
+  },
+  "LabelCreate": {
+    "message": "إنشاء"
+  },
+  "LabelYes": {
+    "message": "نعم"
+  },
+  "LabelNo": {
+    "message": "لا"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "الإشارات المرجعية"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "علامات التبويب"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "النسخ الاحتياطي لملفات التبويب ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "علامات التبويب"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "علامات التبويب من أجهزة أخرى"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "ما هو مجلد الإشارات المرجعية الذي تريد مزامنته؟"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "ما اسم هذا الجهاز؟"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "هل تريد تشفير إشاراتك المرجعية؟"
+  },
+  "LabelFileFolder": {
+    "message": "مجلد في ملف الإشارات المرجعية"
+  },
+  "DescriptionFileFolder": {
+    "message": "قم بمزامنة هذا المجلد فقط من ملف الإشارات المرجعية، على سبيل المثال /Device tabs/Laptop، واترك بقية الملف كما هو. سيتم إنشاء المجلدات التي لا توجد بعد. اترك الحقل فارغًا لمزامنة الملف بأكمله."
   }
 }
