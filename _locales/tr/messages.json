@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: Bu senkronizasyon sırasında sunucudaki yer imleri dosyası başka bir cihaz tarafından değiştirildi. Floccus, bu değişiklikleri dahil etmek için yeniden senkronizasyon gerçekleştirecek."
   },
+  "Error062": {
+    "message": "E062: Sunucudaki yer imleri dosyası artık şifrelenmemiş durumda; oysa bu profil daha önce dosyayı şifreli olarak senkronize etmişti. Şifre ifadeniz olmayan bir kişi dosyayı değiştirmiş olabilir. Şifrelemeyi kasıtlı olarak kaldırdıysanız, bu profilden de şifre ifadesini silin."
+  },
   "Error061": {
     "message": "E061: `{0}` adlı S3 depolama kovası mevcut değil. Lütfen depolama kovası adını, uç nokta URL’sini ve bölgeyi kontrol edin."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Bu yer imleri klasöründeki yer imleri, sunucuda bağlantılar olarak saklanacak ve sunucudaki bağlantılar, bu tarayıcıdaki bu yer imleri klasöründe yer imleri olarak saklanacaktır."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Bu tarayıcı, uzantılara yer imlerine erişim izni vermediğinden, floccus buradaki yer imleri klasörünü senkronize edemez. Bunun yerine tarayıcı sekmelerinizi senkronize edebilir veya Android ya da iOS için floccus uygulamasını kullanarak bu cihazdaki yer imlerinizi senkronize edebilirsiniz."
   },
   "LabelRootfolder": {
     "message": "Kök klasör"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Bu profili silin (bu işlem, yer işaretlerinizi kaldırmaz)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Bu profili yer imleriyle birlikte silin. Yer imleri bu cihazdan silinecek ve yalnızca sunucunuzdaki bir kopyası kalacaktır. Yer imlerini saklamak istiyorsanız, önce yukarıdaki “Yer İmlerini Dışa Aktar” seçeneğini kullanın."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Bu profili gerçekten silmek istiyor musunuz? Yer imleriniz silinmeyecektir."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Bu profili gerçekten silmek istiyor musunuz? Bu profildeki tüm yer imleri bu cihazdan silinecektir. Varsa, yalnızca sunucunuzdaki bir kopyası kalacaktır."
   },
   "LabelSyncfromscratch": {
     "message": "Senkronizasyonu en baştan tetikle"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Projeyi desteklemek için Ko-fi aracılığıyla düzenli veya tek seferlik bağış yapın"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Projeyi desteklemek için Wero üzerinden tek seferlik bir bağış yapın"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Bağış yapmak için bu QR kodunu Wero uygulamanızla tarayabilirsiniz."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Alternatif olarak, Wero uygulamasında “ {0} ” araması yaparak profilimi bulabilir ve bu yolla bağış yapabilirsiniz.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Banka havalesi"
+  },
+  "DescriptionBankwire": {
+    "message": "Projeyi desteklemek için banka havalesi yoluyla tek seferlik veya düzenli bir bağış yapın"
+  },
+  "LabelAccountholder": {
+    "message": "Hesap sahibi"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Bu eski profil türü kullanımdan kaldırıldı ve yakında kaldırılacak. Lütfen yeni nextcloud senkronizasyon yöntemine geçin. Geliştirilmiş performans ve doğruluk sizi bekliyor."
   },
@@ -520,7 +557,7 @@
     "message": "İç içe geçmiş profiller"
   },
   "DescriptionNestedSync": {
-    "message": "Bir ana klasör A profiline ve bir alt klasör de A ve B profillerine ait olacak şekilde profilleri iç içe yerleştirebilirsiniz. Diğer profillerin de bu profilin klasörünü senkronize etmesine izin vermek istiyor musunuz?"
+    "message": "Bu profilin klasörü, başka bir profilin senkronize ettiği bir klasörün içinde olabilir. Varsayılan olarak, o diğer profil bu klasörü atlar; dolayısıyla içeriği yalnızca bu profil tarafından senkronize edilir. İzin verirseniz, klasör her iki profil tarafından da senkronize edilir."
   },
   "LabelNestedSyncNo": {
     "message": "Hayır, diğer profillerdeki bu profilin klasörünü yoksay"
@@ -538,7 +575,7 @@
     "message": "Profilleri içe aktar"
   },
   "DescriptionExport": {
-    "message": "Bir dosyaya aktarmak istediğiniz profilleri aşağıdan seçin; böylece aynı profilleri farklı bir cihazda veya tarayıcıda kolayca yeniden oluşturabilirsiniz."
+    "message": "Aşağıdan bir dosyaya aktarmak istediğiniz profilleri seçin; böylece aynı profilleri farklı bir cihazda veya tarayıcıda kolayca yeniden oluşturabilirsiniz. Dosya yalnızca profillerin ayarlarını içerir; yer imlerinizi içermez."
   },
   "DescriptionImport": {
     "message": "Farklı bir cihaza veya tarayıcıya aktarılan profilleri yeniden oluşturmak için, dışa aktarılan profilleri içeren bir dosyayı buraya içe aktarın. Lütfen içe aktardıktan sonra doğru senkronizasyon klasörlerini tekrar ayarladığınızdan emin olun."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "Sunucuda saklanan bağlantılar, tarayıcınızda tarayıcı sekmeleri olarak açılır ve mevcut açık tarayıcı sekmeleri, sunucunuzda bağlantılar olarak saklanır. Sunucuda kaç bağlantının depolandığına bağlı olarak, bunların tümü bir sonraki senkronizasyon çalıştırmasında sekmeler olarak açılacağından, bu durumun tarayıcınızda aşırı yük oluşturabileceğini unutmayın."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Sabitlenmiş sekmeleri yok say"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Sabitlenmiş sekmeler, sunucuya yüklenmez; senkronizasyon sırasında da kapatılmaz veya taşınmaz. Sabitlenmiş sekmelerin senkronizasyonu zaten yapılmış bir profil için bu özelliği etkinleştirdiğinizde, bu sekmeler sunucudan kaldırılır ve diğer cihazlarınızdaki kopyaları da kapanır."
   },
   "LabelTabs": {
     "message": "Sekmeler"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Klasör kendi içine taşınamıyor"
   },
+  "ErrorInvalidurl": {
+    "message": "Geçersiz URL"
+  },
   "ErrorNofolderselected": {
     "message": "Hiçbir klasör seçilmedi"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Bu insanlar floccus'un mümkün olmasına yardımcı oldu"
+  },
+  "LabelTranslators": {
+    "message": "Çevirmenler"
+  },
+  "DescriptionTranslators": {
+    "message": "Bu kişiler, Transifex üzerinden “floccus” kelimesini kendi dillerine çevirmişlerdir"
   },
   "LabelSortcustom": {
     "message": "Özel"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "API anahtarı"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "API anahtarının şu kapsamlara ihtiyacı vardır: Yer imleri: Okuma/yazma, Listeler: Okuma/yazma. Diğer tüm seçenekler “Yok” olarak ayarlanabilir."
+  },
   "LabelKarakeepurl":  {
     "message": "Karakeep sunucunuzun URL'si"
   },
@@ -1070,5 +1125,155 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} senkronizasyon gerekiyor"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Yer imleri, URL’leri bu senkronizasyon yöntemi tarafından desteklenmediği için son senkronizasyonda hariç tutuldu. Hata ayıklama günlüklerinde bunlar, “Sunucunun kabul etmediği … yerel yer imleri göz ardı ediliyor” başlığı altında listelenmiştir. URL’lerini görmek için sansürsüz günlüğü indirin."
+  },
+  "LabelNewProfile": {
+    "message": "Yeni bir profil oluşturun"
+  },
+  "LabelQuickSetup": {
+    "message": "Hızlı kurulum"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Floccus’a ne yapmak istediğinizi ve yer imlerinizi nerede saklamak istediğinizi belirtin. Floccus, geri kalan her şey için uygun ayarları seçer; profil oluşturulmadan önce bu ayarları gözden geçirebilirsiniz."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Gelişmiş ayarlar"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Tüm senkronizasyon yöntemleri arasından seçim yapın ve her ayarı kendiniz yapılandırın."
+  },
+  "LabelSetupImport": {
+    "message": "Floccus’u başka bir cihazda zaten kullanıyorum"
+  },
+  "DescriptionSetupImport": {
+    "message": "Profilinizi diğer cihazınıza aktarın ve buraya içe aktarın; böylece her iki cihaz da aynı ayarları kullanır. Yalnızca yerel klasörü yeniden seçmeniz ve Google Drive ile Dropbox için yeniden oturum açmanız gerekecektir."
+  },
+  "LabelQuickUseCase": {
+    "message": "Ne yapmak istersin?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Yer imlerimi senkronize et"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Tüm tarayıcılarınızda ve cihazlarınızda yer imleri klasörünü aynı tutun."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Sekmelerimi cihazlar arasında senkronize et"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Tüm tarayıcılarınız tek bir açık sekme grubunu paylaşır: Bir cihazda bir sekmeyi açtığınızda veya kapattığınızda, diğer cihazlarda da o sekme açılır veya kapanır. Bu özellik, aynı anda tek bir cihaz kullandığınızda en iyi şekilde çalışır."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Bu tarayıcının sekmelerini yedekle"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Bu tarayıcının açık sekmelerini düzenli olarak sunucudaki kendine ait bir klasöre yükleyin. Bu şekilde ayarladığınız her cihazın kendine ait bir klasörü olur ve “Diğer cihazlardaki sekmeleri göster” seçeneğiyle hepsini görüntüleyebilirsiniz."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Sekmelerimi elle taşı"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus, sekmelerinizi asla kendi kendine senkronize etmez. Cihazlar arasında geçiş yaparken, ayrıldığınız cihazda “Bir kez yukarı kaydır” seçeneğini, geçiş yaptığınız cihazda ise “Bir kez aşağı kaydır” seçeneğini seçin."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Diğer cihazlardaki sekmeleri göster"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "\"Bu tarayıcının sekmelerini yedekle\" seçeneğiyle diğer cihazlarınızda yedeklenen sekmeleri, herhangi bir değişiklik yapmadan, her cihaz için ayrı bir klasör olacak şekilde bir yer imleri klasörüne indirin."
+  },
+  "LabelDeviceName": {
+    "message": "Cihaz adı"
+  },
+  "DescriptionDeviceName": {
+    "message": "Bu tarayıcının sekmelerini barındıran sunucudaki klasörün adı."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Diğer cihazlardan gelen sekmeler"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Bu klasör boş değil. İçeriği, sunucudaki içerikle değiştirilecektir."
+  },
+  "DescriptionLocalfolderBrowserSync": {
+    "message": "Tarayıcınızın kendi yer imi senkronizasyonu da bu klasörü senkronize eder. Bunu floccus ile de senkronize etmek, yinelenen yer imleri oluşturabilir veya sildiğiniz yer imlerini geri getirebilir. Yalnızca bu cihazda depolanan bir klasör seçin ya da tarayıcınızın ayarlarından yer imi senkronizasyonunu devre dışı bırakın."
+  },
+  "LabelNewFolder": {
+    "message": "Yeni klasör"
+  },
+  "LabelNewFolderName": {
+    "message": "Klasör adı"
+  },
+  "DescriptionNewFolder": {
+    "message": "Yeni klasör, seçilen klasörün içinde oluşturulur."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Burada bir klasör oluşturulamadı. Farklı bir klasör seçin."
+  },
+  "LabelEncrypt": {
+    "message": "Yer imlerimi şifrele"
+  },
+  "DescriptionEncrypt": {
+    "message": "Yer imlerinizi yüklemeden önce bir parola ile şifreleyin; böylece yalnızca sizin cihazlarınız bunları okuyabilir."
+  },
+  "LabelQuickSummary": {
+    "message": "Profilinizi oluşturmaya hazır mısınız?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Bunların hepsini daha sonra profil ayarlarından değiştirebilirsiniz ya da “Özelleştir” seçeneğiyle hemen değiştirebilirsiniz."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Senkronizasyon yöntemi"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Hesap"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Senkronizasyonlar"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Ancak onu çalıştırdığınızda"
+  },
+  "LabelCustomize": {
+    "message": "Kişiselleştir"
+  },
+  "LabelCreate": {
+    "message": "Oluştur"
+  },
+  "LabelYes": {
+    "message": "Evet"
+  },
+  "LabelNo": {
+    "message": "Hayır"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Yer imleri"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Sekmeler"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Sekmelerin yedeklenmesi ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Sekmeler"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Diğer cihazlardan gelen sekmeler"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Hangi yer imleri klasörünü senkronize etmek istiyorsunuz?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Bu cihazın adı nedir?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Yer imlerinizi şifrelemek ister misiniz?"
+  },
+  "LabelFileFolder": {
+    "message": "Yer imleri dosyasındaki klasör"
+  },
+  "DescriptionFileFolder": {
+    "message": "Yalnızca yer imleri dosyasının bu klasörünü (örn. /Device tabs/Laptop) senkronize edin ve dosyanın geri kalan kısmını olduğu gibi bırakın. Henüz mevcut olmayan klasörler oluşturulur. Dosyanın tamamını senkronize etmek için bu alanı boş bırakın."
   }
 }
