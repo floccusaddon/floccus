@@ -10,7 +10,7 @@ import {
   HttpError, CancelledSyncError,
   LockFileError, MissingPermissionsError,
   NetworkError, RedirectError, ResourceLockedError,
-  SlashError, FileSizeMismatch, FileSizeUnknown, InvalidUrlError
+  SlashError, FileSizeMismatch, FileSizeUnknown, InvalidUrlError, TransientError
 } from '../../errors/Error'
 import { CapacitorHttp as Http } from '@capacitor/core'
 import Html from '../serializers/Html'
@@ -409,7 +409,7 @@ export default class WebDavAdapter extends CachingAdapter {
     try {
       return await this.getFileSize(url)
     } catch (e) {
-      if (e instanceof CancelledSyncError) {
+      if (e instanceof CancelledSyncError || e instanceof TransientError) {
         throw e
       }
       console.warn(e)
