@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: Súbor záložiek na serveri bol počas tejto synchronizácie zmenený iným zariadením. Floccus vykoná synchronizáciu znovu, aby zahrnul tieto zmeny."
   },
+  "Error062": {
+    "message": "E062: Súbor záložiek na serveri už nie je šifrovaný, hoci tento profil ho predtým synchronizoval v šifrovanej podobe. Je možné, že ho nahradil niekto, kto nepozná vaše heslo. Ak ste šifrovanie odstránili zámerne, odstráňte heslo aj z tohto profilu."
+  },
   "Error061": {
     "message": "E061: Úložisko S3 `{0}` neexistuje. Skontrolujte názov úložiska, URL koncového bodu a región."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Záložky v tomto adresári záložiek budú uložené ako odkazy na serveri a odkazy na serveri budú uložené ako záložky v tomto adresári záložiek v tomto prehliadači."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Tento prehliadač neumožňuje rozšíreniam prístup k svojim záložkám, preto aplikácia floccus nemôže synchronizovať zložku so záložkami v tomto prehliadači. Môžete namiesto toho synchronizovať karty prehliadača alebo použiť aplikáciu floccus pre Android alebo iOS na synchronizáciu záložiek na tomto zariadení."
   },
   "LabelRootfolder": {
     "message": "Koreňový adresár"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Odstrániť tento profil (toto neodstráni vaše záložky)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Odstráňte tento profil spolu s jeho záložkami. Záložky sa odstránia z tohto zariadenia a zostane len kópia na vašom serveri. Ak si ich chcete ponechať, najskôr použite funkciu „Exportovať záložky“ uvedenú vyššie."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "Naozaj chcete tento profil odstrániť? Vaše záložky nebudú odstránené."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "Naozaj chcete tento profil odstrániť? Všetky záložky v tomto profile budú z tohto zariadenia odstránené. Zostane len kópia na vašom serveri, ak nejaká existuje."
   },
   "LabelSyncfromscratch": {
     "message": "Spustiť synchronizáciu úplne odznovu"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Pravidelným alebo jednorazovým príspevkom cez Ko-fi podporíte projekt"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Podporte tento projekt jednorazovým príspevkom prostredníctvom služby Wero"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Ak chcete prispieť, môžete tento QR kód naskenovať pomocou aplikácie Wero."
+  },
+  "DescriptionWeroSearch": {
+    "message": "Prípadne vyhľadajte v aplikácii Wero „ {0} “, aby ste našli môj profil a mohli prispieť týmto spôsobom.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Bankový prevod"
+  },
+  "DescriptionBankwire": {
+    "message": "Podporte tento projekt jednorazovým alebo pravidelným príspevkom prostredníctvom bankového prevodu"
+  },
+  "LabelAccountholder": {
+    "message": "Majiteľ účtu"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Tento starší typ profilu je zastaraný a čoskoro bude odstránený. Prejdite na novú metódu synchronizácie nextcloud. Čaká vás lepší výkon a presnosť."
   },
@@ -520,7 +557,7 @@
     "message": "Zanorené profily"
   },
   "DescriptionNestedSync": {
-    "message": "Môžete zanorovať profily tak, že nadradený adresár patrí do profilu A a podadresár do profilu A a B. Chcete povoliť, aby tento adresár tohto profilu synchronizovali aj iné profily?"
+    "message": "Zložka tohto profilu sa môže nachádzať vo vnútri zložky, ktorú synchronizuje iný profil. V predvolenom nastavení tento druhý profil túto zložku preskakuje, takže jej obsah synchronizuje iba tento profil. Ak to povolíte, zložku budú synchronizovať oba profily."
   },
   "LabelNestedSyncNo": {
     "message": "Nie, ignorujte priečinok tohto profilu v iných profiloch"
@@ -538,7 +575,7 @@
     "message": "Import profilov"
   },
   "DescriptionExport": {
-    "message": "Nižšie vyberte profily, ktoré chcete exportovať do súboru, aby ste mohli ľahko znovu vytvoriť rovnaké profily v inom zariadení alebo prehliadači."
+    "message": "Vyberte nižšie profily, ktoré chcete exportovať do súboru, aby ste mohli tieto profily ľahko obnoviť na inom zariadení alebo v inom prehliadači. Súbor obsahuje iba nastavenia profilov, nie vaše záložky."
   },
   "DescriptionImport": {
     "message": "Ak chcete znovu vytvoriť profily exportované do iného zariadenia alebo prehliadača, importujte sem súbor s exportovanými profilmi. Po importovaní sa uistite, že ste znovu nastavili správne synchronizačné priečinky."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "Odkazy, ktoré sú uložené na serveri, sa otvoria ako karty prehliadača vo vašom prehliadači a existujúce otvorené karty prehliadača sa uložia ako odkazy na serveri. Upozorňujeme, že v závislosti od toho, koľko odkazov je uložených na serveri, keďže sa všetky otvoria ako karty pri ďalšom spustení synchronizácie, môže to prípadne zahltiť váš prehliadač."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Ignorovať pripnuté karty"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Pripnuté karty sa pri synchronizácii ani neukladajú na server, ani sa nezatvárajú, ani sa nepresúvajú. Ak túto funkciu zapnete pre profil, v ktorom sa už synchronizovali pripnuté karty, odstránia sa zo servera, čím sa zatvoria ich kópie na vašich ostatných zariadeniach."
   },
   "LabelTabs": {
     "message": "Karty"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "Nie je možné presunúť priečinok do seba"
   },
+  "ErrorInvalidurl": {
+    "message": "Neplatná adresa URL"
+  },
   "ErrorNofolderselected": {
     "message": "Nie je vybraný žiadny priečinok"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Títo ľudia pomohli vytvoriť floccus"
+  },
+  "LabelTranslators": {
+    "message": "Prekladatelia"
+  },
+  "DescriptionTranslators": {
+    "message": "Títo ľudia preložili slovo „floccus“ do svojho jazyka na portáli Transifex"
   },
   "LabelSortcustom": {
     "message": "Vlastné"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "Kľúč API"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "Kľúč API vyžaduje tieto rozsahy oprávnení: Záložky: Čítanie/zápis, Zoznamy: Čítanie/zápis. Všetko ostatné možno nastaviť na „Žiadne“."
+  },
   "LabelKarakeepurl":  {
     "message": "Adresa URL vášho servera Karakeep"
   },
@@ -1070,5 +1125,155 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} je potrebná synchronizácia"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Záložky neboli zahrnuté do poslednej synchronizácie, pretože táto metóda synchronizácie nepodporuje ich URL adresy. V ladiacich protokoloch sú uvedené v položke „Ignorovanie … lokálnych záložiek, ktoré server neprijíma“. Stiahnite si protokol bez cenzúry, aby ste videli ich URL adresy."
+  },
+  "LabelNewProfile": {
+    "message": "Vytvoriť nový profil"
+  },
+  "LabelQuickSetup": {
+    "message": "Rýchle nastavenie"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Povedzte programu Floccus, čo chcete robiť a kde chcete ukladať svoje záložky. Floccus pre všetko ostatné zvolí vhodné nastavenia; môžete si ich skontrolovať ešte pred vytvorením profilu."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Pokročilé nastavenia"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Vyberte si spomedzi všetkých spôsobov synchronizácie a každé nastavenie si nakonfigurujte sami."
+  },
+  "LabelSetupImport": {
+    "message": "Floccus už používam na inom zariadení"
+  },
+  "DescriptionSetupImport": {
+    "message": "Exportujte svoje profily na svoje druhé zariadenie a importujte ich sem, aby obe zariadenia používali rovnaké nastavenia. Bude stačiť len znova vybrať lokálny priečinok a v prípade služieb Google Drive a Dropbox sa znovu prihlásiť."
+  },
+  "LabelQuickUseCase": {
+    "message": "Čo by si chcel robiť?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Synchronizovať moje záložky"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Zabezpečte, aby bol priečinok so záložkami vo všetkých vašich prehliadačoch a zariadeniach rovnaký."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Synchronizovať moje karty medzi zariadeniami"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Všetky vaše prehliadače zdieľajú jednu sadu otvorených kariet: otvorenie alebo zatvorenie karty na jednom zariadení spôsobí jej otvorenie alebo zatvorenie aj na ostatných zariadeniach. Funguje to najlepšie, ak používate vždy len jedno zariadenie naraz."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Zálohovať karty tohto prehliadača"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Pravidelne ukladajte otvorené karty tohto prehliadača do samostatnej zložky na serveri. Každé zariadenie, ktoré takto nastavíte, má svoju vlastnú zložku a všetky si ich môžete zobraziť pomocou funkcie „Zobraziť karty z iných zariadení“."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Presunúť moje karty ručne"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Aplikácia Floccus nikdy sama od seba nesynchronizuje vaše karty. Keď prechádzate medzi zariadeniami, na zariadení, ktoré opúšťate, vyberte možnosť „Posunúť hore raz“ a na zariadení, na ktoré prechádzate, vyberte možnosť „Posunúť dole raz“."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Zobraziť karty z iných zariadení"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Stiahnite si karty, ktoré vaše ostatné zariadenia zálohujú pomocou funkcie „Zálohovať karty tohto prehliadača“, do priečinka so záložkami – jeden priečinok na jedno zariadenie – bez toho, aby ste ich menili."
+  },
+  "LabelDeviceName": {
+    "message": "Názov zariadenia"
+  },
+  "DescriptionDeviceName": {
+    "message": "Názov priečinka na serveri, v ktorom sú uložené karty tohto prehliadača."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Karty z iných zariadení"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Táto zložka nie je prázdna. Jej obsah bude nahradený obsahom zo servera."
+  },
+  "DescriptionLocalfolderBrowserSync": {
+    "message": "Táto zložka sa synchronizuje aj prostredníctvom vlastnej funkcie synchronizácie záložiek vášho prehliadača. Ak ju synchronizujete aj s aplikáciou floccus, môžu sa vytvoriť duplikáty alebo sa môžu obnoviť záložky, ktoré ste vymazali. Vyberte si zložku, ktorá je uložená iba na tomto zariadení, alebo vypnite synchronizáciu záložiek v nastaveniach prehliadača."
+  },
+  "LabelNewFolder": {
+    "message": "Nový priečinok"
+  },
+  "LabelNewFolderName": {
+    "message": "Názov priečinka"
+  },
+  "DescriptionNewFolder": {
+    "message": "Nový priečinok sa vytvorí vo vnútri vybraného priečinka."
+  },
+  "DescriptionNewFolderError": {
+    "message": "Zložku sa tu nepodarilo vytvoriť. Vyberte inú zložku."
+  },
+  "LabelEncrypt": {
+    "message": "Zašifrovať moje záložky"
+  },
+  "DescriptionEncrypt": {
+    "message": "Pred nahraním si svoje záložky zašifrujte pomocou hesla, aby ich mohli prečítať len vaše zariadenia."
+  },
+  "LabelQuickSummary": {
+    "message": "Ste pripravení vytvoriť si profil?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Všetky tieto nastavenia môžete zmeniť neskôr v nastaveniach profilu alebo hneď teraz pomocou možnosti „Prispôsobiť“."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Spôsob synchronizácie"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Účet"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Synchronizácia"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Až keď ho spustíte"
+  },
+  "LabelCustomize": {
+    "message": "Prispôsobiť"
+  },
+  "LabelCreate": {
+    "message": "Vytvoriť"
+  },
+  "LabelYes": {
+    "message": "Áno"
+  },
+  "LabelNo": {
+    "message": "Nie"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Záložky"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Záložky"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Zálohovanie kariet ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Záložky"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Karty z iných zariadení"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "Ktorú zložku so záložkami chcete synchronizovať?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "Ako sa toto zariadenie volá?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "Chcete zašifrovať svoje záložky?"
+  },
+  "LabelFileFolder": {
+    "message": "Zložka v súbore záložiek"
+  },
+  "DescriptionFileFolder": {
+    "message": "Synchronizujte len tento priečinok zo súboru záložiek, napr. /Device tabs/Laptop, a zvyšok súboru ponechajte bez zmien. Priečinky, ktoré ešte neexistujú, sa vytvoria. Ak necháte pole prázdne, synchronizuje sa celý súbor."
   }
 }
