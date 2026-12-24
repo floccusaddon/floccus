@@ -17,6 +17,7 @@ import {
 import { GenericOAuth2 as OAuth2Client } from '@capacitor-community/generic-oauth2'
 import { Capacitor, CapacitorHttp as Http } from '@capacitor/core'
 import { Folder, TItemLocation } from '../Tree'
+import { BackupResource, backupFolderName, IBackupInfo, IBackupStore, parseBackupName } from '../FileBackups'
 
 declare const IS_BROWSER: boolean
 
@@ -80,10 +81,12 @@ const HTTP_TIMEOUT = 60000
 const SERVER_ERROR_RETRIES = 3
 const SERVER_ERROR_RETRY_DELAY = 1000
 
-export default class DropboxAdapter extends CachingAdapter {
+export default class DropboxAdapter extends CachingAdapter implements BackupResource {
   private initialTreeHash: string
   private committed = false
   private fileId: string
+  // Where the backups of the file go: a folder beside it, wherever it was found
+  private backupFolderPath: string | null = null
   private templateId: string
   private accessToken: string
   private cancelCallback: () => void = null
@@ -343,7 +346,9 @@ export default class DropboxAdapter extends CachingAdapter {
 
     this.accessToken = await this.getAccessToken(this.server.refreshToken)
 
+    this.onFileRead(null)
     const file = await this.findBookmarksFile()
+    this.backupFolderPath = this.getBackupFolderPathOf(file)
 
     if (file) {
       this.fileId = file.id
@@ -371,6 +376,7 @@ export default class DropboxAdapter extends CachingAdapter {
       }
 
       let xmlDocText = await this.downloadFile(this.fileId)
+      this.onFileRead(xmlDocText)
 
       if (this.server.password) {
         xmlDocText = await this.decryptFile(xmlDocText, this.server.bookmark_file, (text) => text.includes('<?xml version="1.0" encoding="UTF-8"?>'))
@@ -468,6 +474,7 @@ export default class DropboxAdapter extends CachingAdapter {
       }
 
       if (newTreeHash !== this.initialTreeHash || this.alwaysUpload || this.mustWriteFile()) {
+        await this.backUpBeforeWrite()
         await this.uploadFile(this.fileId, await this.getXBELContent())
         this.alwaysUpload = false // reset flag
         this.onFileWritten()
@@ -502,6 +509,87 @@ export default class DropboxAdapter extends CachingAdapter {
         await this.freeLock(this.fileId)
       }
       this.fileId = null
+    }
+  }
+
+  /** The backup folder beside the file found (or, without one, beside where createFile puts it) */
+  getBackupFolderPathOf(file: any): string {
+    const path: string = file?.path_display || file?.path_lower || `/${this.server.bookmark_file}`
+    return path.substring(0, path.lastIndexOf('/') + 1) + backupFolderName(this.server.bookmark_file)
+  }
+
+  protected getLegacySalt(): string | null {
+    return this.server.bookmark_file
+  }
+
+  async listBackups(): Promise<IBackupInfo[]> {
+    // Outside a sync: a fresh token, and the file may have moved since
+    this.accessToken = await this.getAccessToken(this.server.refreshToken)
+    this.backupFolderPath = this.getBackupFolderPathOf(await this.findBookmarksFile())
+    return this.listBackupsFromStore()
+  }
+
+  restoreBackup(id: string): Promise<void> {
+    return this.restoreBackupFromStore(id)
+  }
+
+  protected getBackupStore(): IBackupStore {
+    const folder = this.backupFolderPath || this.getBackupFolderPathOf(null)
+    const fileName = this.getBackupFileName()
+    return {
+      list: async() => {
+        const backups: IBackupInfo[] = []
+        let res = await this.request('POST', this.getUrl() + '/files/list_folder',
+          { path: folder, recursive: false, include_deleted: false },
+          'application/json', null, true)
+        for (;;) {
+          if (res.status === 409) {
+            // path/not_found: no backups yet
+            return backups
+          }
+          if (res.status >= 400) {
+            Logger.log('Dropbox API error: ' + JSON.stringify(await res.text()))
+            throw new HttpError(res.status, 'POST')
+          }
+          const json = await res.json()
+          for (const entry of json.entries || []) {
+            if (entry['.tag'] !== 'file') continue
+            const date = parseBackupName(fileName, entry.name)
+            if (date !== null) {
+              backups.push({ id: entry.id, name: entry.name, date, size: typeof entry.size === 'number' ? entry.size : null })
+            }
+          }
+          if (!json.has_more) {
+            return backups
+          }
+          res = await this.request('POST', this.getUrl() + '/files/list_folder/continue',
+            { cursor: json.cursor }, 'application/json', null, true)
+        }
+      },
+      put: async(name, content) => {
+        // Creates the folder as needed
+        const res = await this.request('POST', this.getContentUrl() + '/files/upload',
+          content,
+          'application/octet-stream',
+          {
+            'Dropbox-API-Arg': httpHeaderSafeJson({
+              autorename: false,
+              mode: 'add',
+              mute: true,
+              path: `${folder}/${name}`,
+              strict_conflict: false,
+            }),
+          }
+        )
+        if (res.status >= 400) {
+          Logger.log('Dropbox API error: ' + JSON.stringify(await res.text()))
+          throw new HttpError(res.status, 'POST')
+        }
+      },
+      get: (id) => this.downloadFile(id),
+      remove: async(id) => {
+        await this.deleteFile(id)
+      },
     }
   }
 

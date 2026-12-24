@@ -172,6 +172,8 @@ export default class SyncProcess {
   // A check for pending changes (#2403) stops as soon as it knows what the
   // sync would do -- see setPlanOnly
   protected planOnly = false
+  // The user confirmed what this sync does already (restoring a backup), see setSkipFailsafe
+  protected skipFailsafe = false
   /** How many local bookmarks the server refused this run; undefined if the local tree was restored from a continuation */
   protected ignoredBookmarksCount: number | undefined = undefined
 
@@ -755,6 +757,15 @@ export default class SyncProcess {
   }
 
   /**
+   * Makes this sync go ahead whatever the failsafes would say: for a restore,
+   * which the user has just confirmed, knowing that it replaces their local
+   * bookmarks. Other devices still have their failsafes.
+   */
+  setSkipFailsafe(skip = true): void {
+    this.skipFailsafe = skip
+  }
+
+  /**
    * How many items the planned sync would change on either side. Reorders
    * don't count -- they come with nearly every other change -- and a created
    * or removed folder counts with everything in it.
@@ -1258,6 +1269,10 @@ export default class SyncProcess {
   }
 
   protected async applyDeletionFailsafe(direction: TItemLocation, tree: Folder<TItemLocation>, removals: Diff<TItemLocation, TItemLocation, RemoveAction<TItemLocation, TItemLocation>>) {
+    if (this.skipFailsafe) {
+      Logger.log('Skipping the failsafe: the user confirmed this sync')
+      return
+    }
     const countTotal = tree.count()
     const countDeleted = removals.peekActions().reduce((count, action) => count + action.payload.count(), 0)
     const { minTotal, minChanged, ratio, maxChanged } = await this.getFailsafeThresholds()
@@ -1282,6 +1297,10 @@ export default class SyncProcess {
   }
 
   protected async applyAdditionFailsafe(direction: TItemLocation, tree: Folder<TItemLocation>, creations: Diff<TItemLocation, TItemLocation, CreateAction<TItemLocation, TItemLocation>>) {
+    if (this.skipFailsafe) {
+      Logger.log('Skipping the failsafe: the user confirmed this sync')
+      return
+    }
     const countTotal = tree.count()
     const countAdded = creations.peekActions().reduce((count, action) => count + action.payload.count(), 0)
     const { minTotal, minChanged, ratio, maxChanged } = await this.getFailsafeThresholds()
@@ -2732,6 +2751,7 @@ export default class SyncProcess {
     return {
       strategy: 'default',
       committedRevision: this.committedRevision,
+      skipFailsafe: this.skipFailsafe,
       ...this.staticContinuation,
       ...(Object.fromEntries(
         await Parallel.map(
@@ -2854,7 +2874,9 @@ export default class SyncProcess {
 
     return {
       strategy: this.getStrategyName(),
-      meta: { ...this.staticContinuation, committedRevision: this.committedRevision },
+      // skipFailsafe has to survive an interrupt: a resumed Unidirectional run
+      // checks the failsafes again, which the restore never had to pass
+      meta: { ...this.staticContinuation, committedRevision: this.committedRevision, skipFailsafe: this.skipFailsafe },
       members,
       diffs: diffs.filter(diff => diff.replace || diff.added.length || diff.removed.length),
       diffIds: [...this.continuationDiffs.keys()],

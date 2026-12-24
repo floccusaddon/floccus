@@ -1,5 +1,6 @@
 import CachingAdapter from './Caching'
 import { Folder, hydrate, TItemLocation } from '../Tree'
+import { BackupResource, IBackupInfo, IBackupStore, parseBackupName } from '../FileBackups'
 
 export const FAKE_FILE_SNAPSHOT_TYPE = 'fake-file-snapshot'
 
@@ -37,6 +38,10 @@ export class FakeFileSnapshotServer {
   revision = 0
   writes: (string | null)[] = []
   beforeWrite: TBeforeWrite | null = null
+  /** The backups beside the "file", by name */
+  backups = new Map<string, string>()
+  /** Test hook: every backup request fails with this while it is set */
+  failBackups: Error | null = null
   private treeJSON: any = null
 
   constructor() {
@@ -59,6 +64,11 @@ export class FakeFileSnapshotServer {
       : null
   }
 
+  /** The file as it would be downloaded, or null if nothing has been written yet */
+  readText(): string | null {
+    return this.treeJSON ? JSON.stringify(this.treeJSON) : null
+  }
+
   async writeTree(tree: Folder<TItemLocation>, writer: string | null): Promise<void> {
     if (this.beforeWrite) {
       await this.beforeWrite({ writer, tree: tree.copy() })
@@ -71,6 +81,7 @@ export class FakeFileSnapshotServer {
 
   dispose(): void {
     this.beforeWrite = null
+    this.backups.clear()
     servers.delete(this.snapshotId)
   }
 }
@@ -108,7 +119,7 @@ function highestIdIn(tree: Folder<TItemLocation>): number {
  * FLOCCUS_TEST_ACCOUNTS) relies on, and its two-client tests share one by
  * setting the first account's {@link snapshotId} on the second.
  */
-export default class FakeFileSnapshotAdapter extends CachingAdapter {
+export default class FakeFileSnapshotAdapter extends CachingAdapter implements BackupResource {
   private config: any
   private committed = false
   // The hash of the snapshot as it was read; see getBookmarksTree
@@ -174,6 +185,7 @@ export default class FakeFileSnapshotAdapter extends CachingAdapter {
     this.resetCache()
     this.committed = false
     const tree = this.snapshotServer.readTree()
+    this.onFileRead(this.snapshotServer.readText())
     if (tree) {
       this.highestId = highestIdIn(tree)
       this.loadFileTree(tree)
@@ -197,6 +209,7 @@ export default class FakeFileSnapshotAdapter extends CachingAdapter {
       this.committed = true
       return String(this.snapshotServer.revision)
     }
+    await this.backUpBeforeWrite()
     const highestIdBefore = this.highestId
     const treeBefore = this.bookmarksCache.clone(true)
     try {
@@ -227,4 +240,51 @@ export default class FakeFileSnapshotAdapter extends CachingAdapter {
 
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   async onSyncFail(): Promise<void> {}
+
+  protected getBackupStore(): IBackupStore {
+    const server = this.snapshotServer
+    const fileName = this.getBackupFileName()
+    const check = () => {
+      if (server.failBackups) throw server.failBackups
+    }
+    return {
+      list: async() => {
+        check()
+        const backups: IBackupInfo[] = []
+        for (const [name, content] of server.backups) {
+          const date = parseBackupName(fileName, name)
+          if (date !== null) {
+            backups.push({ id: name, name, date, size: content.length })
+          }
+        }
+        return backups
+      },
+      put: async(name, content) => {
+        check()
+        server.backups.set(name, content)
+      },
+      get: async(id) => {
+        check()
+        if (!server.backups.has(id)) throw new Error('No such backup: ' + id)
+        return server.backups.get(id)
+      },
+      remove: async(id) => {
+        check()
+        server.backups.delete(id)
+      },
+    }
+  }
+
+  protected async readBackup(text: string): Promise<{ tree: Folder<TItemLocation>, highestId: number }> {
+    const tree = hydrate<TItemLocation>(JSON.parse(text)) as Folder<TItemLocation>
+    return { tree, highestId: highestIdIn(tree) }
+  }
+
+  listBackups(): Promise<IBackupInfo[]> {
+    return this.listBackupsFromStore()
+  }
+
+  restoreBackup(id: string): Promise<void> {
+    return this.restoreBackupFromStore(id)
+  }
 }

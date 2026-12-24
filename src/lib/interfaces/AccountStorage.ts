@@ -59,6 +59,16 @@ export interface IAccountData {
    * current passphrase; from then on a plaintext file is refused (E062)
    */
   e2eeFile?: string | null
+  /**
+   * Back up the bookmarks file on the server before overwriting it, at most
+   * once a day (file-based adapters, see FileBackups). Off for profiles from
+   * before backups existed; new profiles are created with it on.
+   */
+  backups?: boolean
+  /** When the newest backup of the bookmarks file was made, as far as this device knows */
+  lastBackupAt?: number | null
+  /** Why the last backup failed; null if it didn't */
+  backupError?: string | null
   [p: string]: any
 }
 

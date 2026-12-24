@@ -14,6 +14,7 @@ import {
 import { GenericOAuth2 as OAuth2Client } from '@capacitor-community/generic-oauth2'
 import { Capacitor, CapacitorHttp as Http } from '@capacitor/core'
 import { Folder, TItemLocation } from '../Tree'
+import { BackupResource, backupFolderName, IBackupInfo, IBackupStore, parseBackupName } from '../FileBackups'
 
 declare const IS_BROWSER: boolean
 
@@ -46,7 +47,7 @@ declare const chrome: any
 const LOCK_INTERVAL = 2 * 60 * 1000 // Lock every two minutes while syncing
 const LOCK_TIMEOUT = 15 * 60 * 1000 // Override lock 15min after last time it was set
 const HTTP_TIMEOUT = 60000
-export default class GoogleDriveAdapter extends CachingAdapter {
+export default class GoogleDriveAdapter extends CachingAdapter implements BackupResource {
   static SCOPES = ['https://www.googleapis.com/auth/drive.metadata.readonly']
 
   private initialTreeHash: string
@@ -246,6 +247,7 @@ export default class GoogleDriveAdapter extends CachingAdapter {
     }
 
     this.accessToken = await this.getAccessToken(this.server.refreshToken)
+    this.onFileRead(null)
 
     // Drive query strings escape ' and \ with a backslash
     const escapedFileName = this.server.bookmark_file.replace(/[\\']/g, '\\$&')
@@ -290,6 +292,7 @@ export default class GoogleDriveAdapter extends CachingAdapter {
 
       let xmlDocText = await this.downloadFile(this.fileId)
       this.ensureDownloadedFileContentMatchesSize(expectedFileSize, xmlDocText)
+      this.onFileRead(xmlDocText)
 
       if (this.server.password) {
         xmlDocText = await this.decryptFile(xmlDocText, this.server.bookmark_file, (text) => text.includes('<?xml version="1.0" encoding="UTF-8"?>'))
@@ -381,6 +384,7 @@ export default class GoogleDriveAdapter extends CachingAdapter {
       }
 
       if (newTreeHash !== this.initialTreeHash || this.alwaysUpload || this.mustWriteFile()) {
+        await this.backUpBeforeWrite()
         await this.uploadFile(this.fileId, await this.getXBELContent())
         this.alwaysUpload = false // reset flag
         this.onFileWritten()
@@ -417,6 +421,106 @@ export default class GoogleDriveAdapter extends CachingAdapter {
 
   cancel() {
     this.cancelCallback && this.cancelCallback()
+  }
+
+  protected getLegacySalt(): string | null {
+    return this.server.bookmark_file
+  }
+
+  async listBackups(): Promise<IBackupInfo[]> {
+    // Outside a sync
+    this.accessToken = await this.getAccessToken(this.server.refreshToken)
+    return this.listBackupsFromStore()
+  }
+
+  restoreBackup(id: string): Promise<void> {
+    return this.restoreBackupFromStore(id)
+  }
+
+  /**
+   * The id of the backup folder, `<bookmark_file>.backups` at the top of the
+   * Drive (the drive.file scope only lets floccus create files in folders it
+   * created itself), or null if there is none and `create` is false.
+   * Never named like the file: onSyncStart deletes every other file that is.
+   */
+  async getBackupFolderId(create: boolean): Promise<string | null> {
+    const name = backupFolderName(this.server.bookmark_file)
+    const escapedName = name.replace(/[\\']/g, '\\$&')
+    const fileList = await this.listFiles(`name = '${escapedName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`, 10)
+    const existing = (fileList.files || []).find((file) => !file.trashed)
+    if (existing) {
+      return existing.id
+    }
+    if (!create) {
+      return null
+    }
+    const res = await this.request('POST', this.getUrl() + '/files?fields=id',
+      JSON.stringify({ name, mimeType: 'application/vnd.google-apps.folder' }),
+      'application/json'
+    )
+    if (res.status >= 400) {
+      Logger.log('Google API error: ' + JSON.stringify(await res.text()))
+      throw new HttpError(res.status, 'POST')
+    }
+    return (await res.json()).id
+  }
+
+  protected getBackupStore(): IBackupStore {
+    const fileName = this.getBackupFileName()
+    return {
+      list: async() => {
+        const folderId = await this.getBackupFolderId(false)
+        if (!folderId) {
+          return []
+        }
+        const backups: IBackupInfo[] = []
+        let pageToken: string | null = null
+        do {
+          const query = encodeURIComponent(`'${folderId}' in parents and trashed = false`)
+          const res = await this.request('GET', this.getUrl() +
+            `/files?corpora=user&q=${query}&fields=nextPageToken%2Cfiles(id%2Cname%2Csize)&pageSize=100` +
+            (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''))
+          if (res.status >= 400) {
+            Logger.log('Google API error: ' + JSON.stringify(await res.text()))
+            throw new HttpError(res.status, 'GET')
+          }
+          const json = await res.json()
+          for (const file of json.files || []) {
+            const date = parseBackupName(fileName, file.name)
+            if (date !== null) {
+              const size = Number(file.size)
+              backups.push({ id: file.id, name: file.name, date, size: Number.isFinite(size) ? size : null })
+            }
+          }
+          pageToken = json.nextPageToken || null
+        } while (pageToken)
+        return backups
+      },
+      put: async(name, content) => {
+        const folderId = await this.getBackupFolderId(true)
+        const boundary = 'floccus-backup-' + Crypto.bufferToHexstr(Crypto.getRandomBytes(16))
+        const body = `--${boundary}\r\n` +
+          'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
+          JSON.stringify({ name, parents: [folderId] }) + '\r\n' +
+          `--${boundary}\r\n` +
+          'Content-Type: application/octet-stream\r\n\r\n' +
+          content + '\r\n' +
+          `--${boundary}--`
+        const res = await this.request('POST', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',
+          body, 'multipart/related; boundary=' + boundary)
+        if (res.status >= 400) {
+          Logger.log('Google API error: ' + JSON.stringify(await res.text()))
+          throw new HttpError(res.status, 'POST')
+        }
+      },
+      get: (id) => this.downloadFile(id),
+      remove: async(id) => {
+        const res = await this.request('DELETE', this.getUrl() + '/files/' + id)
+        if (res.status >= 400 && res.status !== 404) {
+          throw new HttpError(res.status, 'DELETE')
+        }
+      },
+    }
   }
 
   getContentByteLength(content: string): number {

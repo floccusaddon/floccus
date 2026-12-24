@@ -572,19 +572,47 @@ export default class BrowserController {
     await account.cancelSync()
   }
 
-  async syncAccount(accountId, strategy, forceSync = false) {
+  /**
+   * The backups of a profile's bookmarks file. Answers rather than throws,
+   * since the options page only hears back from a message that resolves.
+   */
+  async listBackups(accountId) {
+    try {
+      const account = await Account.get(accountId)
+      return { backups: await account.listBackups() }
+    } catch (e) {
+      console.error(e)
+      return { error: await Account.stringifyError(e) }
+    }
+  }
+
+  /**
+   * Answers whether the backup was restored (an IRestoreResult), since a
+   * restore that never started leaves no error behind to tell
+   */
+  async restoreBackup(accountId, backupId) {
+    const outcome = await this.syncAccount(accountId, 'slave', false, { restoreBackup: backupId })
+    return (await Account.get(accountId)).toRestoreResult(outcome)
+  }
+
+  /**
+   * @param {object} [options] - see Account#sync
+   * @returns {Promise<import('../Account').TSyncOutcome>}
+   */
+  async syncAccount(accountId, strategy, forceSync = false, options = {}) {
     if (!this.enabled) {
-      return
+      return 'skipped'
     }
     let account = await Account.get(accountId)
     if (account.getData().syncing) {
-      return
+      return 'skipped'
     }
+    let outcome = 'failed'
     // executes long-running async work without letting the service worker to die
     const interval = setInterval(() => browser.tabs.getCurrent(), 2e4)
     setTimeout(() => this.updateStatus(), 500)
     try {
-      await account.sync(strategy, forceSync)
+      outcome = await account.sync(strategy, forceSync, options)
     } catch (error) {
       console.error(error)
     }
@@ -593,6 +621,7 @@ export default class BrowserController {
       await this.clearPendingNotification(accountId)
     }
     this.updateStatus()
+    return outcome
   }
 
   async updateStatus() {

@@ -16,13 +16,15 @@ import { CapacitorHttp as Http } from '@capacitor/core'
 import Html from '../serializers/Html'
 import { IDeserializedFile } from '../interfaces/Serializer'
 import { Folder, TItemLocation } from '../Tree'
+import { BackupResource, IBackupInfo, IBackupStore, parseBackupName } from '../FileBackups'
+import { nativeWebDavRequest } from '../native/WebDavHttp'
 
 declare const IS_BROWSER: boolean
 
 const LOCK_INTERVAL = 2 * 60 * 1000 // Lock every 2mins while syncing
 const LOCK_TIMEOUT = 15 * 60 * 1000 // Override lock 0.25h after last time lock has been set
 const PUT_FILE_SIZE_RETRIES = 2
-export default class WebDavAdapter extends CachingAdapter {
+export default class WebDavAdapter extends CachingAdapter implements BackupResource {
   private lockingInterval: any
   private lockingPromise: Promise<any>
   private locked: boolean
@@ -92,6 +94,11 @@ export default class WebDavAdapter extends CachingAdapter {
 
   getBookmarkTempURL() {
     return this.getBookmarkURL() + '.temp'
+  }
+
+  /** The collection the backups of the file go into: `<bookmark_file>.backups/`, beside it */
+  getBackupFolderURL() {
+    return this.getBookmarkURL() + '.backups/'
   }
 
   // Percent-encode the bookmark_file portion of a destination URL for use in the
@@ -211,6 +218,7 @@ export default class WebDavAdapter extends CachingAdapter {
   async pullFromServer() {
     const fullUrl = this.getBookmarkURL()
 
+    this.onFileRead(null)
     const response = await this.downloadFile(fullUrl)
 
     if (response.status === 401) {
@@ -237,6 +245,8 @@ export default class WebDavAdapter extends CachingAdapter {
           throw new FileSizeMismatch()
         }
       }
+
+      this.onFileRead(xmlDocText)
 
       if (this.server.passphrase) {
         xmlDocText = await this.decryptFile(xmlDocText, this.server.bookmark_file, (text) => text.includes('<?xml version="1.0" encoding="UTF-8"?>') || text.includes('<!DOCTYPE NETSCAPE-Bookmark-file-1>'))
@@ -372,6 +382,7 @@ export default class WebDavAdapter extends CachingAdapter {
           const ciphertext = await Crypto.encryptAES(this.server.passphrase, xbel, salt)
           xbel = JSON.stringify({ciphertext, salt})
         }
+        await this.backUpBeforeWrite()
         await this.uploadBookmarkFile(fullUrl, this.server.bookmark_file_type === 'xbel' ? 'application/xml' : 'text/html', xbel)
         this.onFileWritten()
       } else {
@@ -416,6 +427,153 @@ export default class WebDavAdapter extends CachingAdapter {
       Logger.log('Error getting file size: ' + e.message)
       return null
     }
+  }
+
+  protected getLegacySalt(): string | null {
+    return this.server.bookmark_file
+  }
+
+  listBackups(): Promise<IBackupInfo[]> {
+    return this.listBackupsFromStore()
+  }
+
+  restoreBackup(id: string): Promise<void> {
+    return this.restoreBackupFromStore(id)
+  }
+
+  protected getBackupStore(): IBackupStore {
+    const folderUrl = this.getBackupFolderURL()
+    const fileName = this.getBackupFileName()
+    return {
+      list: async() => {
+        const res = await this.davRequest('PROPFIND', folderUrl, {
+          headers: { Depth: '1', 'Content-Type': 'application/xml; charset=utf-8' },
+          body: '<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:"><d:prop><d:getcontentlength/><d:resourcetype/></d:prop></d:propfind>',
+        })
+        if (res.status === 404) {
+          return []
+        }
+        if (res.status !== 207) {
+          throw new HttpError(res.status, 'PROPFIND')
+        }
+        const backups: IBackupInfo[] = []
+        for (const { name, size } of WebDavAdapter.parseMultistatus(res.data)) {
+          const date = parseBackupName(fileName, name)
+          if (date !== null) {
+            backups.push({ id: folderUrl + encodeURIComponent(name), name, date, size })
+          }
+        }
+        return backups
+      },
+      put: async(name, content) => {
+        const res = await this.davRequest('MKCOL', folderUrl)
+        // 405: the collection is there already
+        if (res.status !== 201 && res.status !== 405) {
+          throw new HttpError(res.status, 'MKCOL')
+        }
+        await this.uploadFile(folderUrl + encodeURIComponent(name), 'application/octet-stream', content)
+      },
+      get: async(id) => {
+        const res = await this.downloadFile(id)
+        if (res.status !== 200) {
+          throw new HttpError(res.status, 'GET')
+        }
+        return res.data
+      },
+      remove: async(id) => {
+        await this.deleteBookmarkFile(id)
+      },
+    }
+  }
+
+  /**
+   * The members of a collection from a PROPFIND (Depth: 1) response: their
+   * names (the last segment of each href, decoded) and sizes. The collection
+   * itself (an href ending in a slash) and subcollections are left out. A
+   * regex rather than DOMParser, which the service worker doesn't have.
+   */
+  static parseMultistatus(xml: string): { name: string, size: number | null }[] {
+    const members = []
+    const responses = String(xml || '').split(/<(?:[\w-]+:)?response[\s>]/i).slice(1)
+    for (const response of responses) {
+      const hrefMatch = response.match(/<(?:[\w-]+:)?href[^>]*>([^<]*)</i)
+      if (!hrefMatch) continue
+      const href = hrefMatch[1].trim()
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
+      if (href.endsWith('/') || /<(?:[\w-]+:)?collection\s*\/?>/i.test(response)) continue
+      let name = href.substring(href.lastIndexOf('/') + 1)
+      try {
+        name = decodeURIComponent(name)
+      } catch (e) {
+        // Not percent-encoded after all
+      }
+      const sizeMatch = response.match(/<(?:[\w-]+:)?getcontentlength[^>]*>\s*(\d+)\s*</i)
+      members.push({ name, size: sizeMatch ? parseInt(sizeMatch[1]) : null })
+    }
+    return members
+  }
+
+  /**
+   * A request with any method (PROPFIND, MKCOL), on either platform; see
+   * nativeWebDavRequest for why the app needs a plugin of its own for this.
+   * Returns the status and the body; only authentication failures and
+   * refused redirects are thrown.
+   */
+  async davRequest(method: string, url: string, { headers = {}, body }: { headers?: Record<string, string>, body?: string } = {}): Promise<{ status: number, data: string }> {
+    const authString = Base64.encode(
+      this.server.username + ':' + this.server.password
+    )
+    const allHeaders = { Authorization: 'Basic ' + authString, ...headers }
+    let status: number, data: string
+    if (IS_BROWSER) {
+      let res
+      try {
+        res = await fetch(url, {
+          method,
+          headers: allHeaders,
+          cache: 'no-store',
+          credentials: this.server.includeCredentials ? 'include' : 'omit',
+          // Not after a cancelled sync: listing the backups happens outside one
+          ...(this.abortSignal && !this.abortSignal.aborted && { signal: this.abortSignal }),
+          ...(!this.server.allowRedirects && { redirect: 'manual' }),
+          ...(typeof body === 'string' && { body }),
+        })
+      } catch (e) {
+        Logger.log('Error Caught')
+        Logger.log(e)
+        if (this.abortSignal && this.abortSignal.aborted) throw new CancelledSyncError()
+        throw new NetworkError()
+      }
+      if (res.status === 0 && !this.server.allowRedirects) {
+        throw new RedirectError()
+      }
+      status = res.status
+      data = await res.text()
+    } else {
+      let res
+      try {
+        res = await nativeWebDavRequest({
+          url,
+          method,
+          headers: allHeaders,
+          disableRedirects: !this.server.allowRedirects,
+          ...(typeof body === 'string' && { data: body }),
+        })
+      } catch (e) {
+        Logger.log('Error Caught')
+        Logger.log(e)
+        throw new NetworkError()
+      }
+      if (res.status < 400 && res.status >= 300) {
+        throw new RedirectError()
+      }
+      status = res.status
+      data = typeof res.data === 'string' ? res.data : JSON.stringify(res.data)
+    }
+    if (status === 401 || status === 403) {
+      throw new AuthenticationError()
+    }
+    return { status, data }
   }
 
   getContentByteLength(data) {

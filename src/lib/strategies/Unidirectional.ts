@@ -642,6 +642,7 @@ export default class UnidirectionalSyncProcess extends DefaultStrategy {
     return {
       strategy: 'unidirectional',
       committedRevision: this.committedRevision,
+      skipFailsafe: this.skipFailsafe,
       ...this.staticContinuation,
       ...Object.fromEntries(
         await Parallel.map(

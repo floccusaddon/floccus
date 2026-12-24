@@ -15,6 +15,7 @@ import CachingTreeWrapper from './CachingTreeWrapper'
 import { filterUnacceptedBookmarks } from './CacheTree'
 import { matchRestoredTabs, rekeyCache, rekeyMappings } from './TabRematch'
 import { isOAuthAccount } from './AccountAuthorization'
+import { BackupResource, IBackupInfo, IRestoreResult } from './FileBackups'
 import {
   ClientsideAdditionFailsafeError,
   ClientsideDeletionFailsafeError,
@@ -34,6 +35,13 @@ import {
 } from '../errors/Error'
 
 declare const IS_BROWSER: boolean
+
+/**
+ * How a call to Account#sync ended: it ran to the end, it failed (the error is
+ * in the account data then), or it never started (another sync was running,
+ * the server was unavailable or locked) and changed nothing
+ */
+export type TSyncOutcome = 'done' | 'failed' | 'skipped'
 
 // register Adapters
 AdapterFactory.register('linkwarden', async() => (await import('./adapters/Linkwarden')).default)
@@ -80,7 +88,7 @@ const accountLock = new AsyncLock()
  * left over from an export taken mid-sync makes sync() bail out every time, and
  * an old `lastSync` immediately flags the profile as out of date.
  */
-const VOLATILE_ACCOUNT_DATA = ['syncing', 'scheduled', 'error', 'isTransientError', 'errorCount', 'lastSync', 'lastAttempt', 'pendingChanges', 'lastCheck', 'checkScheduled', 'ignoredBookmarks', 'rematchTabs'] as const
+const VOLATILE_ACCOUNT_DATA = ['syncing', 'scheduled', 'error', 'isTransientError', 'errorCount', 'lastSync', 'lastAttempt', 'pendingChanges', 'lastCheck', 'checkScheduled', 'ignoredBookmarks', 'rematchTabs', 'lastBackupAt', 'backupError'] as const
 
 function stripVolatileData(data: IAccountData): IAccountData {
   const cleanData = {...data}
@@ -213,6 +221,7 @@ export default class Account {
       // the pinned tabs from the server (see LocalTabs#ignorePinnedTabs).
       // New tab profiles get it on (NewAccount.vue)
       ignorePinnedTabs: false,
+      backups: false,
       ...this.server.getData()
     }
     if (!('syncIntervalEnabled' in data) && 'enabled' in data) {
@@ -266,6 +275,23 @@ export default class Account {
     }
   }
 
+  /**
+   * Remember what the last commit did about backups: when the newest backup
+   * was made (so the next syncs of the day needn't look), or why it failed
+   */
+  private async persistBackupStatus():Promise<void> {
+    if (!('getBackupStatus' in this.server)) return
+    const status = (this.server as unknown as BackupResource).getBackupStatus()
+    if (!status) return
+    const data: Partial<IAccountData> = {
+      backupError: status.error ? await Account.stringifyError(status.error) : null,
+    }
+    if (typeof status.lastBackupAt === 'number' && Number.isFinite(status.lastBackupAt)) {
+      data.lastBackupAt = status.lastBackupAt
+    }
+    await this.setData(data)
+  }
+
   async updateFromStorage():Promise<void> {
     throw new Error('Not implemented')
   }
@@ -291,10 +317,42 @@ export default class Account {
     throw new Error('Not implemented')
   }
 
-  async sync(strategy?:TAccountStrategy, forceSync = false):Promise<void> {
+  /**
+   * The backups of this profile's bookmarks file, newest first (file-based
+   * adapters only, see FileBackups)
+   */
+  async listBackups(): Promise<IBackupInfo[]> {
+    if (!('listBackups' in this.server)) {
+      return []
+    }
+    return (this.server as unknown as BackupResource).listBackups()
+  }
+
+  /**
+   * Make a backup the profile's bookmarks again, on the server and here: a
+   * server-to-local sync whose server side is the backup. The file it
+   * replaces is backed up first. Like any sync, it reports failure in the
+   * account's `error`.
+   */
+  async restoreBackup(backupId: string): Promise<IRestoreResult> {
+    return this.toRestoreResult(await this.sync('slave', false, { restoreBackup: backupId }))
+  }
+
+  /** What the outcome of a restore's sync tells the user */
+  toRestoreResult(outcome: TSyncOutcome): IRestoreResult {
+    if (outcome === 'done') return { restored: true }
+    if (outcome === 'failed') return { restored: false, error: this.getData().error || undefined }
+    return { restored: false }
+  }
+
+  /**
+   * @param options.restoreBackup - restore this backup (see restoreBackup)
+   */
+  async sync(strategy?:TAccountStrategy, forceSync = false, options: { restoreBackup?: string } = {}):Promise<TSyncOutcome> {
     let mappings: Mappings
+    let outcome: TSyncOutcome = 'done'
     try {
-      if (this.getData().syncing || this.syncing) return
+      if (this.getData().syncing || this.syncing) return 'skipped'
       // Claim the sync before the first await. Account.get() hands out one
       // shared instance per profile, and a second sync() slipping in while this
       // one is still checking availability would share localCachingResource with
@@ -315,7 +373,7 @@ export default class Account {
 
       if (!(await this.server.isAvailable()) || !(await (await this.getResource()).isAvailable())) {
         this.syncing = false
-        return
+        return 'skipped'
       }
 
       this.localCachingResource = new CachingTreeWrapper(await this.getResource(), this.storage.getCacheStore())
@@ -336,7 +394,8 @@ export default class Account {
       }
 
       if (this.server.onSyncStart) {
-        const needLock = (strategy || this.getData().strategy) !== 'slave'
+        // A restore writes the server file, unlike any other slave sync
+        const needLock = (strategy || this.getData().strategy) !== 'slave' || Boolean(options.restoreBackup)
         let status
         try {
           Logger.log('Calling onSyncStart')
@@ -350,6 +409,12 @@ export default class Account {
               // start again without locking the resource
               Logger.log('Calling onSyncStart, forcing sync')
               status = await this.server.onSyncStart(false, true)
+            } else if (options.restoreBackup) {
+              // A restore is not tried again later like a sync: the retry
+              // would be a plain server-to-local sync, replacing the local
+              // bookmarks with the current file instead of the backup. Fail it
+              // instead, for the user to try again.
+              throw e
             } else {
               await this.setData({
                 error: null,
@@ -361,7 +426,7 @@ export default class Account {
                 'Resource is locked, trying again soon'
               )
               await Logger.persist()
-              return
+              return 'skipped'
             }
           } else {
             throw e
@@ -375,6 +440,16 @@ export default class Account {
           await this.clearContinuation()
           await this.init()
         }
+      }
+
+      if (options.restoreBackup) {
+        if (!('restoreBackup' in this.server)) {
+          throw new Error('This profile keeps no backups')
+        }
+        // A continuation left over from an earlier run must not be resumed in
+        // place of the restore
+        await this.clearContinuation()
+        await (this.server as unknown as BackupResource).restoreBackup(options.restoreBackup)
       }
 
       // main sync steps:
@@ -460,6 +535,9 @@ export default class Account {
         if (direction) {
           this.syncProcess.setDirection(direction)
         }
+        if (options.restoreBackup) {
+          this.syncProcess.setSkipFailsafe()
+        }
       } else {
         // if there is a pending continuation, we resume it (see construction above)
         Logger.log('Found existing persisted pending continuation. Resuming last sync')
@@ -492,6 +570,7 @@ export default class Account {
         await this.server.onSyncComplete(!this.syncProcess.hasCommittedServer())
       }
       await this.persistEncryptedFile()
+      await this.persistBackupStatus()
 
       // update cache
       Logger.log('Storing cache')
@@ -566,8 +645,9 @@ export default class Account {
         this.syncing = false
         await this.init()
         await this.clearContinuation()
-        return this.sync(strategy, true)
+        return this.sync(strategy, true, options)
       }
+      outcome = 'failed'
 
       console.error('Syncing failed with', message)
       Logger.log('Syncing failed with', message)
@@ -579,6 +659,12 @@ export default class Account {
           console.log(e)
           Logger.log('onSyncFail failed with ', e)
         }
+      }
+      // The commit may have backed up the file before the sync failed
+      try {
+        await this.persistBackupStatus()
+      } catch (e) {
+        Logger.log('Failed to store the backup status', e)
       }
 
       // A failure only keeps the cache, mappings and continuation when it is
@@ -620,7 +706,14 @@ export default class Account {
         syncing: false,
         scheduled: false,
       })
-      if (!keepsContinuation) {
+      // A restore that failed before its commit -- a backup that can't be
+      // read, decrypted or backed up first, a backup another device has pruned
+      // -- has written nothing: nothing is persisted before the commit (see
+      // canPersistProgress), so the cache and mappings are still those of the
+      // last sync. Re-initializing would throw them away for nothing, and the
+      // next sync would then merge, resurrecting items removed elsewhere.
+      const restoreAborted = Boolean(options.restoreBackup) && !this.syncProcess?.hasCommittedServer()
+      if (!keepsContinuation && !restoreAborted) {
         await this.clearContinuation()
         await this.init()
       }
@@ -629,6 +722,7 @@ export default class Account {
     this.syncProcess = null
     this.localCachingResource = null
     await Logger.persist()
+    return outcome
   }
 
   private static chooseStrategy(strategy: TAccountStrategy, cacheTree: Folder<typeof ItemLocation.LOCAL>): {
