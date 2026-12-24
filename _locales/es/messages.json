@@ -173,6 +173,9 @@
   "Error060": {
     "message": "E060: El archivo de marcadores del servidor ha sido modificado por otro dispositivo durante esta sincronización. Floccus volverá a sincronizarse para incorporar esos cambios."
   },
+  "Error062": {
+    "message": "E062: El archivo de marcadores del servidor ya no está cifrado, aunque este perfil lo había sincronizado cifrado anteriormente. Es posible que alguien que no conozca tu contraseña de cifrado lo haya sustituido. Si has desactivado el cifrado a propósito, elimina también la contraseña de cifrado de este perfil."
+  },
   "Error061": {
     "message": "E061: El depósito de S3 «{0} » no existe. Comprueba el nombre del depósito, la URL del punto final y la región."
   },
@@ -229,6 +232,9 @@
   },
   "DescriptionLocalfolder": {
     "message": "Los marcadores de esta carpeta de marcadores se almacenarán como enlaces en el servidor y los enlaces en el servidor se almacenarán como marcadores en esta carpeta de marcadores en este navegador."
+  },
+  "DescriptionBookmarksUnavailable": {
+    "message": "Este navegador no permite que las extensiones accedan a sus marcadores, por lo que Floccus no puede sincronizar una carpeta de marcadores aquí. En su lugar, puedes sincronizar las pestañas de tu navegador o utilizar la aplicación de Floccus para Android o iOS para sincronizar tus marcadores en este dispositivo."
   },
   "LabelRootfolder": {
     "message": "Carpeta raíz"
@@ -307,6 +313,15 @@
   },
   "DescriptionRemoveaccount": {
     "message": "Eliminar este perfil (esto no eliminará tus marcadores)"
+  },
+  "DescriptionRemoveaccountnative": {
+    "message": "Elimina este perfil junto con sus marcadores. Los marcadores se eliminarán de este dispositivo y solo quedará una copia en tu servidor. Si quieres conservarlos, utiliza primero la opción «Exportar marcadores» que aparece más arriba."
+  },
+  "ConfirmRemoveaccount": {
+    "message": "¿De verdad quieres eliminar este perfil? Tus marcadores no se eliminarán."
+  },
+  "ConfirmRemoveaccountnative": {
+    "message": "¿De verdad quieres eliminar este perfil? Todos los marcadores de este perfil se borrarán de este dispositivo. Solo quedará una copia en tu servidor, si la hay."
   },
   "LabelSyncfromscratch": {
     "message": "Forzar sincronización desde cero"
@@ -465,6 +480,28 @@
   "DescriptionKofi": {
     "message": "Haz una donación periódica o puntual a través de Ko-fi para apoyar el proyecto"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "Haz una donación única a través de Wero para apoyar el proyecto"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "Puedes escanear este código QR con tu aplicación Wero para hacer una donación."
+  },
+  "DescriptionWeroSearch": {
+    "message": "También puedes buscar « {0} » en la aplicación Wero para encontrar mi perfil y hacer tu donación por esta vía.",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "Transferencia bancaria"
+  },
+  "DescriptionBankwire": {
+    "message": "Haz una donación puntual o periódica mediante transferencia bancaria para apoyar el proyecto"
+  },
+  "LabelAccountholder": {
+    "message": "Titular de la cuenta"
+  },
   "LegacyAdapterDeprecation": {
     "message": "Este tipo de perfil está obsoleto y pronto será eliminado. Pásate al nuevo método de sincronización de Nextcloud. Un rendimiento y precisión mejorados te esperan."
   },
@@ -520,7 +557,7 @@
     "message": "Perfiles anidados"
   },
   "DescriptionNestedSync": {
-    "message": "Puedes anidar perfiles para que una carpeta principal pertenezca al perfil A y una subcarpeta al perfil A y B. ¿Quieres permitir que otros perfiles sincronicen también la carpeta de este perfil?"
+    "message": "Es posible que la carpeta de este perfil se encuentre dentro de una carpeta que sincroniza otro perfil. Por defecto, ese otro perfil omite esta carpeta, por lo que su contenido solo lo sincroniza este perfil. Si lo permites, ambos perfiles sincronizarán la carpeta."
   },
   "LabelNestedSyncNo": {
     "message": "No, ignora la carpeta de este perfil en otros perfiles."
@@ -538,7 +575,7 @@
     "message": "Importar perfiles"
   },
   "DescriptionExport": {
-    "message": "Selecciona los perfiles que quieres exportar a un archivo, para que puedas recrear fácilmente los mismos perfiles en un dispositivo o navegador diferente."
+    "message": "Selecciona a continuación los perfiles que quieras exportar a un archivo, para que puedas volver a crear fácilmente los mismos perfiles en otro dispositivo o navegador. El archivo solo contiene la configuración de los perfiles, no tus marcadores."
   },
   "DescriptionImport": {
     "message": "Importa aquí un archivo con perfiles exportados para volver a crear perfiles exportados desde un dispositivo o navegador diferente. Asegúrate de configurar las carpetas de sincronización correctas nuevamente después de importar."
@@ -551,6 +588,12 @@
   },
   "DescriptionSyncTabs": {
     "message": "Los enlaces que se almacenan en el servidor se abrirán como pestañas en tu navegador y las pestañas abiertas existentes se almacenan como enlaces en tu servidor. Ten en cuenta que, dependiendo de cuántos enlaces se almacenen en el servidor, ya que todos se abrirán como pestañas en la próxima sincronización, esto podría abrumar posiblemente tu navegador."
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "Ignorar las pestañas fijadas"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "Las pestañas fijadas no se suben al servidor ni se cierran ni se mueven durante la sincronización. Si activas esta opción en un perfil que ya haya sincronizado pestañas fijadas, estas se eliminarán del servidor, lo que provocará que se cierren sus copias en tus demás dispositivos."
   },
   "LabelTabs": {
     "message": "Pestañas"
@@ -735,6 +778,9 @@
   "ErrorFolderloopselected": {
     "message": "No se puede mover una carpeta dentro de sí misma."
   },
+  "ErrorInvalidurl": {
+    "message": "URL no válida"
+  },
   "ErrorNofolderselected": {
     "message": "No se ha seleccionado ninguna carpeta"
   },
@@ -764,6 +810,12 @@
   },
   "DescriptionContributors": {
     "message": "Estas personas han ayudado a hacer posible floccus."
+  },
+  "LabelTranslators": {
+    "message": "Traductores"
+  },
+  "DescriptionTranslators": {
+    "message": "Estas personas han traducido «floccus» a su idioma en Transifex"
   },
   "LabelSortcustom": {
     "message": "Personalizado"
@@ -933,6 +985,9 @@
   "LabelApiKey":  {
     "message": "Clave de API"
   },
+  "DescriptionApiKeyKarakeep":  {
+    "message": "La clave de la API necesita los siguientes ámbitos: Marcadores: lectura/escritura; Listas: lectura/escritura. El resto se puede dejar en «Ninguno»."
+  },
   "LabelKarakeepurl":  {
     "message": "La URL de tu servidor Karakeep"
   },
@@ -1070,5 +1125,155 @@
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} hay que sincronizarlo"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "{0} Los marcadores no se incluyeron en la última sincronización, ya que este método de sincronización no admite sus URL. En los registros de depuración aparecen en la sección «Se ignoran… marcadores locales que el servidor no acepta». Descarga el registro sin censurar para ver sus URL."
+  },
+  "LabelNewProfile": {
+    "message": "Crear un nuevo perfil"
+  },
+  "LabelQuickSetup": {
+    "message": "Configuración rápida"
+  },
+  "DescriptionQuickSetup": {
+    "message": "Indica a Floccus qué quieres hacer y dónde quieres guardar tus marcadores. Floccus elige una configuración adecuada para todo lo demás; puedes revisarla antes de que se cree el perfil."
+  },
+  "LabelAdvancedSetup": {
+    "message": "Configuración avanzada"
+  },
+  "DescriptionAdvancedSetup": {
+    "message": "Elige entre todos los métodos de sincronización y configura tú mismo cada opción."
+  },
+  "LabelSetupImport": {
+    "message": "Ya utilizo Floccus en otro dispositivo"
+  },
+  "DescriptionSetupImport": {
+    "message": "Exporta tus perfiles a tu otro dispositivo e impórtalos aquí, para que ambos utilicen la misma configuración. Solo tendrás que volver a seleccionar la carpeta local y, en el caso de Google Drive y Dropbox, volver a iniciar sesión."
+  },
+  "LabelQuickUseCase": {
+    "message": "¿Qué quieres hacer?"
+  },
+  "LabelQuickUseCasebookmarks": {
+    "message": "Sincronizar mis marcadores"
+  },
+  "DescriptionQuickUseCasebookmarks": {
+    "message": "Mantén una carpeta de marcadores idéntica en todos tus navegadores y dispositivos."
+  },
+  "LabelQuickUseCasetabs": {
+    "message": "Sincronizar mis pestañas entre dispositivos"
+  },
+  "DescriptionQuickUseCasetabs": {
+    "message": "Todos tus navegadores comparten un mismo conjunto de pestañas abiertas: al abrir o cerrar una pestaña en un dispositivo, se abre o se cierra también en los demás. Funciona mejor si utilizas un solo dispositivo a la vez."
+  },
+  "LabelQuickUseCasetabsBackup": {
+    "message": "Hacer una copia de seguridad de las pestañas de este navegador"
+  },
+  "DescriptionQuickUseCasetabsBackup": {
+    "message": "Sube periódicamente las pestañas abiertas de este navegador a una carpeta propia en el servidor. Cada dispositivo que configures de esta forma tendrá su propia carpeta, y podrás verlas todas con la opción «Mostrar pestañas de otros dispositivos»."
+  },
+  "LabelQuickUseCasetabsByHand": {
+    "message": "Mover mis pestañas manualmente"
+  },
+  "DescriptionQuickUseCasetabsByHand": {
+    "message": "Floccus nunca sincroniza tus pestañas de forma automática. Cuando cambies de dispositivo, selecciona «Deslizar hacia arriba una vez» en el dispositivo que dejes y «Deslizar hacia abajo una vez» en el dispositivo al que te cambies."
+  },
+  "LabelQuickUseCasetabsViewer": {
+    "message": "Mostrar pestañas de otros dispositivos"
+  },
+  "DescriptionQuickUseCasetabsViewer": {
+    "message": "Descarga las pestañas de las que tus otros dispositivos han hecho una copia de seguridad con la opción «Hacer una copia de seguridad de las pestañas de este navegador» en una carpeta de marcadores, una carpeta por dispositivo, sin modificarlas."
+  },
+  "LabelDeviceName": {
+    "message": "Nombre del dispositivo"
+  },
+  "DescriptionDeviceName": {
+    "message": "El nombre de la carpeta del servidor que contiene las pestañas de este navegador."
+  },
+  "LabelTabsViewerFolder": {
+    "message": "Pestañas de otros dispositivos"
+  },
+  "DescriptionLocalfolderNotEmpty": {
+    "message": "Esta carpeta no está vacía. Su contenido se sustituirá por el que haya en el servidor."
+  },
+  "DescriptionLocalfolderBrowserSync": {
+    "message": "La función de sincronización de marcadores de tu navegador también sincroniza esta carpeta. Si además la sincronizas con Floccus, pueden crearse duplicados o recuperarse marcadores que hayas eliminado. Elige una carpeta que solo esté almacenada en este dispositivo o desactiva la sincronización de marcadores en la configuración de tu navegador."
+  },
+  "LabelNewFolder": {
+    "message": "Nueva carpeta"
+  },
+  "LabelNewFolderName": {
+    "message": "Nombre de la carpeta"
+  },
+  "DescriptionNewFolder": {
+    "message": "La nueva carpeta se crea dentro de la carpeta seleccionada."
+  },
+  "DescriptionNewFolderError": {
+    "message": "No se ha podido crear una carpeta aquí. Selecciona otra carpeta."
+  },
+  "LabelEncrypt": {
+    "message": "Cifrar mis marcadores"
+  },
+  "DescriptionEncrypt": {
+    "message": "Cifra tus marcadores con una frase de contraseña antes de subirlos, para que solo tus dispositivos puedan leerlos."
+  },
+  "LabelQuickSummary": {
+    "message": "¿Estás listo para crear tu perfil?"
+  },
+  "DescriptionQuickSummary": {
+    "message": "Puedes modificar todo esto más adelante en la configuración del perfil, o ahora mismo con la opción «Personalizar»."
+  },
+  "LabelQuickSummaryService": {
+    "message": "Método de sincronización"
+  },
+  "LabelQuickSummaryAccount": {
+    "message": "Cuenta"
+  },
+  "LabelQuickSummaryTriggers": {
+    "message": "Sincronizaciones"
+  },
+  "LabelQuickSummaryManual": {
+    "message": "Solo cuando lo pongas en marcha"
+  },
+  "LabelCustomize": {
+    "message": "Personalizar"
+  },
+  "LabelCreate": {
+    "message": "Crear"
+  },
+  "LabelYes": {
+    "message": "Sí"
+  },
+  "LabelNo": {
+    "message": "No"
+  },
+  "LabelQuickProfilebookmarks": {
+    "message": "Marcadores"
+  },
+  "LabelQuickProfiletabs": {
+    "message": "Pestañas"
+  },
+  "LabelQuickProfiletabsBackup": {
+    "message": "Copia de seguridad de pestañas ({0})"
+  },
+  "LabelQuickProfiletabsByHand": {
+    "message": "Pestañas"
+  },
+  "LabelQuickProfiletabsViewer": {
+    "message": "Pestañas de otros dispositivos"
+  },
+  "LabelQuickTargetFolder": {
+    "message": "¿Qué carpeta de marcadores quieres sincronizar?"
+  },
+  "LabelQuickTargetDevice": {
+    "message": "¿Cómo se llama este aparato?"
+  },
+  "LabelQuickTargetEncryption": {
+    "message": "¿Quieres cifrar tus marcadores?"
+  },
+  "LabelFileFolder": {
+    "message": "Carpeta en el archivo de marcadores"
+  },
+  "DescriptionFileFolder": {
+    "message": "Sincroniza únicamente esta carpeta del archivo de marcadores, por ejemplo, /Device tabs/Laptop, y no modifiques el resto del archivo. Las carpetas que aún no existan se crearán. Déjalo en blanco para sincronizar todo el archivo."
   }
 }
