@@ -34,6 +34,10 @@ class XbelSerializer implements Serializer {
       ignorePiTags: true,
       ignoreAttributes: false,
       parseTagValue: false,
+      // Also makes the parser decode numeric character references (&#246;, &#x27;),
+      // which it leaves alone by default. Some programs write every non-ASCII
+      // character and every apostrophe that way.
+      htmlEntities: true,
       // The limits only count entities declared in the file's DOCTYPE (the
       // 'external' tier), which is where entity-expansion attacks live and
       // which no XBEL writer uses. The predefined XML entities (&amp; ...) and
