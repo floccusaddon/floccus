@@ -1,4 +1,5 @@
 import IController, { IListBackupsResult } from './interfaces/Controller'
+import { IRestoreResult } from './FileBackups'
 
 declare const IS_BROWSER: boolean
 
@@ -161,8 +162,8 @@ export default class Controller implements IController {
     return this.ask('listBackups', [accountId])
   }
 
-  async restoreBackup(accountId, backupId): Promise<void> {
-    await this.ask('restoreBackup', [accountId, backupId])
+  async restoreBackup(accountId, backupId): Promise<IRestoreResult> {
+    return this.ask('restoreBackup', [accountId, backupId])
   }
 
   async unlock(key): Promise<void> {

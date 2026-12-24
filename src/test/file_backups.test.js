@@ -1,4 +1,5 @@
 import Controller from '../lib/Controller'
+import { ResourceLockedError } from '../errors/Error'
 import { Bookmark, Folder, hydrate } from '../lib/Tree'
 import { expect, expectTreeEqual } from './utils'
 import { createFileSnapshotHarness } from './file-snapshot-harness'
@@ -54,11 +55,16 @@ describe('File backups', function() {
 
   async function restore(label, backupId) {
     const { account } = harness.clients[label]
-    await account.restoreBackup(backupId)
+    const result = await account.restoreBackup(backupId)
     const error = account.getData().error
     if (error) {
       throw new Error(`Client ${label} failed to restore: ${error}`)
     }
+    expect(result).to.deep.equal({ restored: true })
+  }
+
+  function titles(tree) {
+    return tree.children.map((child) => child.title).sort()
   }
 
   describe('backing up', function() {
@@ -287,6 +293,112 @@ describe('File backups', function() {
       await A.account.restoreBackup(backup.id)
       expect(A.account.getData().error).to.contain('E064')
       expect(topFolder(harness.serverTree(), 'Device A').children).to.have.length(1)
+    })
+
+    it('keeps the sync state when a restore fails before writing anything', async function() {
+      const { A, B } = harness.clients
+      await A.createBookmark('one', 'http://one.example/')
+      await A.createBookmark('two', 'http://two.example/')
+      await harness.sync('A', 'B')
+      await A.createBookmark('three', 'http://three.example/')
+      await harness.sync('A', 'B')
+      const [backup] = await A.account.listBackups()
+
+      // Another device has pruned the backup in the meantime
+      harness.server.backups.delete(backup.id)
+      const result = await A.account.restoreBackup(backup.id)
+      expect(result.restored).to.be.false
+      expect(result.error).to.contain('No such backup')
+      expect(A.account.getData().error).to.contain('No such backup')
+      expect(harness.serverTree().children).to.have.length(3)
+
+      // The cache and mappings survived: a removal on B reaches A rather than
+      // coming back from A as a merge would bring it back
+      const one = (await B.localTree()).children.find((child) => child.title === 'one')
+      await B.removeBookmark(one.id)
+      await harness.sync('B', 'A')
+      expect(A.account.getData().error).to.not.be.ok
+      expect(titles(await A.localTree())).to.deep.equal(['three', 'two'])
+      expect(titles(harness.serverTree())).to.deep.equal(['three', 'two'])
+    })
+
+    it('fails a restore that finds the server locked rather than syncing later', async function() {
+      const { A } = harness.clients
+      await A.createBookmark('one', 'http://one.example/')
+      await harness.sync('A')
+      await A.createBookmark('two', 'http://two.example/')
+      await harness.sync('A')
+      const [backup] = await A.account.listBackups()
+
+      const server = await A.account.getServer()
+      const onSyncStart = server.onSyncStart
+      server.onSyncStart = async() => { throw new ResourceLockedError() }
+      let result
+      try {
+        result = await A.account.restoreBackup(backup.id)
+      } finally {
+        server.onSyncStart = onSyncStart
+      }
+      expect(result.restored).to.be.false
+      expect(result.error).to.contain('E037')
+      // Nothing left to run later as a plain slave sync
+      expect(A.account.getData().scheduled).to.not.be.ok
+      expect(harness.serverTree().children).to.have.length(2)
+      expect((await A.localTree()).children).to.have.length(2)
+    })
+
+    it('tells that a restore did not start', async function() {
+      const { A } = harness.clients
+      await A.createBookmark('one', 'http://one.example/')
+      await harness.sync('A')
+      await A.createBookmark('two', 'http://two.example/')
+      await harness.sync('A')
+      const [backup] = await A.account.listBackups()
+
+      // Another sync of the profile is running
+      await A.account.setData({ syncing: 0.5 })
+      let result
+      try {
+        result = await A.account.restoreBackup(backup.id)
+      } finally {
+        await A.account.setData({ syncing: false })
+      }
+      expect(result).to.deep.equal({ restored: false })
+      expect(harness.serverTree().children).to.have.length(2)
+      expect((await A.localTree()).children).to.have.length(2)
+    })
+
+    it('resumes an interrupted restore past the failsafe', async function() {
+      const { A } = harness.clients
+      await A.createBookmark('one', 'http://one.example/')
+      await harness.sync('A')
+      for (let i = 0; i < 10; i++) {
+        await A.createBookmark('new ' + i, `http://new${i}.example/`)
+      }
+      await harness.sync('A')
+      const [backup] = await A.account.listBackups()
+
+      // Stop after the first local removal, once the restore is committed
+      A.account.onSyncProcessCreated = (syncProcess) => {
+        syncProcess.setInterruptAfterActions(1)
+      }
+      try {
+        await A.account.restoreBackup(backup.id)
+      } finally {
+        A.account.onSyncProcessCreated = null
+      }
+      expect(A.account.getData().error).to.contain('E026')
+      const continuation = await A.account.storage.getCurrentContinuation()
+      expect(continuation).to.be.ok
+      expect(continuation.skipFailsafe).to.be.true
+
+      // The rest of the removals would trip the failsafe on their own
+      await A.account.sync('slave')
+      expect(A.account.getData().error).to.not.be.ok
+      const restored = folder('root', [bookmark('one', 'http://one.example/')])
+      expectTreeEqual(harness.serverTree(), restored, false)
+      const local = await A.localTree()
+      expectTreeEqual(local, folder(local.title, restored.children), false)
     })
   })
 })

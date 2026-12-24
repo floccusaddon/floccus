@@ -114,9 +114,10 @@ export const actionsDefinition = {
     const controller = await Controller.getSingleton()
     return controller.listBackups(accountId)
   },
+  /** Answers an IRestoreResult: whether the backup was restored, or why not */
   async [actions.RESTORE_BACKUP]({ commit, dispatch, state }, { accountId, backupId }) {
     const controller = await Controller.getSingleton()
-    await controller.restoreBackup(accountId, backupId)
+    return controller.restoreBackup(accountId, backupId)
   },
   async [actions.TRIGGER_SYNC_UP]({ commit, dispatch, state }, accountId) {
     const controller = await Controller.getSingleton()

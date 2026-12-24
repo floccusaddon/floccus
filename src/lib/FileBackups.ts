@@ -32,6 +32,16 @@ export interface IBackupStore {
   remove(id: string): Promise<void>
 }
 
+/**
+ * What restoring a backup came to: restored, failed with this error, or (with
+ * neither) not started at all -- another sync was running, the server was
+ * unavailable -- leaving everything as it was
+ */
+export interface IRestoreResult {
+  restored: boolean
+  error?: string
+}
+
 /** A resource that keeps backups of its file (see CachingAdapter) */
 export interface BackupResource {
   listBackups(): Promise<IBackupInfo[]>

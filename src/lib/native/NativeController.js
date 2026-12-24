@@ -158,21 +158,28 @@ export default class NativeController {
     }
   }
 
+  /**
+   * Answers whether the backup was restored (an IRestoreResult), since a
+   * restore that never started leaves no error behind to tell
+   */
   async restoreBackup(accountId, backupId) {
-    await this.syncAccount(accountId, 'slave', false, { restoreBackup: backupId })
+    const outcome = await this.syncAccount(accountId, 'slave', false, { restoreBackup: backupId })
+    return (await Account.get(accountId)).toRestoreResult(outcome)
   }
 
   /**
    * @param {object} [options] - see Account#sync
+   * @returns {Promise<import('../Account').TSyncOutcome>}
    */
   async syncAccount(accountId, strategy, forceSync = false, options = {}) {
     if (!this.enabled) {
-      return
+      return 'skipped'
     }
     let account = await Account.get(accountId)
     if (account.getData().syncing) {
-      return
+      return 'skipped'
     }
+    let outcome = 'failed'
     const startTime = Date.now()
     setTimeout(() => this.updateStatus(), 500)
     let notifications
@@ -192,7 +199,7 @@ export default class NativeController {
     }
     await ScreenWakeLock.acquire()
     try {
-      await account.sync(strategy, forceSync, options)
+      outcome = await account.sync(strategy, forceSync, options)
     } catch (error) {
       console.error(error)
     } finally {
@@ -224,6 +231,7 @@ export default class NativeController {
       }
     }
     this.updateStatus()
+    return outcome
   }
 
   async updateStatus() {

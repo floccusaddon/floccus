@@ -78,10 +78,11 @@ export default class NativeAccount extends Account {
       )
       Logger.log('Continuing anyway.')
     }
-    await super.sync(...args)
+    const outcome = await super.sync(...args)
     if (localResource instanceof NativeTree) {
       await localResource.saveImmediately()
     }
+    return outcome
   }
 
   async updateFromStorage(): Promise<void> {

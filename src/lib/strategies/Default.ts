@@ -2751,6 +2751,7 @@ export default class SyncProcess {
     return {
       strategy: 'default',
       committedRevision: this.committedRevision,
+      skipFailsafe: this.skipFailsafe,
       ...this.staticContinuation,
       ...(Object.fromEntries(
         await Parallel.map(
@@ -2873,7 +2874,9 @@ export default class SyncProcess {
 
     return {
       strategy: this.getStrategyName(),
-      meta: { ...this.staticContinuation, committedRevision: this.committedRevision },
+      // skipFailsafe has to survive an interrupt: a resumed Unidirectional run
+      // checks the failsafes again, which the restore never had to pass
+      meta: { ...this.staticContinuation, committedRevision: this.committedRevision, skipFailsafe: this.skipFailsafe },
       members,
       diffs: diffs.filter(diff => diff.replace || diff.added.length || diff.removed.length),
       diffIds: [...this.continuationDiffs.keys()],

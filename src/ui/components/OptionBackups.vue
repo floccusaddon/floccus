@@ -205,12 +205,16 @@ export default {
       this.listOpen = false
       this.restoring = true
       try {
-        await this.$store.dispatch(actions.RESTORE_BACKUP, { accountId: this.id, backupId: backup.id })
+        const result = await this.$store.dispatch(actions.RESTORE_BACKUP, { accountId: this.id, backupId: backup.id })
         await this.$store.dispatch(actions.LOAD_ACCOUNTS)
-        const error = this.accountData.error
-        this.restoreMessage = error
-          ? this.t('LabelRestorebackupfailed', [error])
-          : this.t('LabelRestorebackupdone', [this.formatDate(backup.date)])
+        if (result && result.restored) {
+          this.restoreMessage = this.t('LabelRestorebackupdone', [this.formatDate(backup.date)])
+        } else if (result && result.error) {
+          this.restoreMessage = this.t('LabelRestorebackupfailed', [result.error])
+        } else {
+          // It never started: another sync was running, the server unavailable
+          this.restoreMessage = this.t('LabelRestorebackupskipped')
+        }
       } catch (e) {
         this.restoreMessage = this.t('LabelRestorebackupfailed', [e.message])
       } finally {

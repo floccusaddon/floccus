@@ -1,4 +1,5 @@
-import { IBackupInfo } from '../FileBackups'
+import { IBackupInfo, IRestoreResult } from '../FileBackups'
+import type { TSyncOutcome } from '../Account'
 
 export interface IListBackupsResult {
   backups?: IBackupInfo[]
@@ -11,11 +12,12 @@ export default interface IController {
   scheduleSync(accountId, wait):Promise<void>;
   scheduleAll():Promise<void>;
   cancelSync(accountId, keepEnabled):Promise<void>;
-  syncAccount(accountId, strategy, forceSync):Promise<void>;
+  /** How the sync ended, where the controller runs it itself (see Account#sync) */
+  syncAccount(accountId, strategy, forceSync):Promise<TSyncOutcome | void>;
   /** The backups of a profile's bookmarks file, or why they couldn't be listed */
   listBackups(accountId):Promise<IListBackupsResult>;
-  /** Restore a backup: a server-to-local sync; a failure ends up in the profile's error */
-  restoreBackup(accountId, backupId):Promise<void>;
+  /** Restore a backup: a server-to-local sync; a failure also ends up in the profile's error */
+  restoreBackup(accountId, backupId):Promise<IRestoreResult>;
   onStatusChange(listener):()=>void;
   getUnlocked():Promise<boolean>;
   onLoad():Promise<void>;

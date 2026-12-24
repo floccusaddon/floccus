@@ -1323,5 +1323,8 @@
   },
   "LabelRestorebackupfailed": {
     "message": "The backup could not be restored: {0}"
+  },
+  "LabelRestorebackupskipped": {
+    "message": "The backup was not restored: the profile was busy syncing or its server could not be reached. Nothing was changed. Please try again in a moment."
   }
 }
