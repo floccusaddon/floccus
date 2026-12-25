@@ -24,14 +24,14 @@ const BRANCH = 'main'
 const LOCK_REF = 'refs/heads/floccus-lock'
 const LOCK_TIMEOUT = 15 * 60 * 1000
 
-function adapterFor(server, branch = BRANCH) {
+function adapterFor(server, branch = BRANCH, bookmarkFile = 'bookmarks.xbel') {
   return new GitAdapter({
     type: 'git',
     url: server.url,
     branch,
     username: 'floccus',
     password: 'floccus',
-    bookmark_file: 'bookmarks.xbel',
+    bookmark_file: bookmarkFile,
     bookmark_file_type: 'xbel',
     includeCredentials: false,
     allowRedirects: false,
@@ -550,6 +550,63 @@ describe('Git conditional writes and lease', function() {
     expect(titles(XbelSerializer.deserializeFile(
       await server.git(['show', 'floccus-lock:bookmarks.xbel'])
     ).tree)).to.deep.equal(['only'])
+  })
+
+  describe('staging the bookmark file', function() {
+    async function pushFiles(files) {
+      const dir = await tempRepo()
+      try {
+        for (const [filepath, contents] of Object.entries(files)) {
+          await fs.promises.mkdir(path.dirname(path.join(dir, filepath)), { recursive: true })
+          await fs.promises.writeFile(path.join(dir, filepath), contents)
+          await git.add({ fs, dir, filepath, force: true })
+        }
+        await git.commit({ fs, dir, message: 'files', author: author() })
+        await git.addRemote({ fs, dir, remote: 'origin', url: server.url })
+        await git.push({ fs, http: httpNode, dir, remote: 'origin', ref: BRANCH })
+      } finally {
+        await fs.promises.rm(dir, { recursive: true, force: true })
+      }
+    }
+
+    async function expectBookmarkFileCommitted(bookmarkFile) {
+      const writer = adapterFor(server, BRANCH, bookmarkFile)
+      await writer.onSyncStart(false)
+      await addBookmark(writer, 'seed')
+      await writer.onSyncComplete()
+
+      const changed = await server.git(['diff-tree', '-r', '--name-only', '--no-commit-id', BRANCH])
+      expect(changed.trim()).to.equal(path.posix.normalize(bookmarkFile))
+
+      const reader = adapterFor(server, BRANCH, bookmarkFile)
+      await reader.onSyncStart(false)
+      expect(await localTitles(reader)).to.deep.equal(['seed'])
+    }
+
+    // https://github.com/floccusaddon/floccus/issues/1658
+    it('commits a new bookmark file in a folder that is re-included', async function() {
+      await pushFiles({
+        '.gitignore': '/*\n!0/\n0/*\n!0/Config/\n',
+        '0/Config/.gitkeep': '',
+      })
+      await expectBookmarkFileCommitted('0/Config/bookmarks.xbel')
+    })
+
+    it('commits a new bookmark file that is ignored', async function() {
+      await pushFiles({ '.gitignore': '*.xbel\n' })
+      await expectBookmarkFileCommitted('bookmarks.xbel')
+    })
+
+    it('updates a bookmark file configured with a leading ./ in place', async function() {
+      await expectBookmarkFileCommitted('./bookmarks.xbel')
+      const second = adapterFor(server, BRANCH, './bookmarks.xbel')
+      await second.onSyncStart(false)
+      await addBookmark(second, 'second')
+      await second.onSyncComplete()
+
+      const files = await server.git(['ls-tree', '--name-only', BRANCH])
+      expect(files.trim().split('\n')).to.deep.equal(['README.md', 'bookmarks.xbel'])
+    })
   })
 
   describe('read failures', function() {
