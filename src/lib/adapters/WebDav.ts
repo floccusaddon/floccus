@@ -404,12 +404,14 @@ export default class WebDavAdapter extends CachingAdapter {
   /**
    * Gets the size of a remote file, returning null or NaN if it cannot be determined
    * Likely won't work reliably on native because PROPFIND is not supported there
+   * A network error is passed on instead: the size isn't unknown then, we just couldn't ask,
+   * and a transient error is retried automatically, whereas FileSizeUnknown is not
    */
   async getRemoteFileSizeOrNull(url) {
     try {
       return await this.getFileSize(url)
     } catch (e) {
-      if (e instanceof CancelledSyncError) {
+      if (e instanceof CancelledSyncError || e instanceof NetworkError) {
         throw e
       }
       console.warn(e)
