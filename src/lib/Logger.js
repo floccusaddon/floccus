@@ -146,8 +146,13 @@ export default class Logger {
     )
     const regex2 = /url=https?%3A%2F%2F.*$|url=https?%3A%2F%2F[^ ]*/
     const regex3 = /https?:\/\/[^ /]*\//
+    // Google Drive looks up the bookmarks file by its name (#1321)
+    const regex4 = /([?&]q=)[^&\s"]*/g
     return newLogs.map((line) =>
-      line.replace(regex2, '###url###').replace(regex3, '###server###')
+      line
+        .replace(regex2, '###url###')
+        .replace(regex3, '###server###')
+        .replace(regex4, '$1###query###')
     )
   }
 
