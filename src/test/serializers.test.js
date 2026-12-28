@@ -280,5 +280,29 @@ ${declarations}
       const parsed = XbelSerializer.deserialize(withDoctype('<!ENTITY site "Example">', '&site; &amp; more'))
       expect(parsed.children[0].title).to.equal('Example & more')
     })
+
+    it('reads numeric character references', function() {
+      // The way buku exports its bookmarks
+      const parsed = XbelSerializer.deserialize(xbel(`<folder><title>B&#252;cher</title>
+        <bookmark href="https://de.wikipedia.org/wiki/K&#246;ln"><title>What&#x27;s on in K&#246;ln &#128214;</title></bookmark>
+      </folder>`))
+      const folder = parsed.children[0]
+      expect(folder.title).to.equal('Bücher')
+      expect(folder.children[0].title).to.equal('What\'s on in Köln 📖')
+      expect(folder.children[0].url).to.equal('https://de.wikipedia.org/wiki/K%C3%B6ln')
+    })
+
+    it('keeps text that only looks like a reference', function() {
+      const title = 'Escaping: &#39; or &amp;#39; or &copy;'
+      const url = 'https://a.example/?a=1&copy;=2'
+      const parsed = XbelSerializer.deserialize(xbel(XbelSerializer.serialize(new Folder({
+        id: 0,
+        title: 'root',
+        location: ItemLocation.SERVER,
+        children: [new Bookmark({ id: 1, parentId: 0, title, url, location: ItemLocation.SERVER })],
+      }))))
+      expect(parsed.children[0].title).to.equal(title)
+      expect(parsed.children[0].url).to.equal(url)
+    })
   })
 })
