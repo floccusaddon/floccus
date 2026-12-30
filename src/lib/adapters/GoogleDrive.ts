@@ -14,6 +14,7 @@ import {
 import { GenericOAuth2 as OAuth2Client } from '@capacitor-community/generic-oauth2'
 import { Capacitor, CapacitorHttp as Http } from '@capacitor/core'
 import { Folder, TItemLocation } from '../Tree'
+import { IAuthorization, runAuthorization } from '../AccountAuthorization'
 
 declare const IS_BROWSER: boolean
 
@@ -69,11 +70,16 @@ export default class GoogleDriveAdapter extends CachingAdapter {
     this.server = server
   }
 
-  static async authorize(interactive = true) {
+  static async authorize(interactive = true): Promise<IAuthorization> {
+    return runAuthorization('Google Drive', () => this.login(interactive), () => new GoogleOAuthTokenError())
+  }
+
+  private static async login(interactive: boolean): Promise<Partial<IAuthorization> | null> {
     if (!IS_BROWSER) {
       const result = await OAuth2Client.authenticate(OAuthConfig)
-      const refresh_token = result.access_token_response.refresh_token
-      const username = result.user.displayName
+      // The plugin resolves with nothing if it couldn't fetch the resourceUrl
+      const refresh_token = result?.access_token_response?.refresh_token
+      const username = result?.user?.displayName
       return { refresh_token, username }
     } else {
       const browser = (await import('../browser-api')).default
@@ -154,6 +160,12 @@ export default class GoogleDriveAdapter extends CachingAdapter {
   }
 
   async getAccessToken(refreshToken:string) {
+    if (!refreshToken) {
+      // Notably the case for imported profiles, see Account.import
+      Logger.log('This profile has no Google Drive refresh token: login required')
+      throw new GoogleDriveAuthenticationError()
+    }
+
     let response
     try {
       response = await this.request('POST', 'https://oauth2.googleapis.com/token',

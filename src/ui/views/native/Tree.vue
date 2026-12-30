@@ -193,7 +193,26 @@
         <v-divider />
       </template>
       <v-alert
-        v-if="Boolean(syncError)"
+        v-if="needsAuthorization"
+        dense
+        outlined
+        text
+        type="warning"
+        class="ma-1">
+        {{ t('DescriptionAuthorizationneeded') }}
+        <v-btn
+          color="warning"
+          class="float-end"
+          x-small
+          :to="{
+            name: routes.ACCOUNT_OPTIONS,
+            params: { accountId: id },
+          }">
+          {{ t('LabelAuthorize') }}
+        </v-btn>
+      </v-alert>
+      <v-alert
+        v-else-if="Boolean(syncError)"
         dense
         outlined
         text
@@ -402,6 +421,7 @@ import DialogEditBookmark from '../../components/native/DialogEditBookmark'
 import { routes } from '../../NativeRouter'
 import { Bookmark, Folder } from '../../../lib/Tree'
 import { actions } from '../../store/definitions'
+import { needsAuthorization } from '../../../lib/AccountAuthorization'
 import { App } from '@capacitor/app'
 import { AppLauncher } from '@capacitor/app-launcher'
 import sortBy from 'lodash/sortBy'
@@ -495,6 +515,12 @@ export default {
         return false
       }
       return this.$store.state.accounts[this.id].data.scheduled
+    },
+    needsAuthorization() {
+      if (this.loading) {
+        return false
+      }
+      return needsAuthorization(this.$store.state.accounts[this.id].data)
     },
     syncError() {
       if (this.loading) {

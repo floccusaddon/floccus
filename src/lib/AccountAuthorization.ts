@@ -1,4 +1,5 @@
 import { IAccountData } from './interfaces/AccountStorage'
+import Logger from './Logger'
 
 /**
  * Sync methods that authenticate via OAuth.
@@ -21,4 +22,37 @@ export function isOAuthAccount(data: IAccountData): boolean {
  */
 export function needsAuthorization(data: IAccountData): boolean {
   return isOAuthAccount(data) && !data.refreshToken
+}
+
+export interface IAuthorization {
+  // eslint-disable-next-line camelcase
+  refresh_token: string
+  username: string
+}
+
+/**
+ * Run an adapter's OAuth login and leave a trace of how it went in the debug
+ * log. Rejects if the login yields no refresh token, so that callers never
+ * mistake it for a success. Never logs the token itself.
+ */
+export async function runAuthorization(
+  service: string,
+  login: () => Promise<Partial<IAuthorization> | null>,
+  createMissingTokenError: () => Error
+): Promise<IAuthorization> {
+  Logger.log(`Login with ${service}: started`)
+  try {
+    const result = await login()
+    if (!result || !result.refresh_token) {
+      Logger.log(`Login with ${service}: received no refresh token`)
+      throw createMissingTokenError()
+    }
+    Logger.log(`Login with ${service}: received a refresh token`)
+    return { refresh_token: result.refresh_token, username: result.username || '' }
+  } catch (e) {
+    // The native OAuth plugin puts the details of a failure into `code`
+    const code = e && e.code ? ` (${e.code})` : ''
+    Logger.log(`Login with ${service} failed: ${(e && e.message) || e}${code}`)
+    throw e
+  }
 }

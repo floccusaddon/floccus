@@ -290,6 +290,9 @@
   "LabelAuthorize": {
     "message": "Log in"
   },
+  "DescriptionLoginfailed": {
+    "message": "Login failed: {0}"
+  },
   "DescriptionImportauthorizationneeded": {
     "message": "Successfully imported profile(s). Logins cannot be transferred between devices, so profiles syncing via Google Drive or Dropbox need you to log in again before they can sync."
   },

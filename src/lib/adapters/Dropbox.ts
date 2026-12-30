@@ -17,6 +17,7 @@ import {
 import { GenericOAuth2 as OAuth2Client } from '@capacitor-community/generic-oauth2'
 import { Capacitor, CapacitorHttp as Http } from '@capacitor/core'
 import { Folder, TItemLocation } from '../Tree'
+import { IAuthorization, runAuthorization } from '../AccountAuthorization'
 
 declare const IS_BROWSER: boolean
 
@@ -103,10 +104,17 @@ export default class DropboxAdapter extends CachingAdapter {
     this.server = server
   }
 
-  static async authorize(interactive = true) {
+  static async authorize(interactive = true): Promise<IAuthorization> {
+    return runAuthorization('Dropbox', () => this.login(interactive), () => new DropboxOAuthTokenError())
+  }
+
+  private static async login(interactive: boolean): Promise<Partial<IAuthorization> | null> {
     if (!IS_BROWSER) {
       const result = await OAuth2Client.authenticate(OAuthConfig)
-      const refresh_token = result.access_token_response.refresh_token
+      const refresh_token = result?.access_token_response?.refresh_token
+      if (!refresh_token) {
+        return null
+      }
 
       // User details from Dropbox should be made using a POST request
       // Capacitor OAuth plugin supports only GET so handling details request separately
@@ -234,6 +242,12 @@ export default class DropboxAdapter extends CachingAdapter {
    * @returns
    */
   async getAccessToken(refreshToken:string) {
+    if (!refreshToken) {
+      // Notably the case for imported profiles, see Account.import
+      Logger.log('This profile has no Dropbox refresh token: login required')
+      throw new DropboxAuthenticationError()
+    }
+
     let response
     try {
       response = await this.request('POST', oAuthBaseUrl + '/token',

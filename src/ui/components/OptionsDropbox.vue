@@ -23,6 +23,12 @@
       </v-card-title>
       <v-card-text>
         <div>
+          <v-alert
+            v-if="loginError"
+            dense
+            color="error">
+            {{ loginError }}
+          </v-alert>
           <template v-if="authorized || refreshToken">
             {{ username }}
             <v-icon color="success">
@@ -230,6 +236,7 @@ export default {
     return {
       panels: [0, 1],
       authorized: false,
+      loginError: '',
       showPassphrase: false,
     }
   },
@@ -238,13 +245,16 @@ export default {
       return !path.includes('/')
     },
     async authenticate() {
+      this.loginError = ''
       const DropboxAdapter = (await import('../../lib/adapters/Dropbox'))
         .default
-      const { refresh_token, username } = await DropboxAdapter.authorize()
-      if (refresh_token) {
+      try {
+        const { refresh_token, username } = await DropboxAdapter.authorize()
         this.authorized = true
         this.$emit('update:refreshToken', refresh_token)
         this.$emit('update:username', username)
+      } catch (e) {
+        this.loginError = this.t('DescriptionLoginfailed', [e.message])
       }
     },
   },
