@@ -1,5 +1,7 @@
-import { expect } from './utils'
+/* global globalThis */
+import { clearLocalResource, createTestLocalRoot, expect } from './utils'
 import util from 'util'
+import Account from '../lib/Account'
 import Logger, { MAX_LINE_LENGTH, truncateLogLine } from '../lib/Logger'
 import { Bookmark, Folder, ItemLocation } from '../lib/Tree'
 import Diff, { ActionType } from '../lib/Diff'
@@ -116,5 +118,65 @@ describe('Logger', function() {
   it('leaves short lines alone', function() {
     expect(truncateLogLine('short')).to.equal('short')
     expect(truncateLogLine(undefined)).to.equal(undefined)
+  })
+
+  it('redacts the name of the bookmarks file in Google Drive', async function() {
+    // A Google Drive without the file yet, which keeps the one it is given
+    let content = ''
+    const fakeDrive = async(url, { method, body }) => {
+      const { hostname, pathname, searchParams } = new URL(url)
+      let json = {}
+      if (hostname === 'oauth2.googleapis.com') {
+        json = { access_token: 'token' }
+      } else if (searchParams.has('q')) {
+        json = { files: [] }
+      } else if (pathname.startsWith('/upload/')) {
+        content = body
+        json = { id: 'fileId' }
+      } else if (method === 'GET') {
+        json = { size: String(new TextEncoder().encode(content).length) }
+      }
+      return new Response(JSON.stringify(json), { headers: { 'content-type': 'application/json' } })
+    }
+
+    const originalFetch = globalThis.fetch
+    const account = await Account.create({
+      type: 'google-drive',
+      refreshToken: 'token',
+      bookmark_file: 'secret & [secret]\n\'secret\'.xbel',
+      ...(await createTestLocalRoot()),
+    })
+    try {
+      globalThis.fetch = fakeDrive
+      await account.sync()
+      expect(account.getData().error).to.not.be.ok
+      await account.detectChanges()
+      expect(account.getData().error).to.not.be.ok
+    } finally {
+      globalThis.fetch = originalFetch
+      await clearLocalResource(account)
+      await account.delete()
+    }
+
+    const logs = Logger.messages.filter((line) => line.includes('secret'))
+    // It is part of the profile's label and of the request that looks for the file
+    expect(logs.filter((line) => line.includes('Google Drive: '))).to.have.lengthOf(4)
+    expect(logs.filter((line) => line.includes('/files?'))).to.have.lengthOf(4)
+    const redacted = await Logger.anonymizeLogs(logs)
+    expect(redacted.filter((line) => line.includes('secret'))).to.deep.equal([])
+    // The rest of the request stays, and the profile can still be told from others
+    expect(redacted.filter((line) => line.includes('/files?corpora=user&q=###query###&orderBy='))).to.have.lengthOf(4)
+    const labels = redacted.map((line) => line.match(/ account \[([0-9a-f]{64})\]/)?.[1]).filter(Boolean)
+    expect(labels).to.have.lengthOf(4)
+    expect(new Set(labels).size).to.equal(1)
+  })
+
+  it('redacts every search query of a log entry, and nothing after it', async function() {
+    const [redacted] = await Logger.anonymizeLogs([
+      'GET /files?q=secret&pageSize=1\nGET /files?pageSize=1&q=secret\n{"url":"/files?q=secret","status":500}'
+    ])
+    expect(redacted).to.equal(
+      'GET /files?q=###query###&pageSize=1\nGET /files?pageSize=1&q=###query###\n{"url":"/files?q=###query###","status":500}'
+    )
   })
 })

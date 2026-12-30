@@ -191,6 +191,15 @@ export default class Account {
     return this.server.getLabel()
   }
 
+  /**
+   * The label as it goes into the log: in square brackets, because that is what
+   * Logger.anonymizeLogs redacts. It only does so up to the first closing
+   * bracket and within a line, so the label must contain neither `]` nor line breaks.
+   */
+  private getLogLabel():string {
+    return '[' + this.getLabel().replace(/]/g, ')').replace(/\s/g, ' ') + ']'
+  }
+
   getData():IAccountData {
     const data = {
       enabled: false,
@@ -320,7 +329,7 @@ export default class Account {
 
       this.localCachingResource = new CachingTreeWrapper(await this.getResource(), this.storage.getCacheStore())
 
-      Logger.log('Starting sync process for account ' + this.getLabel())
+      Logger.log('Starting sync process for account ' + this.getLogLabel())
       await this.setData({ syncing: 0.05, scheduled: false, error: null, lastAttempt: Date.now() })
 
       if (!(await this.isInitialized())) {
@@ -548,7 +557,7 @@ export default class Account {
       await this.clearContinuation()
 
       Logger.log(
-        'Successfully ended sync process for account ' + this.getLabel()
+        'Successfully ended sync process for account ' + this.getLogLabel()
       )
     } catch (e) {
       console.log(e)
@@ -687,7 +696,7 @@ export default class Account {
         return undefined
       }
 
-      Logger.log('Checking account ' + this.getLabel() + ' for pending changes')
+      Logger.log('Checking account ' + this.getLogLabel() + ' for pending changes')
       await this.setData({ checkScheduled: false, lastAttempt: Date.now() })
 
       const strategy = this.getData().strategy
@@ -738,7 +747,7 @@ export default class Account {
         }
       }
 
-      Logger.log('Pending changes for account ' + this.getLabel() + ': ' + JSON.stringify(pendingChanges))
+      Logger.log('Pending changes for account ' + this.getLogLabel() + ': ' + JSON.stringify(pendingChanges))
       await this.setData({
         pendingChanges,
         lastCheck: Date.now(),
