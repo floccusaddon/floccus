@@ -266,7 +266,11 @@ export default class GitAdapter extends CachingAdapter {
         Logger.log('(git) writeFile ' + this.dir + '/' + this.server.bookmark_file)
         await this.fs.promises.writeFile(this.dir + '/' + this.server.bookmark_file, fileContents, {mode: 0o777, encoding: 'utf8'})
         Logger.log('(git) add .')
-        await git.add({fs: this.fs, dir: this.dir, filepath: '.'})
+        // The working directory is a fresh checkout plus the bookmark file, so
+        // that file is all a .gitignore could keep out, leaving an empty
+        // commit. Forcing '.' instead would try to add the .git folder, too.
+        const entries = (await this.fs.promises.readdir(this.dir)).filter((name) => name !== '.git')
+        await git.add({fs: this.fs, dir: this.dir, filepath: entries, force: true})
         if (!this.expectedRevision) {
           throw new RemoteFileChangedError()
         }
